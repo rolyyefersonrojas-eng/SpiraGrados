@@ -1,16 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro'; 
+import Hero from '../components/Hero.astro';
+import Problem from '../components/Problem.astro'; // <-- Nuevo
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
 ---
 
 <BaseLayout>
   <Header />
   
   <main>
-    <Hero /> 
+    <Hero />
+    <Problem /> <!-- <-- Nuevo -->
   </main>
 
   <Footer />
