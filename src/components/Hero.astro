@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="bg-bg pt-32 pb-20 overflow-hidden relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-block py-1 px-3 rounded-full bg-grados-soft text-grados font-semibold text-xs tracking-wider mb-6 uppercase">
+        {site.hero.eyebrow}
+      </span>
+      
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-navy leading-tight mb-6">
+        {site.hero.title}
+      </h1>
+      
+      <p class="text-lg text-gray-600 mb-10">
+        {site.hero.subtitle}
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href={site.contact.whatsappLink} target="_blank" rel="noopener noreferrer" class="bg-brand hover:bg-blue-700 text-white px-8 py-3.5 rounded-lg font-semibold transition-all shadow-md">
+          {site.hero.ctaPrimary}
+        </a>
+        <a href="#proceso" class="bg-white text-navy border border-gray-200 hover:border-gray-300 px-8 py-3.5 rounded-lg font-semibold transition-all shadow-sm">
+          {site.hero.ctaSecondary}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
