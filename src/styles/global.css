@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0E1449;
+  --color-sky: #4FA3D8;
+  --color-brand: #0B6EDA;
+  --color-grados: #4F46E5;
+  --color-grados-soft: #EEF2FF;
+  --color-bg: #F3F8FF;
+  --font-display: "Outfit Variable", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
+}
