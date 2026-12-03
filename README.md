@@ -1,200 +1,131 @@
 # Landing page — SpiraGrados
 
-Página de presentación comercial de **SpiraGrados**, el sistema de gestión de **grados académicos y títulos profesionales** para universidades, de **Spira Tech**.
+Página de venta de **SpiraGrados**, la solución de **gestión de grados académicos y títulos profesionales** de **Spira Tech** para universidades.
 
-Este README es la especificación completa para construir la landing desde cero. Está escrito para el practicante y para el asistente de código que use: léelo entero antes de empezar y no inventes funcionalidades, precios, clientes ni testimonios que no estén aquí.
+Este README es la especificación completa para construir la landing. Está escrito para el practicante y para el asistente de código que use: léelo entero antes de empezar. **Usa solo los textos y mensajes aprobados aquí**; no inventes funciones, precios, clientes ni testimonios, y no agregues detalles del sistema que no estén en este documento.
 
 ---
 
-## 1. Objetivo de la página
+## 1. Regla de oro: vender resultados, no explicar cómo funciona
 
-- Explicar en menos de 10 segundos qué resuelve SpiraGrados: todo el proceso de grados y títulos, desde el expediente hasta el diploma firmado y el reporte a SUNEDU.
-- Conseguir **reuniones de demostración** con universidades (CTA principal).
-- Dar a compras y a TI la información de confianza que piden (empresa formal, RUC, ficha técnica).
-- Posicionar en búsquedas como "sistema de grados y títulos", "software grados y títulos universidad", "padrón SUNEDU grados y títulos", "emisión de diplomas universitarios".
+La landing vende lo que **la universidad logra**, no **cómo está hecho** el sistema. El detalle técnico y de funcionamiento se muestra solo en la **demostración** y en la **propuesta** que el equipo comercial envía después del contacto. Así protegemos el producto y, además, convertimos mejor: la demo se vuelve la única forma de ver el sistema.
 
-**Público objetivo (B2G/B2B):** universidades públicas y privadas del Perú y escuelas de posgrado.
+**Nunca publicar en la página** (ni en textos, imágenes, metadatos, comentarios del código ni nombres de archivos):
 
-| Persona | Qué le importa |
+- Tecnologías del producto (lenguajes, frameworks, base de datos, servidores, servicios de firma, proveedores en la nube) ni su arquitectura.
+- Cómo funciona por dentro: pantallas completas, flujos paso a paso, estados internos de los documentos, orden o cantidad de firmantes, cantidad de campos de los reportes, convenciones de nombres de archivos, nombres de roles internos, formatos de códigos o rutas del sistema.
+- Funciones en desarrollo, hoja de ruta, fechas o limitaciones actuales.
+- Nombres, escudos o logos de universidades clientes, cifras de expedientes o diplomas, testimonios o precios (no hay nada aprobado todavía).
+- Diplomas, resoluciones o datos de egresados reales.
+- Afirmaciones de certificación u homologación por SUNEDU u otra entidad, o de envío automático a SUNEDU.
+
+Si dudas de si algo se puede publicar, **no lo publiques** y consúltalo con el jefe de proyecto.
+
+---
+
+## 2. Para quién es y qué queremos lograr
+
+- **Cliente:** universidades públicas y privadas del Perú y sus escuelas de posgrado.
+- **Quién lee la página:** jefe/a de la unidad de grados y títulos, responsable del registro ante SUNEDU, Secretaría General y autoridades, Oficina de TI y área de compras.
+- **Su dolor:** expedientes en Excel y papel, resoluciones y diplomas hechos uno por uno en Word, reportes a SUNEDU rehechos a mano, firmas de autoridades que tardan semanas.
+- **Objetivo de la página:** que la universidad **solicite una demostración** (conversión principal) o **pida la ficha técnica** (secundaria; se envía por correo, no se descarga libremente).
+- **Tono:** institucional, sobrio, confiable. Lenguaje del sector (expediente, sesión de consejo, resolución, diploma), sin jerga técnica. Español formal (usted).
+- **Búsquedas objetivo (SEO):** "sistema de grados y títulos", "software grados y títulos universidad", "emisión de diplomas universitarios", "reporte SUNEDU grados y títulos".
+
+---
+
+## 3. Mensajes aprobados
+
+### Propuesta de valor
+
+> **Grados y títulos sin papeleo: del expediente al diploma firmado, en un solo sistema.**
+> SpiraGrados ordena todo el proceso de grados y títulos de su universidad, genera resoluciones y diplomas de toda una sesión en minutos y deja listos sus reportes para SUNEDU.
+
+### Los 6 beneficios (únicos que se comunican)
+
+| Beneficio | Texto aprobado |
 |---|---|
-| Jefe/a de la unidad de grados y títulos | Expedientes completos, sin errores, sesiones de consejo ordenadas |
-| Responsable del registro SUNEDU | Padrón con todos los campos exigidos, sin rehacer Excel a mano |
-| Secretaría General, decanos y rector | Firmar diplomas y resoluciones de forma ordenada y controlada |
-| Oficina de TI (OTI) | Seguridad, integración, despliegue y soporte |
-| Logística / compras | Empresa formal, propuesta técnica, soporte |
+| **Todo el proceso en un solo lugar** | Expedientes, sesiones de consejo, resoluciones y diplomas, ordenados y con historial. |
+| **Diplomas y resoluciones en minutos** | Genere los documentos de toda una sesión de una sola vez, con el formato oficial de su universidad. |
+| **Reportes SUNEDU sin rehacer Excel** | La información queda lista para sus reportes ante SUNEDU, sin volver a digitarla. |
+| **Firmas de autoridades más rápidas** | Decanos, Secretaría General y Rectorado firman desde el sistema, sin trasladar documentos. |
+| **Diplomas verificables** | Cualquier empleador comprueba la autenticidad de un diploma con un código QR. |
+| **Control y trazabilidad** | Cada acción queda registrada: quién hizo qué y cuándo, lista para cualquier auditoría. |
 
-**Tono:** institucional, sobrio, confiable. Lenguaje del sector (expediente, sesión de consejo, diligencia, resolución, libro, folio, padrón). Español formal.
+### Mensajes por persona (para la sección "Para cada área")
 
----
+- **Unidad de grados y títulos:** "Prepare cada sesión de consejo en horas, no en semanas."
+- **Responsable SUNEDU:** "Sus reportes listos, sin volver a digitar la información."
+- **Autoridades y Secretaría General:** "Firme toda una sesión en minutos, sabiendo exactamente qué firma."
+- **Oficina de TI:** "Una solución segura, con respaldos y soporte, que se adapta a la infraestructura de la universidad."
 
-## 2. Qué es el producto (fuente: sistema real en uso y desarrollo)
+### Diferenciadores (decirlos así, sin explicar cómo se logran)
 
-SpiraGrados es una aplicación web (backend Java 17 + Spring Boot, frontend Angular, MySQL, servicio de firma y verificación) que cubre el ciclo completo de grados y títulos. Comparte plataforma con **CertiSpira** (certificados de estudios).
+- Empresa peruana que conoce el proceso de grados y títulos de las universidades del país.
+- Se adapta a los formatos y procedimientos de cada universidad.
+- Implementación acompañada, capacitación y soporte cercano.
+- Funciona integrado con **CertiSpira** (certificados de estudios).
 
-### Funciones que existen hoy (se pueden comunicar)
+### Llamadas a la acción
 
-| Función | Qué hace | Mensaje de beneficio sugerido |
-|---|---|---|
-| **Sesiones de consejo** | Crear, abrir y cerrar sesiones de consejo universitario; diligencias por sesión. | "Cada sesión de consejo, ordenada de principio a fin." |
-| **Expedientes** | Expediente de grado o título por egresado: bachiller, título profesional, segunda especialidad, maestría y doctorado; modalidades y actos académicos; historial de cambios del expediente. | "Expedientes completos y con historial." |
-| **Personas y egresados** | Registro de personas con consulta de datos por DNI. | "Menos digitación, menos errores." |
-| **Libros, folios y diplomas** | Asignación masiva de libro, folio, código de diploma y número de resolución a todos los expedientes de una sesión. | "Asigne libros y folios de toda una sesión en un clic." |
-| **Documentos oficiales** | Generación de la lista oficial, resoluciones y diplomas en Word y PDF, individuales o masivos por sesión, con las autoridades vigentes. | "Resoluciones y diplomas de toda la sesión en segundos." |
-| **Reporte SUNEDU** | Complemento del expediente con los campos del padrón de grados y títulos (66 campos) y exportación a Excel con el formato requerido; nombres de archivo del diploma según la convención de SUNEDU. | "El padrón SUNEDU listo, sin rehacer Excel." |
-| **Cadena de firmas por lotes** | Diplomas: Decano → Secretario General → Rector. Resoluciones: Secretario General → Rector. Cada autoridad ve solo lo que le toca y firma por lotes. Impresión sin fondo para papel membretado y descarga en ZIP. | "Las autoridades firman toda la sesión en minutos." |
-| **Código y QR de verificación** | Cada diploma/resolución generado para firma lleva código único y QR. | |
-| **Portal público de verificación** | Cualquier persona verifica la autenticidad de un documento con el código o el QR. | "Diplomas verificables por cualquier empleador." |
-| **Correcciones controladas** | Si cambian los datos tras generar, el documento queda "Corregido" y bloqueado hasta regenerarlo; si ya tenía firmas, se anula y recibe código nuevo. | |
-| **Auditoría** | Quién hizo qué y cuándo; seguimiento de firmas; log de firma buscable. | "Trazabilidad lista para cualquier auditoría." |
-| **Roles** | Administrador, operador de grados y títulos, responsable SUNEDU, autoridad firmante, jefe de unidad. | |
-| **Reportes y dashboard** | Reportes por sesión, por escuela y por nivel; expedientes cerrados por facultad y año. | |
-| **Maestros** | Facultades, escuelas, denominaciones de grados, autoridades con vigencia, libros y parámetros. | |
-
-### Próximamente (mostrar con etiqueta, sin fecha)
-
-- **Firma digital con valor legal** con certificado digital y FirmaPerú (hoy la cadena estampa la firma de la autoridad; la firma PAdES con certificado digital está en implementación). Texto sugerido: "Preparado para firma digital con certificado digital (FirmaPerú)".
-- Ingreso con cuenta institucional de Google.
-- Integración por API con el sistema académico de la institución.
-
-### Lo que NO se debe afirmar
-
-- Que la firma actual tiene valor legal de firma digital, o que el sistema está "homologado" o "certificado" por SUNEDU, RENIEC u otra entidad.
-- Envío automático a SUNEDU (el sistema **genera** el padrón; la institución lo presenta).
-- Nombres o escudos de universidades clientes, cifras de expedientes o testimonios: **nada autorizado todavía**. "Casos de éxito" queda preparado pero oculto (`[PENDIENTE de autorización]`).
-- Precios. Usar "Solicite una propuesta".
-- Datos reales de egresados en capturas o ejemplos.
+- Principal: **"Solicitar demostración"**
+- Secundaria: **"Solicitar ficha técnica"** (abre correo prellenado)
+- Final: **"Agende una demostración para su universidad"**
 
 ---
 
-## 3. Estructura de la página (secciones en orden)
+## 4. Estructura de la página
 
 Una sola página (`/`) con anclas, más `/privacidad` y `404`.
 
-1. **Header fijo:** logo SpiraGrados con "un producto de **Spira Tech**" visible, anclas (Proceso, Funciones, SUNEDU, Seguridad, Para TI, Preguntas), botón "Solicitar demostración".
-2. **Hero:**
-   - Eyebrow: `GRADOS Y TÍTULOS UNIVERSITARIOS`
-   - Título (propuesta): "Del expediente al diploma firmado y al padrón SUNEDU, en un solo sistema"
-   - Subtítulo: "SpiraGrados ordena las sesiones de consejo, los expedientes, los libros y folios, las resoluciones y los diplomas de su universidad, con firma de autoridades y verificación pública."
-   - CTA: "Solicitar demostración" · secundario "Ver el proceso".
-   - Visual: mockup del sistema (lista de expedientes) + diploma de ejemplo con QR (datos ficticios, "Universidad Demo").
-3. **El problema** (3–4 tarjetas): expedientes en Excel y papel · resoluciones y diplomas hechos uno por uno en Word · padrón SUNEDU rehecho a mano en cada sesión · firmas de autoridades que demoran semanas.
-4. **El proceso completo** (línea de tiempo, el corazón de la página): Expediente → Sesión de consejo → Libro, folio y diploma → Resoluciones y diplomas → Firma de autoridades → Padrón SUNEDU → Verificación pública.
-5. **Funciones** (grid): tabla del §2.
-6. **SUNEDU** (sección destacada): padrón con todos los campos, exportación a Excel, nombres de archivo según la convención; aclarar que la presentación la hace la institución.
-7. **Firma y verificación:** cadena Decano → Secretario General → Rector, firma por lotes, QR, portal público.
-8. **Para cada rol** (pestañas): Grados y títulos, Responsable SUNEDU, Autoridades, OTI.
-9. **Seguridad y trazabilidad:** roles, auditoría, correcciones bloqueadas, documentos anulados con código nuevo, HTTPS.
-10. **Para el área de TI:** stack (Java 17 + Spring Boot, Angular, MySQL, servicio de firma en Python, Docker), despliegue en la nube o en servidores propios, respaldos, integración. Botón "Descargar ficha técnica (PDF)" — el PDF lo entrega el jefe de proyecto; dejar el enlace preparado.
-11. **Plataforma académica Spira:** bloque que presenta **CertiSpira** como complemento ("la misma base de alumnos y autoridades").
-12. **Próximamente:** firma digital con FirmaPerú, ingreso con Google institucional.
-13. **Preguntas frecuentes:** ¿Se adapta a nuestras plantillas de diploma y resolución? · ¿Migran nuestros expedientes históricos? (respuesta: "Lo evaluamos en la propuesta") · ¿Genera el padrón SUNEDU completo? · ¿Dónde se alojan los datos? · ¿Cuánto toma la implementación? · ¿Hay capacitación y soporte?
-14. **CTA final:** "Agende una demostración para su universidad" + WhatsApp, correo y teléfono.
-15. **Footer:** bloque corporativo de Spira Tech (razón social, RUC, dirección), otros productos, `/privacidad`, ©.
+1. **Header fijo:** logo SpiraGrados con "un producto de **Spira Tech**" visible; anclas (Beneficios, Cómo trabajamos, Preguntas); botón "Solicitar demostración".
+2. **Hero:** eyebrow `GRADOS Y TÍTULOS UNIVERSITARIOS`, la propuesta de valor del §3 y los dos CTA. Visual: diploma **genérico estilizado** (sin datos legibles) con sello y QR, o una foto de graduación con licencia libre.
+3. **El problema** (4 tarjetas): "Expedientes en Excel y papel" · "Resoluciones y diplomas hechos uno por uno" · "Reportes a SUNEDU rehechos a mano" · "Firmas que tardan semanas".
+4. **De un proceso lento a uno ordenado** (comparación antes/después en 3 o 4 filas, en lenguaje de resultados; **no** describir los pasos internos del sistema).
+5. **Beneficios:** los 6 del §3.
+6. **Para cada área** (pestañas o tarjetas): mensajes por persona del §3.
+7. **Cómo trabajamos con su universidad** (4 pasos del cliente): 1) Demostración · 2) Propuesta adaptada a sus formatos · 3) Implementación y capacitación · 4) Acompañamiento y soporte.
+8. **Confianza:** SPIRA TECH S.A.C.S., RUC, domicilio, información protegida y privada de cada universidad, registro de actividad para auditorías, soporte. Sin detalles técnicos.
+9. **Plataforma académica Spira:** bloque breve que presenta **CertiSpira** como complemento ("trabajan integrados") con enlace a su landing.
+10. **Casos de éxito:** sección preparada en el código pero **oculta** hasta tener autorización expresa.
+11. **Preguntas frecuentes** (`<details>`), respuestas aprobadas:
+    - *¿Se adapta a nuestros formatos de diploma y resolución?* Sí. Trabajamos con los formatos oficiales de su universidad.
+    - *¿Ayuda con los reportes para SUNEDU?* Sí. La información queda lista para sus reportes; la presentación la realiza la universidad.
+    - *¿Podemos incorporar nuestros expedientes anteriores?* Lo evaluamos en la propuesta según el estado de su información.
+    - *¿Dónde se guardan los datos?* En la nube o en los servidores de su universidad, según lo que se acuerde.
+    - *¿Cuánto toma implementarlo?* Depende del volumen y de la integración; lo precisamos en la propuesta.
+    - *¿Incluye capacitación y soporte?* Sí.
+12. **CTA final:** "Agende una demostración para su universidad", con correo, teléfono y WhatsApp **con el mismo peso**.
+13. **Footer:** bloque corporativo de Spira Tech (razón social, RUC, dirección), otros productos, `/privacidad`, ©.
 
 ---
 
-## 4. Stack técnico (obligatorio)
-
-| Pieza | Elección | Motivo |
-|---|---|---|
-| Framework | **Astro** (última versión estable: `npm create astro@latest`) | HTML estático, rápido, buen SEO |
-| Estilos | **Tailwind CSS v4** con `@tailwindcss/vite` | Igual que el resto de productos Spira |
-| Lenguaje | TypeScript (`strict`) | |
-| Íconos | `astro-icon` + Iconify (`lucide`) o SVG en línea | |
-| Fuentes | Autoalojadas con `@fontsource` (ver §6) | |
-| Imágenes | `<Image />` / `<Picture />` de `astro:assets` | |
-| SEO | `@astrojs/sitemap`, metadatos en el layout | |
-| Salida | `output: 'static'` | Se sirve con nginx |
-| Node | 22 LTS | |
-
-**No usar:** React/Vue/Angular en la landing, jQuery, Bootstrap, plantillas compradas, librerías de animación pesadas. JavaScript solo para menú móvil y pestañas.
-
-### Estructura de carpetas
-
-```
-landing-page-spira-grados/
-├── public/
-│   ├── favicon.svg
-│   ├── og-image.png
-│   ├── docs/ficha-tecnica-spiragrados.pdf   # cuando exista
-│   └── robots.txt
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── Header.astro  Hero.astro  Problem.astro  ProcessTimeline.astro
-│   │   ├── Features.astro  Sunedu.astro  SignatureVerification.astro
-│   │   ├── Roles.astro  Security.astro  ForIT.astro  AcademicSuite.astro
-│   │   ├── ComingSoon.astro  Faq.astro  FinalCta.astro  Footer.astro
-│   │   └── ui/          # Button, Section, Card, Badge, Tabs, WhatsAppButton
-│   ├── data/site.ts     # TODOS los textos, enlaces y datos de contacto
-│   ├── layouts/BaseLayout.astro
-│   ├── pages/
-│   │   ├── index.astro
-│   │   ├── privacidad.astro
-│   │   └── 404.astro
-│   └── styles/global.css
-├── astro.config.mjs
-├── Dockerfile
-├── nginx.conf
-└── package.json
-```
-
-**Regla:** ningún texto visible va escrito dentro de los componentes; todo sale de `src/data/site.ts`.
-
-### Arranque
-
-```bash
-npm create astro@latest . -- --template minimal --typescript strict --install --git false
-npx astro add tailwind sitemap
-npm i @fontsource-variable/inter @fontsource-variable/outfit astro-icon @iconify-json/lucide
-npm run dev        # http://localhost:4321
-npm run build
-```
-
-`astro.config.mjs`: `site: 'https://spiragrados.spiratech.pe'` (dominio provisional, confirmar con el jefe de proyecto).
-
----
-
-## 5. Contacto y CTA
-
-Sin backend: los CTA abren WhatsApp o correo.
-
-- WhatsApp: `+51 926 652 223` → `https://wa.me/51926652223?text=Hola%2C%20quisiera%20una%20demostraci%C3%B3n%20de%20SpiraGrados`
-- Correo: `info@spiratech.pe` (asunto: "Demostración SpiraGrados")
-- Teléfono: `+51 921 510 701`
-- Empresa: SPIRA TECH S.A.C.S. · RUC 20616036603 · Jr. Otto Valladares I2 - 8, Ayacucho, Perú
-- Facebook: `https://www.facebook.com/spiratech/`
-
-Mostrar correo, teléfono y WhatsApp con el mismo peso en el CTA final (las universidades contactan por correo formal).
-
----
-
-## 6. Identidad visual
+## 5. Identidad visual
 
 ### Estrategia de marca: producto propio, respaldado por Spira Tech
 
-Modelo de **marca respaldada** (como "Teams, de Microsoft"), igual en los tres productos:
+Modelo de **marca respaldada** (como "Teams, de Microsoft"):
 
-- **La protagonista es SpiraGrados**: nombre, acento e imágenes pensados para universidades.
-- **El respaldo de Spira Tech es muy visible** (igual que en CertiSpira), porque la universidad contrata a una empresa: sello "un producto de Spira Tech" en el header, bloque corporativo con RUC en footer y sección para TI.
-- **Sistema común de la familia:** mismas tipografías, azul marino `navy` en títulos y footer, isotipo de Spira dentro del logo, mismos componentes. Solo cambia el acento: Dental = teal, CertiSpira = ámbar, **SpiraGrados = índigo** (académico, toga, solemnidad).
+- **La protagonista es SpiraGrados**, con un tono académico y solemne.
+- **El respaldo de Spira Tech es muy visible** (igual que en CertiSpira), porque la universidad contrata a una empresa formal: sello en el header, bloque de confianza con RUC y footer corporativo.
+- **Sistema común de la familia:** mismas tipografías, azul marino en títulos y footer, isotipo de Spira dentro del logo, mismos componentes. Solo cambia el acento: Dental = teal, CertiSpira = ámbar, **SpiraGrados = índigo** (académico, toga, solemnidad).
 
-Marca madre: **Spira Tech** (logo: "A" estilizada azul marino con triángulo celeste). Pedir los logos en PNG/SVG al jefe de proyecto.
+Pide los logos oficiales al jefe de proyecto. Logo de producto: wordmark "Spira**Grados**" con el isotipo; si no existe versión oficial, prepárala en SVG y pide aprobación.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--color-navy` | `#0E1449` | Títulos, header, footer |
-| `--color-sky` | `#4FA3D8` | Detalles del logo |
+| `--color-navy` | `#0E1E3D` | Títulos, header, footer |
+| `--color-sky` | `#4F9DD6` | Detalles del logo |
 | `--color-brand` | `#0B6EDA` | Botones primarios, enlaces |
-| `--color-grados` | `#4F46E5` (índigo) | Acento de SpiraGrados: íconos, línea de tiempo, badges; fondo suave `#EEF2FF` |
+| `--color-grados` | `#4F46E5` | Acento de SpiraGrados; fondo suave `#EEF2FF` |
 | `--color-bg` | `#F3F8FF` | Fondos alternos |
-| Texto | `#1F2937` / secundario `#4B5563` | |
+| Texto | `#1F2937` / `#4B5563` | Principal / secundario |
 
 ```css
 @import "tailwindcss";
 @theme {
-  --color-navy: #0E1449;
-  --color-sky: #4FA3D8;
+  --color-navy: #0E1E3D;
+  --color-sky: #4F9DD6;
   --color-brand: #0B6EDA;
   --color-grados: #4F46E5;
   --color-grados-soft: #EEF2FF;
@@ -204,46 +135,107 @@ Marca madre: **Spira Tech** (logo: "A" estilizada azul marino con triángulo cel
 }
 ```
 
-- Tipografía: **Outfit** títulos, **Inter** texto; códigos de verificación en monoespaciada.
-- Estilo: institucional, sobrio, mucho blanco; la línea de tiempo del proceso es el elemento visual principal.
-- Logo de producto: wordmark "Spira**Grados**" + isotipo Spira; si no hay versión oficial, crear SVG y pedir aprobación.
+Estilo: institucional y sobrio, mucho blanco; la comparación antes/después es el elemento visual principal.
 
 ---
 
-## 7. Imágenes y capturas
+## 6. Imágenes
 
-- Capturas y documentos de ejemplo **solo con datos ficticios** y "Universidad Demo"; nunca nombres, DNI o escudos reales.
-- Fotos de stock con licencia libre (ceremonias de graduación genéricas), descargadas a `src/assets/`.
-- `alt` descriptivo en español en todas las imágenes.
+- **No usar capturas del sistema.** Usar ilustraciones o composiciones estilizadas: diploma genérico sin texto legible, sello, QR, fotos de graduación.
+- Si se necesita una imagen de producto, la entrega o aprueba el jefe de proyecto.
+- Sin escudos ni nombres de universidades reales; si hace falta un nombre, "Universidad Demo".
+- Fotos de stock con licencia libre, descargadas a `src/assets/`.
+- `alt` descriptivo en español.
 
 ---
 
-## 8. SEO
+## 7. Contacto
+
+Sitio estático: los CTA abren correo o WhatsApp.
+
+- Correo (principal para universidades): `info@spiratech.pe`
+  - Demo: asunto "Demostración SpiraGrados", cuerpo prellenado con universidad, cargo, nombre, teléfono y número aproximado de graduados al año.
+  - Ficha técnica: asunto "Ficha técnica SpiraGrados", mismo cuerpo prellenado.
+- WhatsApp: `+51 926 652 223` → `https://wa.me/51926652223?text=Hola%2C%20quisiera%20una%20demostraci%C3%B3n%20de%20SpiraGrados`
+- Teléfono: `+51 921 510 701`
+- Empresa: SPIRA TECH S.A.C.S. · RUC 20616036603 · Jr. Otto Valladares Mz. I2 Lt. 8A, Ayacucho, Perú
+- Facebook: `https://www.facebook.com/spiratech/`
+
+---
+
+## 8. Stack de la landing
+
+> Esto es la tecnología **de la landing**, no del producto. No la menciones en la página.
+
+| Pieza | Elección |
+|---|---|
+| Framework | **Astro** (última versión estable: `npm create astro@latest`), `output: 'static'` |
+| Estilos | **Tailwind CSS v4** con `@tailwindcss/vite` |
+| Lenguaje | TypeScript `strict` |
+| Íconos | `astro-icon` + `@iconify-json/lucide`, o SVG en línea |
+| Fuentes | Autoalojadas: `@fontsource-variable/outfit` e `@fontsource-variable/inter` |
+| Imágenes | `<Image />` / `<Picture />` de `astro:assets` |
+| SEO | `@astrojs/sitemap` + metadatos en el layout |
+| Node | 22 LTS |
+
+No usar React/Vue/Angular, jQuery, Bootstrap, plantillas compradas ni librerías de animación pesadas. JavaScript solo para menú móvil y pestañas.
+
+```
+landing-page-spira-grados/
+├── public/            favicon.svg · og-image.png · robots.txt
+├── src/
+│   ├── assets/
+│   ├── components/    Header · Hero · Problem · BeforeAfter · Benefits · Audiences
+│   │                  HowWeWork · Trust · AcademicSuite · CaseStudies (oculto) · Faq · FinalCta · Footer
+│   │   └── ui/        Button · Section · Card · Tabs · WhatsAppButton
+│   ├── data/site.ts   TODOS los textos, enlaces y contactos
+│   ├── layouts/BaseLayout.astro
+│   ├── pages/         index.astro · privacidad.astro · 404.astro
+│   └── styles/global.css
+├── astro.config.mjs · Dockerfile · nginx.conf · package.json
+```
+
+**Regla:** ningún texto visible va dentro de los componentes; todo sale de `src/data/site.ts`.
+
+```bash
+npm create astro@latest . -- --template minimal --typescript strict --install --git false
+npx astro add tailwind sitemap
+npm i @fontsource-variable/inter @fontsource-variable/outfit astro-icon @iconify-json/lucide
+npm run dev        # http://localhost:4321
+npm run build
+```
+
+`astro.config.mjs`: `site: 'https://spiragrados.spiratech.pe'` (provisional, confirmar con el jefe de proyecto).
+
+---
+
+## 9. SEO
 
 - `<title>`: "SpiraGrados | Sistema de grados y títulos para universidades"
-- `meta description`: "Expedientes, sesiones de consejo, resoluciones, diplomas firmados por lotes y padrón SUNEDU en un solo sistema. Solicite una demostración."
+- `meta description`: "Expedientes, resoluciones, diplomas firmados y reportes SUNEDU en un solo sistema. Solicite una demostración para su universidad."
 - Open Graph y Twitter Card.
-- JSON-LD `SoftwareApplication` (`applicationCategory: "EducationalApplication"`, `operatingSystem: "Web"`) y `Organization` (Spira Tech, con `taxID`).
+- JSON-LD `SoftwareApplication` (nombre, descripción corta, `applicationCategory: "EducationalApplication"`, `operatingSystem: "Web"`) y `Organization` (Spira Tech, `taxID` con el RUC). Sin listas de funciones.
 - Un solo `<h1>`, `lang="es-PE"`, sitemap y robots.
+- Medición: lugar preparado para la analítica que indique el jefe de proyecto; clics en correo, teléfono y WhatsApp marcados como conversiones.
 
 ---
 
-## 9. Calidad (criterios de aceptación)
+## 10. Criterios de aceptación
 
+- [ ] Ninguna de las cosas del §1 aparece en la página, el código fuente público ni las imágenes.
+- [ ] Solo se usan los mensajes del §3.
 - [ ] Lighthouse móvil ≥ 95 en las cuatro categorías.
 - [ ] Responsive en 360, 768, 1024 y 1440 px.
 - [ ] Contraste AA, navegación por teclado, `prefers-reduced-motion`.
 - [ ] Sin errores en consola ni advertencias en `npm run build`.
 - [ ] Textos en `src/data/site.ts`.
-- [ ] Ninguna afirmación de "Lo que NO se debe afirmar"; "Próximamente" etiquetado.
-- [ ] Ningún dato real de egresados ni nombre de universidad cliente.
 - [ ] Enlaces de contacto probados.
 
 ---
 
-## 10. Despliegue
+## 11. Despliegue
 
-Sitio estático con nginx en contenedor, detrás del proxy de la VPS de la empresa (dominio y SSL los configura el jefe de proyecto).
+Sitio estático con nginx en contenedor; el jefe de proyecto configura dominio y SSL.
 
 ```dockerfile
 FROM node:22-alpine AS build
@@ -259,33 +251,25 @@ COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
 ```
 
-`nginx.conf`: `gzip on`, caché larga para `/_astro/*`, `try_files $uri $uri/ /404.html`, cabeceras de seguridad (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`).
+`nginx.conf`: `gzip on`, caché larga para `/_astro/*`, `try_files $uri $uri/ /404.html`, cabeceras `X-Content-Type-Options`, `Referrer-Policy` y `X-Frame-Options: DENY`.
 
 ---
 
-## 11. Flujo de trabajo con Git
+## 12. Git y orden de trabajo
 
 - `main` = producción. Ramas `feat/<seccion>` y Pull Request.
-- Commits en español, en imperativo.
-- No subir `node_modules/`, `dist/`, `.env` ni material con datos reales.
+- Commits en español e imperativo.
+- No subir `node_modules/`, `dist/`, `.env` ni material interno.
 
-### Orden sugerido de construcción
-
-1. Proyecto Astro + Tailwind + fuentes + tokens.
-2. `BaseLayout.astro` (SEO) y `site.ts` con todos los textos de este README.
-3. Header + Hero + Footer.
-4. Línea de tiempo del proceso y resto de secciones del §3.
-5. Capturas y diploma de ejemplo con datos ficticios.
-6. Accesibilidad, Lighthouse, responsive.
-7. Dockerfile + nginx.
+Orden sugerido: 1) proyecto Astro, Tailwind, fuentes y tokens · 2) `BaseLayout` con SEO y `site.ts` con los mensajes del §3 · 3) Header, Hero y Footer · 4) resto de secciones · 5) ilustraciones aprobadas · 6) accesibilidad, Lighthouse y responsive · 7) Docker.
 
 ---
 
-## Productos de la familia Spira Tech
+## Familia Spira Tech
 
 - **SpiraGrados** — grados y títulos universitarios (este repo).
 - **CertiSpira** — certificados de estudios (`landing-page-certi-spira`).
-- **SpiraDental** — gestión de clínicas dentales (`landing-page-spira-dental`).
-- **SpiraDocs** — soluciones documentales para instituciones. **Solo nombre y esta frase:** no describir funciones, flujo, tecnología ni diferenciador de SpiraDocs en esta landing (información confidencial).
+- **SpiraDental** — software para clínicas dentales (`landing-page-spira-dental`).
+- **SpiraDocs** — soluciones documentales para instituciones. **Solo nombre y esta frase.**
 
 © SPIRA TECH S.A.C.S. — Ayacucho, Perú.
