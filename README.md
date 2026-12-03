@@ -4,6 +4,8 @@ Página de venta de **SpiraGrados**, la solución de **gestión de grados acadé
 
 Este README es la especificación completa para construir la landing. Está escrito para el practicante y para el asistente de código que use: léelo entero antes de empezar. **Usa solo los textos y mensajes aprobados aquí**; no inventes funciones, precios, clientes ni testimonios, y no agregues detalles del sistema que no estén en este documento.
 
+> **Documento confidencial.** El contenido de este README es información confidencial de SPIRA TECH S.A.C.S., protegida por el Acuerdo de Confidencialidad que firmaste. No lo copies, reenvíes, resumas ni compartas fuera de este repositorio. Su divulgación puede tener consecuencias legales y penales.
+
 ---
 
 ## 1. Regla de oro: vender resultados, no explicar cómo funciona
@@ -28,7 +30,7 @@ Si dudas de si algo se puede publicar, **no lo publiques** y consúltalo con el 
 - **Cliente:** universidades públicas y privadas del Perú y sus escuelas de posgrado.
 - **Quién lee la página:** jefe/a de la unidad de grados y títulos, responsable del registro ante SUNEDU, Secretaría General y autoridades, Oficina de TI y área de compras.
 - **Su dolor:** expedientes en Excel y papel, resoluciones y diplomas hechos uno por uno en Word, reportes a SUNEDU rehechos a mano, firmas de autoridades que tardan semanas.
-- **Objetivo de la página:** que la universidad **solicite una demostración** (conversión principal) o **pida la ficha técnica** (secundaria; se envía por correo, no se descarga libremente).
+- **Objetivo de la página:** que la universidad **solicite una demostración gratuita** (conversión principal) o **pida la ficha técnica** (secundaria; se envía por correo, no se descarga libremente).
 - **Tono:** institucional, sobrio, confiable. Lenguaje del sector (expediente, sesión de consejo, resolución, diploma), sin jerga técnica. Español formal (usted).
 - **Búsquedas objetivo (SEO):** "sistema de grados y títulos", "software grados y títulos universidad", "emisión de diplomas universitarios", "reporte SUNEDU grados y títulos".
 
@@ -68,9 +70,9 @@ Si dudas de si algo se puede publicar, **no lo publiques** y consúltalo con el 
 
 ### Llamadas a la acción
 
-- Principal: **"Solicitar demostración"**
+- Principal: **"Solicitar demostración gratuita"**
 - Secundaria: **"Solicitar ficha técnica"** (abre correo prellenado)
-- Final: **"Agende una demostración para su universidad"**
+- Final: **"Agende una demostración gratuita para su universidad"**
 
 ---
 
@@ -78,7 +80,7 @@ Si dudas de si algo se puede publicar, **no lo publiques** y consúltalo con el 
 
 Una sola página (`/`) con anclas, más `/privacidad` y `404`.
 
-1. **Header fijo:** logo SpiraGrados con "un producto de **Spira Tech**" visible; anclas (Beneficios, Cómo trabajamos, Preguntas); botón "Solicitar demostración".
+1. **Header fijo:** logo SpiraGrados con "un producto de **Spira Tech**" visible; anclas (Beneficios, Cómo trabajamos, Preguntas); botón "Solicitar demostración gratuita".
 2. **Hero:** eyebrow `GRADOS Y TÍTULOS UNIVERSITARIOS`, la propuesta de valor del §3 y los dos CTA. Visual: diploma **genérico estilizado** (sin datos legibles) con sello y QR, o una foto de graduación con licencia libre.
 3. **El problema** (4 tarjetas): "Expedientes en Excel y papel" · "Resoluciones y diplomas hechos uno por uno" · "Reportes a SUNEDU rehechos a mano" · "Firmas que tardan semanas".
 4. **De un proceso lento a uno ordenado** (comparación antes/después en 3 o 4 filas, en lenguaje de resultados; **no** describir los pasos internos del sistema).
@@ -95,7 +97,7 @@ Una sola página (`/`) con anclas, más `/privacidad` y `404`.
     - *¿Dónde se guardan los datos?* En la nube o en los servidores de su universidad, según lo que se acuerde.
     - *¿Cuánto toma implementarlo?* Depende del volumen y de la integración; lo precisamos en la propuesta.
     - *¿Incluye capacitación y soporte?* Sí.
-12. **CTA final:** "Agende una demostración para su universidad", con correo, teléfono y WhatsApp **con el mismo peso**.
+12. **CTA final:** "Agende una demostración gratuita y sin compromiso para su universidad", con correo, teléfono y WhatsApp **con el mismo peso**.
 13. **Footer:** bloque corporativo de Spira Tech (razón social, RUC, dirección), otros productos, `/privacidad`, ©.
 
 ---
@@ -212,7 +214,7 @@ npm run build
 ## 9. SEO
 
 - `<title>`: "SpiraGrados | Sistema de grados y títulos para universidades"
-- `meta description`: "Expedientes, resoluciones, diplomas firmados y reportes SUNEDU en un solo sistema. Solicite una demostración para su universidad."
+- `meta description`: "Expedientes, resoluciones, diplomas firmados y reportes SUNEDU en un solo sistema. Solicite una demostración gratuita."
 - Open Graph y Twitter Card.
 - JSON-LD `SoftwareApplication` (nombre, descripción corta, `applicationCategory: "EducationalApplication"`, `operatingSystem: "Web"`) y `Organization` (Spira Tech, `taxID` con el RUC). Sin listas de funciones.
 - Un solo `<h1>`, `lang="es-PE"`, sitemap y robots.
