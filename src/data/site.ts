@@ -32,5 +32,20 @@ export const site = {
     subtitle: "SpiraGrados ordena las sesiones de consejo, los expedientes, los libros y folios, las resoluciones y los diplomas de su universidad, con firma de autoridades y verificación pública.",
     ctaPrimary: "Solicitar demostración",
     ctaSecondary: "Ver el proceso",
-  }
+  },
+  // 👇 PEGA ESTO AL FINAL, ANTES DE CERRAR EL CORCHETE
+  features: [
+    { title: "Sesiones de consejo", desc: "Cada sesión de consejo, ordenada de principio a fin.", icon: "calendar" },
+    { title: "Expedientes", desc: "Expedientes completos y con historial.", icon: "file-text" },
+    { title: "Personas y egresados", desc: "Menos digitación, menos errores.", icon: "users" },
+    { title: "Libros, folios y diplomas", desc: "Asigne libros y folios de toda una sesión en un clic.", icon: "book-open" },
+    { title: "Documentos oficiales", desc: "Resoluciones y diplomas de toda la sesión en segundos.", icon: "file-badge" },
+    { title: "Reporte SUNEDU", desc: "El padrón SUNEDU listo, sin rehacer Excel.", icon: "bar-chart" },
+    { title: "Cadena de firmas por lotes", desc: "Las autoridades firman toda la sesión en minutos.", icon: "pen-tool" },
+    { title: "Código y QR de verificación", desc: "Cada diploma lleva un código único y QR.", icon: "qr-code" },
+    { title: "Portal público de verificación", desc: "Diplomas verificables por cualquier empleador.", icon: "globe" },
+    { title: "Correcciones controladas", desc: "Documentos bloqueados hasta regenerarlos si hay cambios.", icon: "shield-alert" },
+    { title: "Auditoría", desc: "Trazabilidad lista para cualquier auditoría.", icon: "search" },
+    { title: "Roles", desc: "Permisos específicos para cada área de la universidad.", icon: "lock" },
+  ],
 };
