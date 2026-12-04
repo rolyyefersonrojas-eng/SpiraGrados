@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<section class="py-24 bg-bg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      
+      <!-- Texto -->
+      <div>
+        <h2 class="text-3xl md:text-4xl font-display font-bold text-navy mb-6">
+          Las autoridades firman toda la sesión en minutos
+        </h2>
+        <p class="text-lg text-gray-600 mb-8">
+          La cadena de firmas por lotes agiliza el trabajo de Secretaría General, Decanos y Rector. Cada autoridad ve únicamente los documentos que le corresponden y firma en un solo clic.
+        </p>
+        
+        <div class="space-y-6">
+          <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+            <div class="w-10 h-10 bg-grados-soft text-grados rounded-full flex items-center justify-center font-bold">1</div>
+            <div>
+              <h4 class="font-bold text-navy">Decano</h4>
+              <p class="text-sm text-gray-500">Firma los diplomas de su facultad.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+            <div class="w-10 h-10 bg-grados-soft text-grados rounded-full flex items-center justify-center font-bold">2</div>
+            <div>
+              <h4 class="font-bold text-navy">Secretario General</h4>
+              <p class="text-sm text-gray-500">Firma resoluciones y diplomas.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+            <div class="w-10 h-10 bg-grados-soft text-grados rounded-full flex items-center justify-center font-bold">3</div>
+            <div>
+              <h4 class="font-bold text-navy">Rector</h4>
+              <p class="text-sm text-gray-500">Firma final para oficializar los documentos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual (Portal de verificación) -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 relative">
+        <div class="absolute -top-6 -right-6 w-24 h-24 bg-brand/10 rounded-full blur-2xl"></div>
+        
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 bg-brand text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <Icon name="lucide:qr-code" class="w-8 h-8" />
+          </div>
+          <h3 class="text-xl font-bold text-navy">Verificación Pública</h3>
+          <p class="text-sm text-gray-500 mt-2">Cualquier empleador puede verificar la autenticidad del diploma.</p>
+        </div>
+
+        <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+          <p class="text-xs text-gray-500 mb-2 uppercase tracking-wider font-semibold">Código de Diploma</p>
+          <div class="flex items-center justify-between bg-white border border-gray-300 rounded-lg p-3">
+            <span class="font-mono text-gray-700">SPG-2026-00123</span>
+            <Icon name="lucide:check-circle" class="w-5 h-5 text-green-500" />
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-gray-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
+              <Icon name="lucide:shield-check" class="w-5 h-5" />
+            </div>
+            <div>
+              <p class="text-sm font-bold text-navy">Documento Auténtico</p>
+              <p class="text-xs text-gray-500">Verificado el 03/12/2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
