@@ -1,0 +1,485 @@
+
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
+---
+
+<section
+  id={site.finalCta.id}
+  class="contact-section relative isolate overflow-hidden bg-[#070B1B] py-20 sm:py-28 lg:py-32"
+>
+  <!-- FONDO ANIMADO -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="contact-orb contact-orb-blue absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-blue-600/20 blur-[150px]"></div>
+    <div class="contact-orb contact-orb-violet absolute -bottom-48 -left-40 h-[600px] w-[600px] rounded-full bg-violet-700/20 blur-[150px]"></div>
+    <div class="contact-orb contact-orb-cyan absolute left-1/2 top-1/2 h-[400px] w-[400px] rounded-full bg-cyan-500/[0.08] blur-[130px]"></div>
+
+    <div
+      class="absolute inset-0 opacity-[0.07]"
+      style="background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px); background-size: 65px 65px;"
+    ></div>
+
+    <div class="absolute inset-0 bg-gradient-to-b from-[#070B1B]/10 via-transparent to-[#070B1B]"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- ENCABEZADO -->
+    <div class="contact-reveal mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+      <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-400/25 bg-sky-400/[0.08] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-300 shadow-[0_0_35px_rgba(56,189,248,0.08)] backdrop-blur-xl sm:text-[11px]">
+        <span class="relative flex size-2">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-sky-400 opacity-60"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-sky-400"></span>
+        </span>
+        ESTAMOS PARA AYUDARLE
+      </div>
+
+      <h2 class="text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+        {site.finalCta.title}
+      </h2>
+
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+        Estamos listos para conocer sus necesidades y ayudarle a descubrir cómo SpiraGrados puede contribuir a la gestión académica de su universidad.
+      </p>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div class="contact-reveal contact-main-panel relative mx-auto max-w-5xl overflow-hidden rounded-[1.8rem] border border-white/[0.12] bg-[#101A34]/75 p-5 shadow-[0_30px_100px_rgba(0,0,0,0.48)] backdrop-blur-2xl sm:rounded-[2.5rem] sm:p-9 md:p-12">
+
+      <!-- BORDE LUMINOSO -->
+      <div class="pointer-events-none absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-sky-300/80 to-transparent"></div>
+
+      <!-- LUCES INTERIORES -->
+      <div class="pointer-events-none absolute -right-28 -top-36 h-96 w-96 rounded-full bg-blue-500/[0.13] blur-[100px]"></div>
+      <div class="pointer-events-none absolute -bottom-40 -left-28 h-96 w-96 rounded-full bg-violet-500/[0.12] blur-[100px]"></div>
+
+      <div class="pointer-events-none absolute right-8 top-8 hidden items-center gap-2 opacity-40 sm:flex">
+        <span class="size-1.5 rounded-full bg-sky-300"></span>
+        <span class="size-1.5 rounded-full bg-blue-400"></span>
+        <span class="size-1.5 rounded-full bg-violet-400"></span>
+      </div>
+
+      <div class="relative z-10">
+
+        <!-- MENSAJE -->
+        <div class="contact-reveal mb-10 text-center">
+          <div class="contact-main-icon mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl border border-sky-300/20 bg-gradient-to-br from-sky-400/20 to-blue-600/20 text-sky-300 shadow-[0_10px_40px_rgba(56,189,248,0.12)]">
+            <Icon name="lucide:calendar-check" class="size-8" />
+          </div>
+
+          <h3 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Conversemos sobre su universidad
+          </h3>
+
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+            Elija el canal que prefiera. Nuestro equipo está listo para atenderle.
+          </p>
+        </div>
+
+        <!-- TARJETAS DE CONTACTO -->
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+
+          <!-- WHATSAPP -->
+          <a
+            href={site.contact.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contactar por WhatsApp"
+            class="contact-card contact-card-whatsapp group relative flex min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center"
+          >
+            <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#25D366]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+
+            <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-[#25D366]/20 bg-[#25D366]/10 text-[#25D366]">
+              <Icon name="lucide:message-circle" class="size-7" />
+            </div>
+
+            <div class="mt-5">
+              <p class="text-base font-bold text-white">{site.finalCta.whatsappLabel}</p>
+              <p class="mt-2 text-sm text-slate-300">{site.contact.whatsapp}</p>
+            </div>
+
+            <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-[#4ADE80]">
+              Escribir por WhatsApp
+              <Icon name="lucide:arrow-up-right" class="size-4" />
+            </span>
+
+            <div class="pointer-events-none absolute -bottom-12 -right-12 size-32 rounded-full bg-[#25D366]/[0.07] blur-2xl transition-all duration-500 group-hover:scale-150"></div>
+          </a>
+
+          <!-- CORREO -->
+          <a
+            href={site.contact.demoHref}
+            aria-label="Contactar por correo electrónico"
+            class="contact-card contact-card-email group relative flex min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center"
+          >
+            <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-indigo-300/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+
+            <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+              <Icon name="lucide:mail" class="size-7" />
+            </div>
+
+            <div class="mt-5 min-w-0 max-w-full">
+              <p class="text-base font-bold text-white">{site.finalCta.emailLabel}</p>
+              <p class="mt-2 break-all text-sm text-slate-300">{site.contact.email}</p>
+            </div>
+
+            <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-indigo-300">
+              Enviar correo
+              <Icon name="lucide:arrow-up-right" class="size-4" />
+            </span>
+
+            <div class="pointer-events-none absolute -bottom-12 -right-12 size-32 rounded-full bg-indigo-500/[0.08] blur-2xl transition-all duration-500 group-hover:scale-150"></div>
+          </a>
+
+          <!-- TELÉFONO -->
+          <a
+            href={`tel:${site.contact.phone.replace(/\s/g, '')}`}
+            aria-label="Llamar por teléfono"
+            class="contact-card contact-card-phone group relative flex min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center"
+          >
+            <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+
+            <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
+              <Icon name="lucide:phone" class="size-7" />
+            </div>
+
+            <div class="mt-5">
+              <p class="text-base font-bold text-white">{site.finalCta.phoneLabel}</p>
+              <p class="mt-2 text-sm text-slate-300">{site.contact.phone}</p>
+            </div>
+
+            <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-violet-300">
+              Llamar por teléfono
+              <Icon name="lucide:arrow-up-right" class="size-4" />
+            </span>
+
+            <div class="pointer-events-none absolute -bottom-12 -right-12 size-32 rounded-full bg-violet-500/[0.08] blur-2xl transition-all duration-500 group-hover:scale-150"></div>
+          </a>
+
+        </div>
+
+        <!-- PIE DEL PANEL -->
+        <div class="contact-reveal mt-9 flex flex-col items-center justify-center gap-3 border-t border-white/[0.09] pt-7 text-center sm:flex-row sm:gap-4">
+          <div class="flex size-9 shrink-0 items-center justify-center rounded-full border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
+            <Icon name="lucide:shield-check" class="size-4" />
+          </div>
+
+          <p class="text-sm leading-6 text-slate-300">
+            <span class="font-semibold text-white">Sin compromiso.</span>
+            Respuesta en menos de 24 horas hábiles.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FIRMA INFERIOR -->
+    <div class="contact-reveal mt-10 flex flex-wrap items-center justify-center gap-3 text-center text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-500 sm:text-[10px] sm:tracking-[0.25em]">
+      <span class="h-px w-8 bg-gradient-to-r from-transparent to-slate-600"></span>
+      SPIRA TECH
+      <span class="size-1 rounded-full bg-sky-400"></span>
+      TECNOLOGÍA PARA LA GESTIÓN ACADÉMICA
+      <span class="h-px w-8 bg-gradient-to-l from-transparent to-slate-600"></span>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    isolation: isolate;
+  }
+
+  /* Luces animadas del fondo */
+  .contact-orb {
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .contact-orb-blue {
+    animation: contactFloatBlue 14s ease-in-out infinite alternate;
+  }
+
+  .contact-orb-violet {
+    animation: contactFloatViolet 17s ease-in-out infinite alternate;
+  }
+
+  .contact-orb-cyan {
+    animation: contactFloatCyan 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes contactFloatBlue {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-35px, 28px, 0) scale(1.12); }
+  }
+
+  @keyframes contactFloatViolet {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(35px, -25px, 0) scale(1.1); }
+  }
+
+  @keyframes contactFloatCyan {
+    from { transform: translate3d(-50%, -50%, 0) scale(.92); }
+    to { transform: translate3d(-45%, -55%, 0) scale(1.12); }
+  }
+
+  /* Panel */
+  .contact-main-panel {
+    box-shadow:
+      0 30px 100px rgba(0, 0, 0, .42),
+      0 0 55px rgba(56, 189, 248, .045),
+      inset 0 1px 0 rgba(255, 255, 255, .06);
+    transition:
+      border-color .5s ease,
+      box-shadow .5s ease;
+  }
+
+  .contact-main-panel:hover {
+    border-color: rgba(125, 211, 252, .22);
+    box-shadow:
+      0 35px 110px rgba(0, 0, 0, .5),
+      0 0 65px rgba(56, 189, 248, .075),
+      inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+
+  /* Tarjetas */
+  .contact-card {
+    isolation: isolate;
+    transform: translateZ(0);
+    transition:
+      transform .55s cubic-bezier(.2,.8,.2,1),
+      border-color .45s ease,
+      background-color .45s ease,
+      box-shadow .45s ease;
+  }
+
+  .contact-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255,255,255,.075),
+      transparent 55%
+    );
+    transition: opacity .5s ease;
+  }
+
+  .contact-card:hover::before {
+    opacity: 1;
+  }
+
+  .contact-card-whatsapp:hover {
+    transform: translateY(-9px);
+    border-color: rgba(37, 211, 102, .5);
+    background-color: rgba(37, 211, 102, .07);
+    box-shadow: 0 20px 50px rgba(37, 211, 102, .12);
+  }
+
+  .contact-card-email:hover {
+    transform: translateY(-9px);
+    border-color: rgba(129, 140, 248, .5);
+    background-color: rgba(99, 102, 241, .07);
+    box-shadow: 0 20px 50px rgba(99, 102, 241, .13);
+  }
+
+  .contact-card-phone:hover {
+    transform: translateY(-9px);
+    border-color: rgba(167, 139, 250, .5);
+    background-color: rgba(139, 92, 246, .07);
+    box-shadow: 0 20px 50px rgba(139, 92, 246, .13);
+  }
+
+  .contact-icon {
+    position: relative;
+    transition:
+      transform .55s cubic-bezier(.2,.8,.2,1),
+      box-shadow .45s ease;
+  }
+
+  .contact-card:hover .contact-icon {
+    transform: translateY(-4px) scale(1.09) rotate(-4deg);
+  }
+
+  .contact-card-whatsapp:hover .contact-icon {
+    box-shadow: 0 0 30px rgba(37, 211, 102, .2);
+  }
+
+  .contact-card-email:hover .contact-icon {
+    box-shadow: 0 0 30px rgba(129, 140, 248, .2);
+  }
+
+  .contact-card-phone:hover .contact-icon {
+    box-shadow: 0 0 30px rgba(167, 139, 250, .2);
+  }
+
+  .contact-main-icon {
+    animation: contactIconFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes contactIconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* Animaciones reversibles al entrar y salir del viewport */
+  .contact-section.contact-motion-ready .contact-reveal,
+  .contact-section.contact-motion-ready .contact-card {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 38px, 0) scale(.985);
+    filter: blur(6px);
+    transition:
+      opacity .75s ease,
+      transform .95s cubic-bezier(.16,1,.3,1),
+      filter .75s ease,
+      visibility .75s ease;
+    will-change: opacity, transform, filter;
+  }
+
+  .contact-section.contact-motion-ready .contact-reveal.is-visible,
+  .contact-section.contact-motion-ready .contact-card.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+
+  /* Entrada escalonada */
+  .contact-section.contact-motion-ready .contact-card:nth-child(1) {
+    transition-delay: 80ms;
+  }
+
+  .contact-section.contact-motion-ready .contact-card:nth-child(2) {
+    transition-delay: 190ms;
+  }
+
+  .contact-section.contact-motion-ready .contact-card:nth-child(3) {
+    transition-delay: 300ms;
+  }
+
+  /* Móviles */
+  @media (max-width: 640px) {
+    .contact-card {
+      min-height: 195px;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .contact-orb {
+      opacity: .65;
+    }
+
+    .contact-section.contact-motion-ready .contact-reveal,
+    .contact-section.contact-motion-ready .contact-card {
+      transform: translate3d(0, 25px, 0);
+    }
+
+    .contact-section.contact-motion-ready .contact-reveal.is-visible,
+    .contact-section.contact-motion-ready .contact-card.is-visible {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* Accesibilidad */
+  @media (prefers-reduced-motion: reduce) {
+    .contact-orb,
+    .contact-main-icon,
+    .contact-card,
+    .contact-icon {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .contact-section.contact-motion-ready .contact-reveal,
+    .contact-section.contact-motion-ready .contact-card {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      filter: none;
+    }
+  }
+</style>
+
+<script>
+  const initContactAnimations = () => {
+    const sections = document.querySelectorAll<HTMLElement>(
+      '.contact-section:not([data-contact-initialized])'
+    );
+
+    sections.forEach((section) => {
+      section.dataset.contactInitialized = 'true';
+
+      const elements = Array.from(
+        section.querySelectorAll<HTMLElement>(
+          '.contact-reveal, .contact-card'
+        )
+      );
+
+      const motionPreference = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      );
+
+      if (
+        !('IntersectionObserver' in window) ||
+        motionPreference.matches
+      ) {
+        elements.forEach((element) => {
+          element.classList.add('is-visible');
+        });
+        return;
+      }
+
+      section.classList.add('contact-motion-ready');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const element = entry.target as HTMLElement;
+
+            element.classList.toggle(
+              'is-visible',
+              entry.isIntersecting
+            );
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -45px 0px'
+        }
+      );
+
+      elements.forEach((element) => {
+        observer.observe(element);
+      });
+
+      motionPreference.addEventListener('change', (event) => {
+        if (event.matches) {
+          observer.disconnect();
+          section.classList.remove('contact-motion-ready');
+
+          elements.forEach((element) => {
+            element.classList.add('is-visible');
+          });
+        } else {
+          section.classList.add('contact-motion-ready');
+
+          elements.forEach((element) => {
+            element.classList.remove('is-visible');
+            observer.observe(element);
+          });
+        }
+      });
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', initContactAnimations);
+  document.addEventListener('astro:page-load', initContactAnimations);
+
+  initContactAnimations();
+</script>

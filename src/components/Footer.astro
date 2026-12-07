@@ -1,39 +1,400 @@
 ---
 import { site } from '../data/site';
+import { Icon } from 'astro-icon/components';
+
 const year = new Date().getFullYear();
+const footer = site.footer;
 ---
 
-<footer class="bg-navy text-white py-12 mt-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div>
-        <a href="/" class="text-2xl font-display font-bold tracking-tight mb-4 inline-block">
-          Spira<span class="text-sky">Grados</span>
+<footer class="footer-section relative isolate overflow-hidden bg-[#080D1D] pt-14 pb-7 text-white sm:pt-16">
+
+  <!-- FONDO -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div class="footer-glow absolute -top-40 left-[15%] h-80 w-80 rounded-full bg-brand/15 blur-[110px]"></div>
+    <div class="footer-glow footer-glow-two absolute -bottom-40 right-[10%] h-96 w-96 rounded-full bg-grados/15 blur-[120px]"></div>
+
+    <div class="absolute inset-0 opacity-[0.025]"
+      style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 30px 30px;">
+    </div>
+
+    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- COLUMNAS -->
+    <div class="mb-11 grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+
+      <!-- MARCA -->
+      <div class="footer-reveal footer-item" style="--delay: 0ms">
+
+        <div class="mb-5 flex items-center gap-3">
+          <img
+            src="/logo-spira.png"
+            alt="Spira Tech"
+            class="h-9 w-auto object-contain transition duration-500 hover:scale-105"
+          />
+
+          <div class="border-l border-white/20 pl-3">
+            <p class="text-lg font-extrabold leading-none">
+              Spira<span class="text-brand">Grados</span>
+            </p>
+            <p class="mt-1 text-[9px] uppercase tracking-[0.16em] text-slate-400">
+              {footer.tagline}
+            </p>
+          </div>
+        </div>
+
+        <p class="mb-5 max-w-xs text-[13px] leading-6 text-slate-400">
+          Desarrollamos software y soluciones tecnológicas a medida para convertir ideas en soluciones digitales.
+        </p>
+
+        <a
+          href={site.contact.datasheetHref}
+          class="group inline-flex items-center gap-2.5 text-xs font-bold text-slate-200 transition hover:text-brand"
+        >
+          <span class="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-brand transition group-hover:border-brand/40 group-hover:bg-brand/10">
+            <Icon name="lucide:file-text" class="size-4" />
+          </span>
+          Solicitar ficha técnica
+          <Icon name="lucide:arrow-up-right" class="size-3.5 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
         </a>
-        <p class="text-sm text-gray-300 mb-4">{site.contact.company}</p>
-        <ul class="text-sm text-gray-400 space-y-2">
-          <li>RUC: {site.contact.ruc}</li>
-          <li>{site.contact.address}</li>
+
+        <div class="mt-6 flex items-center gap-3">
+          <a
+            href={site.contact.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook de Spira Tech"
+            class="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-400 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:text-brand"
+          >
+            <Icon name="lucide:facebook" class="size-4" />
+          </a>
+          <span class="text-[11px] text-slate-500">Síguenos en redes sociales</span>
+        </div>
+      </div>
+
+      <!-- PRODUCTOS -->
+      <div class="footer-reveal footer-item" style="--delay: 100ms">
+        <h4 class="footer-heading mb-5">
+          <span class="h-4 w-1 rounded-full bg-brand"></span>
+          Nuestros Productos
+        </h4>
+
+        <ul class="space-y-3.5 text-[13px] text-slate-400">
+          {footer.otherProducts.map((product) => (
+            <li>
+              <a href={product.href} class="group flex items-center justify-between gap-2 transition duration-300 hover:translate-x-1 hover:text-white">
+                <span class="flex items-center gap-2.5">
+                  <span class="size-1.5 rounded-full bg-brand/60 transition group-hover:scale-150 group-hover:bg-brand"></span>
+                  {product.name}
+                </span>
+                <Icon name="lucide:arrow-up-right" class="size-3.5 opacity-0 transition group-hover:opacity-100" />
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
-      <div>
-        <h4 class="font-semibold mb-4">Producto</h4>
-        <ul class="text-sm text-gray-400 space-y-2">
-          <li><a href="#proceso" class="hover:text-white transition-colors">Proceso</a></li>
-          <li><a href="#funciones" class="hover:text-white transition-colors">Funciones</a></li>
-          <li><a href="#sunedu" class="hover:text-white transition-colors">SUNEDU</a></li>
+
+      <!-- CONTACTO -->
+      <div class="footer-reveal footer-item" style="--delay: 200ms">
+        <h4 class="footer-heading mb-5">
+          <span class="h-4 w-1 rounded-full bg-grados"></span>
+          Contáctanos
+        </h4>
+
+        <ul class="space-y-4 text-[13px]">
+
+          <li class="flex items-start gap-3">
+            <span class="footer-contact-icon">
+              <Icon name="lucide:mail" class="size-4" />
+            </span>
+            <div class="min-w-0">
+              <p class="mb-1 text-[11px] text-slate-500">Escríbenos</p>
+              <a href={`mailto:${site.contact.email}`} class="break-all font-semibold text-slate-200 transition hover:text-brand">
+                {site.contact.email}
+              </a>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <span class="footer-contact-icon">
+              <Icon name="lucide:map-pin" class="size-4" />
+            </span>
+            <div class="min-w-0">
+              <p class="mb-1 text-[11px] text-slate-500">Dirección</p>
+              <p class="font-semibold leading-5 text-slate-200">{site.contact.address}</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <span class="footer-contact-icon">
+              <Icon name="lucide:phone" class="size-4" />
+            </span>
+            <div>
+              <p class="mb-1 text-[11px] text-slate-500">Llamadas</p>
+              <a href={`tel:${site.contact.phone}`} class="font-semibold text-slate-200 transition hover:text-brand">
+                {site.contact.phone}
+              </a>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <span class="footer-contact-icon footer-whatsapp">
+              <Icon name="lucide:message-circle" class="size-4" />
+            </span>
+            <div>
+              <p class="mb-1 text-[11px] text-slate-500">WhatsApp</p>
+              <a href={site.contact.whatsappLink} target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-200 transition hover:text-[#25D366]">
+                {site.contact.whatsapp}
+              </a>
+            </div>
+          </li>
+
         </ul>
       </div>
-      <div>
-        <h4 class="font-semibold mb-4">Contacto</h4>
-        <ul class="text-sm text-gray-400 space-y-2">
-          <li><a href={`mailto:${site.contact.email}`} class="hover:text-white transition-colors">{site.contact.email}</a></li>
-          <li><a href={`tel:${site.contact.phone}`} class="hover:text-white transition-colors">{site.contact.phone}</a></li>
-        </ul>
+
+      <!-- EMPRESA -->
+      <div class="footer-reveal footer-item" style="--delay: 300ms">
+        <h4 class="footer-heading mb-5">
+          <span class="h-4 w-1 rounded-full bg-grados"></span>
+          Empresa
+        </h4>
+
+        <div class="footer-company-card group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-4 transition duration-500 hover:-translate-y-1 hover:border-brand/30">
+
+          <div class="pointer-events-none absolute -right-12 -top-12 size-32 rounded-full bg-brand/10 blur-3xl transition group-hover:bg-brand/20"></div>
+
+          <div class="relative">
+            <div class="mb-4 flex size-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand">
+              <Icon name="lucide:building-2" class="size-5" />
+            </div>
+
+            <p class="mb-3 text-sm font-bold leading-relaxed text-white">
+              {site.contact.company}
+            </p>
+
+            <div class="mb-4 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-black/20 px-2.5 py-1.5">
+              <Icon name="lucide:badge-check" class="size-3.5 text-brand" />
+              <span class="text-[11px] font-medium text-slate-300">
+                RUC: {site.contact.ruc}
+              </span>
+            </div>
+
+            <div class="mb-3 h-px bg-gradient-to-r from-brand/30 to-transparent"></div>
+
+            <p class="text-[11px] leading-5 text-slate-400">
+              Spira Tech es una empresa peruana dedicada al desarrollo de software y soluciones tecnológicas para instituciones.
+            </p>
+
+            <div class="mt-4 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.14em] text-brand">
+              <span class="size-1.5 animate-pulse rounded-full bg-brand"></span>
+              Tecnología e innovación
+            </div>
+          </div>
+        </div>
       </div>
+
     </div>
-    <div class="border-t border-gray-700 mt-12 pt-8 text-sm text-gray-400">
-      <p>© {year} {site.contact.company}. Todos los derechos reservados.</p>
+
+    <!-- SEPARADOR -->
+    <div class="footer-divider mb-6 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
+
+      <p class="text-[11px] leading-relaxed text-slate-500">
+        © {year} <span class="font-semibold text-slate-300">{site.contact.company}</span>.
+        Todos los derechos reservados.
+        <span class="text-slate-600">— Ayacucho, Perú.</span>
+      </p>
+
+      <div class="flex items-center gap-5">
+        <a href={footer.privacyHref} class="group flex items-center gap-2 text-[11px] text-slate-500 transition hover:text-white">
+          <Icon name="lucide:shield-check" class="size-4 transition group-hover:text-brand" />
+          {footer.privacyLabel}
+        </a>
+
+        <span class="h-4 w-px bg-white/10"></span>
+
+        <a
+          href="#"
+          aria-label="Volver arriba"
+          class="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-400 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-brand/10 hover:text-brand"
+        >
+          <Icon name="lucide:arrow-up" class="size-4" />
+        </a>
+      </div>
+
     </div>
+
   </div>
 </footer>
+
+<style>
+  .footer-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .footer-contact-icon {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 11px;
+    background: rgb(255 255 255 / 5%);
+    color: var(--color-brand, #4f9dd6);
+    transition: all 300ms ease;
+  }
+
+  .footer-contact-icon:hover {
+    transform: translateY(-3px);
+    background: rgb(79 157 214 / 12%);
+    border-color: rgb(79 157 214 / 35%);
+  }
+
+  .footer-whatsapp {
+    color: #25d366;
+  }
+
+  /* ENTRADA Y SALIDA */
+  .footer-section.footer-motion-ready .footer-reveal,
+  .footer-section.footer-motion-ready .footer-divider,
+  .footer-section.footer-motion-ready .footer-bottom {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 30px, 0);
+    filter: blur(4px);
+    transition:
+      opacity 700ms ease,
+      transform 900ms cubic-bezier(.16, 1, .3, 1),
+      filter 700ms ease,
+      visibility 700ms ease;
+    will-change: opacity, transform, filter;
+  }
+
+  .footer-section.footer-motion-ready .footer-reveal.is-visible,
+  .footer-section.footer-motion-ready .footer-divider.is-visible,
+  .footer-section.footer-motion-ready .footer-bottom.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+
+  .footer-section.footer-motion-ready .footer-item {
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .footer-section.footer-motion-ready .footer-divider {
+    transform: scaleX(.2);
+    transform-origin: left;
+  }
+
+  .footer-section.footer-motion-ready .footer-divider.is-visible {
+    transform: scaleX(1);
+  }
+
+  /* LUCES AMBIENTALES */
+  .footer-glow {
+    animation: footerGlow 12s ease-in-out infinite alternate;
+  }
+
+  .footer-glow-two {
+    animation-delay: -6s;
+  }
+
+  @keyframes footerGlow {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(18px, -14px, 0) scale(1.1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-section.footer-motion-ready .footer-reveal,
+    .footer-section.footer-motion-ready .footer-divider,
+    .footer-section.footer-motion-ready .footer-bottom {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      filter: none;
+      transition: none;
+    }
+
+    .footer-glow {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const initFooterAnimations = () => {
+    const footers = document.querySelectorAll<HTMLElement>(
+      '.footer-section:not([data-animations-initialized])'
+    );
+
+    footers.forEach((footer) => {
+      footer.dataset.animationsInitialized = 'true';
+
+      const elements = Array.from(
+        footer.querySelectorAll<HTMLElement>(
+          '.footer-reveal, .footer-divider, .footer-bottom'
+        )
+      );
+
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      );
+
+      if (!('IntersectionObserver' in window) || reducedMotion.matches) {
+        elements.forEach((element) => element.classList.add('is-visible'));
+        return;
+      }
+
+      footer.classList.add('footer-motion-ready');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle(
+            'is-visible',
+            entry.isIntersecting
+          );
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      elements.forEach((element) => observer.observe(element));
+
+      reducedMotion.addEventListener?.('change', (event) => {
+        if (event.matches) {
+          observer.disconnect();
+          footer.classList.remove('footer-motion-ready');
+          elements.forEach((element) => element.classList.add('is-visible'));
+        } else {
+          footer.classList.add('footer-motion-ready');
+          elements.forEach((element) => {
+            element.classList.remove('is-visible');
+            observer.observe(element);
+          });
+        }
+      });
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', initFooterAnimations);
+  document.addEventListener('astro:page-load', initFooterAnimations);
+  initFooterAnimations();
+</script>

@@ -1,0 +1,1483 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
+
+const howWeWork = site.howWeWork;
+
+// Mantenemos tus iconos e imágenes intactos
+const visualConfig = [
+  {
+    icon: "lucide:monitor-play",
+    accent: "blue",
+    image: "/images/01-gestion-academica.png",
+    imageAlt: "Gestión académica universitaria con SpiraGrados"
+  },
+  {
+    icon: "lucide:file-check-2",
+    accent: "indigo",
+    image: "/images/02-diploma-y-graduacion.png",
+    imageAlt: "Diplomas y graduación universitaria"
+  },
+  {
+    icon: "lucide:graduation-cap",
+    accent: "sky",
+    image: "/images/03-verificacion-digital.png",
+    imageAlt: "Verificación digital de documentos académicos"
+  },
+  {
+    icon: "lucide:headset",
+    accent: "violet",
+    image: "/images/04-soporte-universitario.png",
+    imageAlt: "Acompañamiento y soporte universitario"
+  }
+];
+
+const steps = howWeWork.steps.map((step, index) => ({
+  ...step,
+  number: `0${index + 1}`,
+  ...visualConfig[index]
+}));
+---
+
+<section id={howWeWork.id} class="how-section" data-how-section>
+
+  <div class="how-background" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-light light-one"></div>
+    <div class="ambient-light light-two"></div>
+    <div class="ambient-light light-three"></div>
+    <div class="background-line"></div>
+  </div>
+
+  <div class="how-container">
+
+    <header class="how-header" data-reveal>
+
+      <div class="section-eyebrow">
+        <span class="eyebrow-indicator">
+          <span></span>
+        </span>
+        CÓMO TRABAJAMOS CON SU UNIVERSIDAD
+      </div>
+
+      <h2 class="how-title">
+        Estamos a su lado
+        <span class="heading-gradient">
+          en cada etapa del proceso
+        </span>
+      </h2>
+
+      <div class="heading-decoration">
+        <span></span>
+        <Icon name="lucide:landmark" />
+        <span></span>
+      </div>
+
+    </header>
+
+    <div class="process-wrapper">
+
+      <div class="timeline-track" aria-hidden="true">
+        <div class="timeline-progress"></div>
+        <div class="timeline-pulse"></div>
+      </div>
+
+      <div class="process-grid">
+
+        {steps.map((step, index) => (
+
+          <article
+            class={`process-card process-${step.accent}`}
+            style={`--card-delay: ${index * 140}ms`}
+            data-reveal
+          >
+
+            <div class="step-header">
+
+              <div class="step-number">
+                <span>{step.number}</span>
+                <div class="number-ring"></div>
+              </div>
+
+              <span class="step-caption">
+                ETAPA {step.number}
+              </span>
+
+            </div>
+
+            <div class="card-inner">
+
+              <div class="card-glow"></div>
+
+              <div class="process-image">
+
+                <img
+                  src={step.image}
+                  alt={step.imageAlt}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : "auto"}
+                  decoding="async"
+                  width="800"
+                  height="500"
+                />
+
+                <div class="image-overlay"></div>
+
+                <div class="image-tag">
+                  <span class="image-tag-dot"></span>
+                  SPIRAGRADOS
+                </div>
+
+                <div class="image-counter">
+                  {step.number} / 04
+                </div>
+
+              </div>
+
+              <div class="card-content">
+
+                <div class="icon-container">
+                  <Icon name={step.icon} />
+                  <div class="icon-halo"></div>
+                </div>
+
+                <h3 class="step-title">
+                  {step.title}
+                </h3>
+
+                <p class="step-description">
+                  {step.text}
+                </p>
+
+                <div class="card-footer">
+
+                  <div class="card-divider"></div>
+
+                  <div class="footer-content">
+                    <span class="brand-label">
+                      SPIRAGRADOS
+                    </span>
+
+                    <div class="card-arrow">
+                      <Icon name="lucide:arrow-up-right" />
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="card-top-line"></div>
+
+            </div>
+
+          </article>
+
+        ))}
+
+      </div>
+    </div>
+
+    <div class="trust-panel" data-reveal>
+
+      <div class="trust-background"></div>
+      <div class="trust-orb"></div>
+
+      <div class="trust-content">
+
+        <div class="trust-icon">
+          <Icon name="lucide:handshake" />
+        </div>
+
+        <div class="trust-text">
+
+          <span class="trust-label">
+            COMPROMISO Y CONFIANZA
+          </span>
+
+          <h3>
+            Su universidad cuenta con un aliado.
+          </h3>
+
+          <p>
+            Tecnología, acompañamiento y soporte para una gestión académica más eficiente.
+          </p>
+
+        </div>
+
+        <a
+          href={site.contact.demoHref}
+          class="trust-button"
+        >
+          Solicitar demostración gratuita
+          <Icon name="lucide:arrow-right" />
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="bottom-message" data-reveal>
+
+      <div class="bottom-item">
+        <Icon name="lucide:shield-check" />
+        <span>Gestión segura</span>
+      </div>
+
+      <div class="bottom-item">
+        <Icon name="lucide:users" />
+        <span>Acompañamiento cercano</span>
+      </div>
+
+      <div class="bottom-item">
+        <Icon name="lucide:graduation-cap" />
+        <span>Experiencia académica</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+/* ==========================================
+   SECCIÓN PRINCIPAL
+========================================== */
+
+.how-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 0;
+  background: #071329;
+  color: #f8faff;
+}
+
+.how-container {
+  position: relative;
+  z-index: 2;
+  width: min(1440px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.how-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(115,157,224,.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(115,157,224,.09) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent 95%);
+}
+
+.ambient-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  animation: ambientFloat 17s ease-in-out infinite alternate;
+}
+
+.light-one {
+  width: 480px;
+  height: 480px;
+  top: -180px;
+  left: -150px;
+  background: rgba(37,99,235,.22);
+}
+
+.light-two {
+  width: 420px;
+  height: 420px;
+  top: 25%;
+  right: -180px;
+  background: rgba(99,72,255,.18);
+  animation-delay: -5s;
+}
+
+.light-three {
+  width: 380px;
+  height: 380px;
+  bottom: -170px;
+  left: 35%;
+  background: rgba(14,165,233,.15);
+  animation-delay: -9s;
+}
+
+.background-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 75%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #3185ff,
+    #8065ff,
+    transparent
+  );
+}
+
+@keyframes ambientFloat {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(20px,25px,0) scale(1.07); }
+  100% { transform: translate3d(-20px,40px,0) scale(.96); }
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.how-header {
+  max-width: 850px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 19px;
+  border: 1px solid rgba(96,165,250,.27);
+  border-radius: 999px;
+  background: rgba(49,133,255,.09);
+  color: #91c4ff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  backdrop-filter: blur(15px);
+}
+
+.eyebrow-indicator {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52a5ff;
+  box-shadow: 0 0 12px #3185ff;
+}
+
+.eyebrow-indicator span {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(82,165,255,.55);
+  border-radius: 50%;
+  animation: indicatorPulse 2s ease-out infinite;
+}
+
+@keyframes indicatorPulse {
+  0% { transform: scale(.7); opacity: .9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.how-title {
+  margin-top: 30px;
+  color: #fff;
+  font-size: clamp(36px, 5vw, 59px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.heading-gradient {
+  display: block;
+  margin-top: 9px;
+  background: linear-gradient(
+    100deg,
+    #61b3ff,
+    #80a6ff 48%,
+    #b19aff
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.how-description {
+  max-width: 760px;
+  margin: 23px auto 0;
+  color: #a8b8cf;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.heading-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 32px;
+  color: #86bfff;
+}
+
+.heading-decoration svg {
+  width: 22px;
+  height: 22px;
+}
+
+.heading-decoration span {
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #469cff);
+}
+
+.heading-decoration span:last-child {
+  background: linear-gradient(90deg, #8065ff, transparent);
+}
+
+/* ==========================================
+   LÍNEA DEL PROCESO
+========================================== */
+
+.process-wrapper {
+  position: relative;
+}
+
+.timeline-track {
+  position: absolute;
+  z-index: 1;
+  top: 35px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(125,160,207,.16);
+}
+
+.timeline-progress {
+  width: 0;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#3185ff,#52b7ff,#8c75ff);
+  box-shadow: 0 0 14px rgba(49,133,255,.65);
+  transition: width 2s cubic-bezier(.16,1,.3,1);
+}
+
+.how-section.is-active .timeline-progress {
+  width: 100%;
+}
+
+.timeline-pulse {
+  position: absolute;
+  top: -3px;
+  left: -30px;
+  width: 35px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a8d8ff;
+  filter: blur(5px);
+  opacity: 0;
+}
+
+.how-section.is-active .timeline-pulse {
+  animation: timelineTravel 2.1s ease-out forwards;
+}
+
+@keyframes timelineTravel {
+  0% { left: 0; opacity: 0; }
+  10% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ==========================================
+   CUADRÍCULA
+========================================== */
+
+.process-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.process-card {
+  min-width: 0;
+}
+
+/* ==========================================
+   NÚMEROS
+========================================== */
+
+.step-header {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+
+.step-number {
+  position: relative;
+  display: flex;
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(96,165,250,.34);
+  border-radius: 50%;
+  background: linear-gradient(145deg,#173965,#102342);
+  color: #b7d8ff;
+  box-shadow:
+    0 0 0 7px #071329,
+    0 0 0 8px rgba(96,165,250,.15),
+    0 10px 30px rgba(0,0,0,.24);
+  font-size: 20px;
+  font-weight: 900;
+  transition: all .45s ease;
+}
+
+.step-number span {
+  position: relative;
+  z-index: 2;
+}
+
+.number-ring {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(96,165,250,.35);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.8);
+  transition: all .4s ease;
+}
+
+.step-caption {
+  color: #8fa5c2;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+/* ==========================================
+   TARJETAS
+========================================== */
+
+.card-inner {
+  position: relative;
+  display: flex;
+  min-height: 575px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(130,165,211,.19);
+  border-radius: 25px;
+  background: linear-gradient(145deg,#142a49 0%,#0e2039 100%);
+  box-shadow:
+    0 18px 45px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.035);
+  transition:
+    transform .5s cubic-bezier(.16,1,.3,1),
+    border-color .4s ease,
+    box-shadow .5s ease;
+}
+
+/* ==========================================
+   IMÁGENES
+========================================== */
+
+.process-image {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #102b4f;
+}
+
+.process-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+  transition: transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5,18,39,.75) 0%,
+    rgba(5,18,39,.12) 48%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.image-tag {
+  position: absolute;
+  bottom: 15px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.image-tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #65b6ff;
+  box-shadow: 0 0 10px #65b6ff;
+}
+
+.image-counter {
+  position: absolute;
+  right: 14px;
+  bottom: 13px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 7px;
+  background: rgba(8,25,50,.48);
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================
+   DETALLES DECORATIVOS
+========================================== */
+
+.card-glow {
+  position: absolute;
+  top: 120px;
+  right: -100px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(49,133,255,.15);
+  filter: blur(65px);
+  opacity: .55;
+  transition: all .6s ease;
+  pointer-events: none;
+}
+
+.card-top-line {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(91,166,255,.6),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* ==========================================
+   CONTENIDO
+========================================== */
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 25px;
+}
+
+.icon-container {
+  position: relative;
+  display: flex;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 23px;
+  border: 1px solid rgba(96,165,250,.28);
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    rgba(37,99,235,.29),
+    rgba(30,64,175,.14)
+  );
+  color: #8dc6ff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.icon-container svg {
+  position: relative;
+  z-index: 2;
+  width: 25px;
+  height: 25px;
+}
+
+.icon-halo {
+  position: absolute;
+  inset: -7px;
+  border: 1px solid rgba(96,165,250,.16);
+  border-radius: 22px;
+  opacity: .7;
+  transition: all .5s ease;
+}
+
+/* COLORES DE CADA ETAPA */
+
+.process-indigo .step-number {
+  border-color: rgba(129,140,248,.38);
+  color: #c2c5ff;
+}
+
+.process-sky .step-number {
+  border-color: rgba(56,189,248,.38);
+  color: #a5e3ff;
+}
+
+.process-violet .step-number {
+  border-color: rgba(167,139,250,.38);
+  color: #d5c3ff;
+}
+
+.process-indigo .card-glow {
+  background: rgba(99,102,241,.20);
+}
+
+.process-sky .card-glow {
+  background: rgba(14,165,233,.19);
+}
+
+.process-violet .card-glow {
+  background: rgba(139,92,246,.20);
+}
+
+.process-indigo .icon-container {
+  color: #a9b3ff;
+  border-color: rgba(129,140,248,.34);
+  background: linear-gradient(145deg,rgba(79,70,229,.3),rgba(67,56,202,.13));
+}
+
+.process-sky .icon-container {
+  color: #8de0ff;
+  border-color: rgba(56,189,248,.32);
+  background: linear-gradient(145deg,rgba(14,165,233,.26),rgba(3,105,161,.12));
+}
+
+.process-violet .icon-container {
+  color: #c4a7ff;
+  border-color: rgba(167,139,250,.34);
+  background: linear-gradient(145deg,rgba(139,92,246,.29),rgba(109,40,217,.12));
+}
+
+/* ==========================================
+   TEXTOS
+========================================== */
+
+.step-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #8cc5ff;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.6;
+  letter-spacing: .11em;
+}
+
+.label-line {
+  width: 17px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg,#3185ff,#8065ff);
+}
+
+.step-title {
+  color: #f8faff;
+  font-size: 21px;
+  font-weight: 850;
+  line-height: 1.3;
+  transition: color .35s ease;
+}
+
+.step-description {
+  margin-top: 15px;
+  color: #b1c0d4;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* ==========================================
+   PIE DE TARJETA
+========================================== */
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.card-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(96,165,250,.36),
+    rgba(255,255,255,.07),
+    transparent
+  );
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.brand-label {
+  color: #7288a7;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .17em;
+}
+
+.card-arrow {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(96,165,250,.24);
+  border-radius: 50%;
+  background: rgba(49,133,255,.11);
+  color: #91c6ff;
+  transition: all .4s ease;
+}
+
+.card-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================
+   EFECTOS HOVER
+========================================== */
+
+@media (hover: hover) {
+
+  .process-card:hover .card-inner {
+    transform: translateY(-9px);
+    border-color: rgba(96,165,250,.48);
+    box-shadow:
+      0 28px 65px rgba(0,0,0,.33),
+      0 0 30px rgba(49,133,255,.09);
+  }
+
+  .process-card:hover .process-image img {
+    transform: scale(1.065);
+  }
+
+  .process-card:hover .step-number {
+    transform: scale(1.07);
+    border-color: #64adff;
+    box-shadow:
+      0 0 0 7px #071329,
+      0 0 0 8px rgba(96,165,250,.27),
+      0 0 35px rgba(49,133,255,.32);
+  }
+
+  .process-card:hover .number-ring {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .process-card:hover .icon-container {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 12px 32px rgba(49,133,255,.19);
+  }
+
+  .process-card:hover .icon-halo {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+
+  .process-card:hover .card-glow {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+  .process-card:hover .step-title {
+    color: #9acbff;
+  }
+
+  .process-card:hover .card-arrow {
+    transform: translate(3px,-3px);
+    background: linear-gradient(135deg,#3185ff,#6559e8);
+    border-color: rgba(145,198,255,.5);
+    color: white;
+    box-shadow: 0 6px 20px rgba(49,133,255,.28);
+  }
+
+}
+
+/* ==========================================
+   PANEL DE CONFIANZA
+========================================== */
+
+.trust-panel {
+  position: relative;
+  margin: 85px auto 0;
+  max-width: 1050px;
+  overflow: hidden;
+  padding: 35px;
+  border: 1px solid rgba(96,165,250,.25);
+  border-radius: 26px;
+  background: linear-gradient(
+    110deg,
+    #102b4f 0%,
+    #14264a 55%,
+    #20254d 100%
+  );
+  box-shadow: 0 20px 50px rgba(0,0,0,.22);
+}
+
+.trust-background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(49,133,255,.08),
+    transparent 55%,
+    rgba(128,101,255,.12)
+  );
+  pointer-events: none;
+}
+
+.trust-orb {
+  position: absolute;
+  top: -110px;
+  right: -50px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: rgba(49,133,255,.18);
+  filter: blur(75px);
+}
+
+.trust-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.trust-icon {
+  display: flex;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(96,165,250,.31);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(49,133,255,.23),
+    rgba(79,70,229,.18)
+  );
+  color: #a4d0ff;
+}
+
+.trust-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.trust-text {
+  flex: 1;
+}
+
+.trust-label {
+  color: #8ec5ff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+
+.trust-text h3 {
+  margin-top: 8px;
+  color: white;
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.trust-text p {
+  margin-top: 9px;
+  color: #b7c5d8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.trust-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 22px;
+  border: 1px solid rgba(160,190,255,.35);
+  border-radius: 12px;
+  background: linear-gradient(110deg,#2679ea,#5147d8);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 8px 25px rgba(37,99,235,.25);
+  transition: transform .35s ease, box-shadow .35s ease;
+  text-decoration: none;
+}
+
+.trust-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.trust-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 30px rgba(49,133,255,.38);
+}
+
+/* ==========================================
+   INFORMACIÓN INFERIOR
+========================================== */
+
+.bottom-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  margin-top: 48px;
+  color: #8096b5;
+}
+
+.bottom-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bottom-item svg {
+  width: 17px;
+  height: 17px;
+  color: #69b5ff;
+}
+
+/* ==========================================
+   ANIMACIONES DE ENTRADA Y SALIDA
+   DIRECCIÓN: DE ARRIBA HACIA ABAJO
+========================================== */
+
+/* Estado inicial */
+
+.how-section.motion-ready [data-reveal] {
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(7px);
+
+  transition:
+    opacity 850ms ease,
+    transform 1000ms cubic-bezier(.16,1,.3,1),
+    filter 850ms ease,
+    visibility 850ms ease;
+
+  will-change: opacity, transform, filter;
+}
+
+/* Encabezado */
+
+.how-section.motion-ready .how-header {
+  transform: translate3d(0,-40px,0);
+}
+
+/* Tarjetas */
+
+.how-section.motion-ready .process-card {
+  transform: translate3d(0,-55px,0) scale(.97);
+  transition-delay: var(--card-delay,0ms);
+}
+
+/* Panel y mensaje inferior */
+
+.how-section.motion-ready .trust-panel,
+.how-section.motion-ready .bottom-message {
+  transform: translate3d(0,-35px,0);
+}
+
+/* Elementos visibles */
+
+.how-section.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  visibility: visible;
+  filter: blur(0);
+  transform: translate3d(0,0,0) scale(1);
+}
+
+/* Animación de los números */
+
+.how-section.motion-ready .process-card.is-visible .step-number {
+  animation: numberEntrance .7s cubic-bezier(.16,1,.3,1) both;
+  animation-delay: calc(var(--card-delay,0ms) + 200ms);
+}
+
+@keyframes numberEntrance {
+  0% {
+    opacity: .5;
+    transform: scale(.75);
+  }
+
+  70% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 25px;
+  }
+
+  .timeline-track {
+    display: none;
+  }
+
+  .card-inner {
+    min-height: 540px;
+  }
+
+  .process-image {
+    height: 230px;
+  }
+
+  .trust-content {
+    flex-wrap: wrap;
+  }
+
+  .trust-button {
+    margin-left: 92px;
+  }
+
+}
+
+/* ==========================================
+   MÓVILES
+========================================== */
+
+@media (max-width: 640px) {
+
+  .how-section {
+    padding: 75px 0;
+  }
+
+  .how-container {
+    width: calc(100% - 36px);
+  }
+
+  .how-header {
+    margin-bottom: 48px;
+  }
+
+  .section-eyebrow {
+    padding: 10px 13px;
+    font-size: 8px;
+    letter-spacing: .08em;
+  }
+
+  .how-title {
+    margin-top: 24px;
+    font-size: clamp(32px, 9vw, 39px);
+  }
+
+  .how-description {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .step-number {
+    width: 58px;
+    height: 58px;
+    font-size: 18px;
+  }
+
+  .step-header {
+    min-height: 58px;
+    margin-bottom: 16px;
+  }
+
+  .card-inner {
+    min-height: auto;
+  }
+
+  .process-image {
+    height: 230px;
+  }
+
+  .card-content {
+    padding: 24px;
+  }
+
+  .icon-container {
+    margin-bottom: 22px;
+  }
+
+  .step-title {
+    font-size: 21px;
+  }
+
+  .step-description {
+    font-size: 13px;
+  }
+
+  .trust-panel {
+    margin-top: 55px;
+    padding: 26px 21px;
+  }
+
+  .trust-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .trust-text h3 {
+    font-size: 21px;
+  }
+
+  .trust-button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .bottom-message {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    margin-left: 15px;
+  }
+
+}
+
+/* ==========================================
+   PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 380px) {
+
+  .how-container {
+    width: calc(100% - 28px);
+  }
+
+  .process-image {
+    height: 195px;
+  }
+
+  .card-content {
+    padding: 20px;
+  }
+
+  .step-title {
+    font-size: 19px;
+  }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .how-section *,
+  .how-section *::before,
+  .how-section *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .how-section.motion-ready [data-reveal] {
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .timeline-progress {
+    width: 100%;
+  }
+
+}
+</style>
+
+<script>
+const initHowSection = () => {
+
+  const sections = document.querySelectorAll('[data-how-section]');
+
+  sections.forEach((section) => {
+    const el = section as HTMLElement;
+
+    if (el.dataset.initialized === 'true') return;
+
+    el.dataset.initialized = 'true';
+
+    const elements = el.querySelectorAll('[data-reveal]');
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
+    /* ======================================
+       SIN ANIMACIONES SI EL USUARIO LO PIDE
+    ====================================== */
+
+    if (
+      !('IntersectionObserver' in window) ||
+      reduceMotion.matches
+    ) {
+
+      el.classList.add('is-active');
+
+      elements.forEach((element) => {
+        element.classList.add('is-visible');
+      });
+
+      return;
+    }
+
+    /* ======================================
+       PREPARAR ANIMACIONES
+    ====================================== */
+
+    el.classList.add('motion-ready');
+
+    /* ======================================
+       OBSERVADOR BIDIRECCIONAL
+       ENTRA Y SALE AL DESPLAZARSE
+    ====================================== */
+
+    const observer = new IntersectionObserver(
+
+      (entries) => {
+
+        entries.forEach((entry) => {
+
+          const target = entry.target as HTMLElement;
+
+          if (entry.isIntersecting) {
+
+            target.classList.add('is-visible');
+
+            if (
+              target.classList.contains('how-header') ||
+              target.classList.contains('process-card')
+            ) {
+              el.classList.add('is-active');
+            }
+
+          } else {
+
+            // Al salir de la pantalla se reinicia la animación.
+            // Así vuelve a ejecutarse cuando el usuario regrese.
+
+            target.classList.remove('is-visible');
+
+          }
+
+        });
+
+      },
+
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -35px 0px'
+      }
+
+    );
+
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
+
+    /* ======================================
+       CAMBIO DE PREFERENCIA DE MOVIMIENTO
+    ====================================== */
+
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+
+      if (event.matches) {
+
+        observer.disconnect();
+
+        el.classList.remove('motion-ready');
+        el.classList.add('is-active');
+
+        elements.forEach((element) => {
+          element.classList.add('is-visible');
+        });
+
+      }
+
+    };
+
+    reduceMotion.addEventListener('change', handleMotionChange);
+
+  });
+
+};
+
+/* ==========================================
+   INICIALIZACIÓN ASTRO
+========================================== */
+
+document.addEventListener('astro:page-load', initHowSection);
+
+initHowSection();
+</script>

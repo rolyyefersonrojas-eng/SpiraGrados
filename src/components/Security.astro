@@ -1,0 +1,68 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<section id="seguridad" class="py-24 bg-navy text-white relative overflow-hidden border-t border-white/5">
+  <!-- Fondo de grilla sutil y luz de fondo -->
+  <div class="absolute inset-0 bg-grid opacity-20 pointer-events-none"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">
+        Seguridad y trazabilidad en cada paso
+      </h2>
+      <p class="text-lg text-gray-300">
+        Diseñado para cumplir con los estándares que exige la oficina de TI y las auditorías universitarias.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Tarjeta 1 -->
+      <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl hover:bg-white/10 hover:border-white/20 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="w-14 h-14 bg-gradient-to-br from-grados to-brand text-white rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg">
+          <Icon name="lucide:shield" class="w-7 h-7" />
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Acceso por roles</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Administrador, operador de grados, responsable SUNEDU, autoridad firmante y jefe de unidad. Cada uno ve solo lo que le corresponde.
+        </p>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl hover:bg-white/10 hover:border-white/20 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="w-14 h-14 bg-gradient-to-br from-grados to-brand text-white rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg">
+          <Icon name="lucide:search" class="w-7 h-7" />
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Auditoría completa</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Registro de quién hizo qué y cuándo. Seguimiento de firmas y log buscable para cualquier auditoría interna o externa.
+        </p>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl hover:bg-white/10 hover:border-white/20 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="w-14 h-14 bg-gradient-to-br from-grados to-brand text-white rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg">
+          <Icon name="lucide:refresh-cw" class="w-7 h-7" />
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">Correcciones controladas</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Si cambian los datos, el documento queda bloqueado hasta regenerarlo. Si ya tenía firmas, se anula y recibe un código nuevo.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bloque inferior de HTTPS -->
+    <div class="mt-12 bg-gradient-to-r from-brand/20 to-grados/20 rounded-2xl p-6 sm:p-8 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 backdrop-blur-sm">
+      <div class="text-center sm:text-left">
+        <h3 class="text-xl font-bold text-white mb-1">Conexión segura (HTTPS)</h3>
+        <p class="text-gray-300 text-sm">Todos los datos viajan cifrados de extremo a extremo.</p>
+      </div>
+      <div class="flex items-center gap-2 bg-white/10 px-5 py-3 rounded-xl text-white font-mono text-sm ring-1 ring-white/20">
+        <Icon name="lucide:lock" class="w-4 h-4 text-green-400" />
+        <span>TLS 1.3</span>
+      </div>
+    </div>
+
+  </div>
+</section>

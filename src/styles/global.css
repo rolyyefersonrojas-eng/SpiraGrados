@@ -1,12 +1,659 @@
 @import "tailwindcss";
-
+html, body {
+  background-color: #07132B;
+}
 @theme {
-  --color-navy: #0E1449;
-  --color-sky: #4FA3D8;
+  --color-navy: #0E1E3D;
+  --color-sky: #4F9DD6;
   --color-brand: #0B6EDA;
+  --color-brand-dark: #0957AE;
   --color-grados: #4F46E5;
+  --color-grados-dark: #3730A3;
   --color-grados-soft: #EEF2FF;
   --color-bg: #F3F8FF;
+  --color-ink: #1F2937;
+  --color-muted: #4B5563;
+  --color-whatsapp: #128C4B;
+
   --font-display: "Outfit Variable", sans-serif;
   --font-sans: "Inter Variable", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-navy;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  [hidden]:not([hidden='until-found']) {
+    display: none !important;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Fondos y texto decorativo                                                  */
+/* -------------------------------------------------------------------------- */
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+}
+
+.bg-dots {
+  background-image: radial-gradient(rgb(79 70 229 / 0.14) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #a5b4fc 0%, #93c5fd 50%, #c4b5fd 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.icon-gradient {
+  background: linear-gradient(135deg, var(--color-grados) 0%, var(--color-brand) 100%);
+  box-shadow: 0 12px 24px -12px rgb(79 70 229 / 0.7);
+}
+
+.glow-brand {
+  box-shadow: 0 14px 40px -12px rgb(11 110 218 / 0.75);
+}
+
+/* Tarjetas: el desplazamiento usa `translate` para no chocar con las animaciones de entrada. */
+@layer components {
+  .card-hover {
+    transition:
+      translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.35s ease,
+      border-color 0.35s ease,
+      background-color 0.35s ease;
+  }
+
+  .card-hover:hover {
+    border-color: rgb(79 70 229 / 0.35);
+    box-shadow: 0 28px 50px -24px rgb(79 70 229 / 0.45);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Animaciones (solo si el usuario no pidió reducir el movimiento)            */
+/* -------------------------------------------------------------------------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(28px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, -40px) scale(1.12);
+  }
+  100% {
+    transform: translate(-40px, 30px) scale(0.94);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(80px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes header-solid {
+  to {
+    background-color: rgb(255 255 255 / 0.97);
+    box-shadow: 0 12px 32px -16px rgb(14 30 61 / 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-fade-up {
+    animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .anim-rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .anim-float {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .anim-float-slow {
+    animation: float 9s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  .anim-blob {
+    will-change: transform;
+    animation: blob 20s ease-in-out infinite alternate;
+    animation-delay: var(--d, 0s);
+  }
+
+  .anim-pop {
+    animation: pop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .anim-draw {
+    stroke-dasharray: 160;
+    stroke-dashoffset: 160;
+    animation: draw 1.4s ease-out forwards;
+    animation-delay: var(--d, 1s);
+  }
+
+  .anim-scan {
+    animation: scan 3s ease-in-out infinite;
+    animation-delay: 1.6s;
+  }
+
+  .anim-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 22s linear infinite;
+  }
+
+  .anim-shine {
+    animation: shine 6s linear infinite;
+  }
+
+  .anim-ping::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .card-hover:hover {
+    translate: 0 -8px;
+  }
+
+  details[open] > .faq-answer {
+    animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  [data-panel]:not([hidden]) {
+    animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Aparición al hacer scroll, solo con CSS (sin JavaScript). */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .header-scroll {
+      animation: header-solid linear both;
+      animation-timeline: scroll();
+      animation-range: 0 140px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Animaciones de aparición para el scroll */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+:root {
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(-56px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes reveal-right {
+  from { opacity: 0; transform: translateX(56px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -140; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-blink {
+    animation: blink 1.6s ease-in-out infinite;
+  }
+
+  .anim-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 1.8s var(--ease-fluid) infinite;
+  }
+
+  .anim-clock,
+  .anim-clock-slow {
+    transform-box: view-box;
+    transform-origin: 392px 98px;
+    animation: spin 3s linear infinite;
+  }
+
+  .anim-clock-slow {
+    animation-duration: 36s;
+  }
+
+  .anim-dash {
+    animation: dash-flow 3s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal var(--ease-fluid) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 32%;
+    }
+
+    .reveal-left {
+      animation: reveal-left var(--ease-fluid) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 32%;
+    }
+
+    .reveal-right {
+      animation: reveal-right var(--ease-fluid) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 32%;
+    }
+  }
+}
+/* Animaciones de entrada */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.reveal { animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.reveal-left { animation: slideLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.reveal-right { animation: slideRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* -------------------------------------------------------------------------- */
+/* Animaciones adicionales para Hero y Efectos Premium                        */
+/* -------------------------------------------------------------------------- */
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+@theme {
+  /* Añadimos utilidades 3D personalizadas si no las tienes en Tailwind v4 */
+  --perspective-1000: 1000px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Animaciones de entrada de botones (Hero)                                   */
+/* -------------------------------------------------------------------------- */
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes figures-reveal {
+  0% { opacity: 0; transform: scale(0.5) rotate(-45deg); }
+  50% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes ping-slow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-slide-in-left {
+    animation: slide-in-left 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.4s; /* Ligeramente después del texto */
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.55s; /* Un poco después del izquierdo para efecto de choque */
+  }
+
+  .animate-figures-reveal {
+    animation: figures-reveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 1.2s; /* Aparecen después de que los botones casi chocan */
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 15s linear infinite;
+  }
+
+  .animate-spin-reverse {
+    animation: spin-reverse 20s linear infinite;
+  }
+
+  .animate-ping-slow {
+    animation: ping-slow 3s ease-in-out infinite;
+  }
+}
+/* -------------------------------------------------------------------------- */
+/* Animaciones de entrada de botones (Hero)                                   */
+/* -------------------------------------------------------------------------- */
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-60px) scale(0.9); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(60px) scale(0.9); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes figures-reveal {
+  0% { opacity: 0; transform: scale(0.5) rotate(-45deg); }
+  50% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes ping-slow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-slide-in-left {
+    animation: slide-in-left 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.4s;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.55s;
+  }
+
+  .animate-figures-reveal {
+    animation: figures-reveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 1.2s;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 15s linear infinite;
+  }
+
+  .animate-spin-reverse {
+    animation: spin-reverse 20s linear infinite;
+  }
+
+  .animate-ping-slow {
+    animation: ping-slow 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 8s ease-in-out infinite;
+  }
+}
+@keyframes sweep-light {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-sweep-light {
+    animation: sweep-light 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+/* -------------------------------------------------------------------------- */
+/* Animaciones de entrada desde los lados para las tarjetas (Scroll)          */
+/* -------------------------------------------------------------------------- */
+
+@keyframes slide-in-left-card {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right-card {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .slide-in-left-card {
+      animation: slide-in-left-card cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    .slide-in-right-card {
+      animation: slide-in-right-card cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
 }

@@ -3,10 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Problem from '../components/Problem.astro';
-import ProcessTimeline from '../components/ProcessTimeline.astro';
-import Features from '../components/Features.astro';
-import Sunedu from '../components/Sunedu.astro';
-import SignatureVerification from '../components/SignatureVerification.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Benefits from '../components/Benefits.astro';
+import Audiences from '../components/Audiences.astro';
+import HowWeWork from '../components/HowWeWork.astro';
+import Trust from '../components/Trust.astro';
+import AcademicSuite from '../components/AcademicSuite.astro';
+// import CaseStudies from '../components/CaseStudies.astro'; // Oculto hasta tener autorización (§4.10)
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
 import Footer from '../components/Footer.astro';
 ---
 
@@ -15,11 +20,16 @@ import Footer from '../components/Footer.astro';
   
   <main>
     <Hero />
-    <Problem />
-    <ProcessTimeline />
-    <Features />
-    <Sunedu />
-    <SignatureVerification />
+    <div class="reveal"><Problem /></div>
+    <div class="reveal"><BeforeAfter /></div>
+    <div class="reveal"><Benefits /></div>
+    <div class="reveal"><Audiences /></div> 
+    <div class="reveal"><HowWeWork /></div>
+    <div class="reveal"><Trust /></div>
+    <div class="reveal"><AcademicSuite /></div>
+    <!-- <CaseStudies /> -->
+    <div class="reveal"><Faq /></div>
+    <div class="reveal"><FinalCta /></div>
   </main>
 
   <Footer />

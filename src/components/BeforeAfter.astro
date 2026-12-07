@@ -1,0 +1,1123 @@
+
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
+
+const beforeAfter = site.beforeAfter;
+
+const visualConfig = [
+  {
+    icon: "lucide:folder-tree",
+    beforeIcon: "lucide:folder-open",
+    number: "01",
+    category: "GESTIÓN DE EXPEDIENTES"
+  },
+  {
+    icon: "lucide:files",
+    beforeIcon: "lucide:file-text",
+    number: "02",
+    category: "DOCUMENTACIÓN"
+  },
+  {
+    icon: "lucide:bar-chart-3",
+    beforeIcon: "lucide:clipboard-list",
+    number: "03",
+    category: "REPORTES Y CONTROL"
+  },
+  {
+    icon: "lucide:pen-tool",
+    beforeIcon: "lucide:pen-line",
+    number: "04",
+    category: "FIRMAS Y APROBACIONES"
+  }
+];
+
+const comparison = beforeAfter.rows.map((row, i) => ({
+  ...row,
+  ...(visualConfig[i] || visualConfig[0])
+}));
+---
+
+<section
+  id={beforeAfter.id}
+  class="comparison-section"
+  aria-labelledby="comparison-title"
+  data-comparison
+>
+  <!-- FONDO DECORATIVO -->
+  <div class="comparison-bg" aria-hidden="true">
+    <div class="bg-circle bg-circle-one"></div>
+    <div class="bg-circle bg-circle-two"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-wave bg-wave-one"></div>
+    <div class="bg-wave bg-wave-two"></div>
+  </div>
+
+  <div class="comparison-container">
+
+    <!-- ENCABEZADO -->
+    <header class="comparison-header" data-reveal style="--delay: 0ms">
+      <div class="section-eyebrow">
+        <span class="eyebrow-dot"></span>
+        NUESTRO IMPACTO
+      </div>
+
+      <h2 id="comparison-title" class="comparison-title">
+        De lo manual a lo
+        <span>inteligente.</span>
+      </h2>
+
+      <p class="comparison-description">
+        Optimice sus procesos con SpiraGrados y experimente
+        una gestión más organizada, ágil y confiable.
+      </p>
+
+      <div class="comparison-legend">
+        <div class="legend-item">
+          <span class="legend-dot legend-before"></span>
+          <span>Gestión tradicional</span>
+        </div>
+
+        <div class="legend-arrow">
+          <Icon name="lucide:arrow-left-right" />
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-dot legend-after"></span>
+          <span>Con SpiraGrados</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- COMPARACIONES -->
+    <div class="comparison-list">
+
+      {comparison.map((item, i) => (
+        <article
+          class="comparison-row"
+          style={`--delay:${120 + i * 130}ms`}
+          data-reveal
+        >
+
+          <!-- ANTES -->
+          <div class="comparison-panel before-panel">
+
+            <div class="panel-number">
+              {item.number}
+            </div>
+
+            <div class="panel-content">
+              <div class="panel-topline">
+                <span class="panel-label">
+                  ANTES
+                </span>
+
+                <span class="panel-category">
+                  {item.category}
+                </span>
+              </div>
+
+              <p class="panel-text">
+                {item.before}
+              </p>
+            </div>
+
+            <div class="panel-icon before-icon">
+              <Icon name={item.beforeIcon} />
+            </div>
+
+          </div>
+
+          <!-- FLECHA ANIMADA -->
+          <div class="comparison-transition" aria-label="Transformación">
+            <span class="transition-line"></span>
+
+            <div class="transition-circle">
+              <Icon name="lucide:arrow-left-right" />
+            </div>
+
+            <span class="transition-line"></span>
+          </div>
+
+          <!-- DESPUÉS -->
+          <div class="comparison-panel after-panel">
+
+            <div class="success-check">
+              <Icon name="lucide:check" />
+            </div>
+
+            <div class="panel-content">
+              <div class="panel-topline">
+                <span class="panel-label">
+                  CON SPIRAGRADOS
+                </span>
+
+                <span class="panel-category after-category">
+                  <Icon name="lucide:check-circle-2" />
+                  GESTIÓN DIGITAL
+                </span>
+              </div>
+
+              <p class="panel-text">
+                {item.after}
+              </p>
+            </div>
+
+            <div class="panel-icon after-icon">
+              <Icon name={item.icon} />
+            </div>
+
+            <div class="after-glow"></div>
+          </div>
+
+        </article>
+      ))}
+
+    </div>
+
+    <!-- CIERRE -->
+    <div class="comparison-ending" data-reveal style="--delay: 180ms">
+
+      <div class="ending-symbol">
+        <Icon name="lucide:sparkles" />
+      </div>
+
+      <div class="ending-text">
+        <span>SPIRA TECH</span>
+        <h3>
+          Innovación para una
+          <strong>gestión académica más eficiente.</strong>
+        </h3>
+      </div>
+
+      <div class="ending-decoration">
+        <Icon name="lucide:graduation-cap" />
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* ==========================================
+   1. SECCIÓN GENERAL
+========================================== */
+
+.comparison-section {
+  --navy: #0E1E3D;
+  --blue: #0B6EDA;
+  --blue-light: #4F9DD6;
+  --cyan: #22C7D9;
+  --soft-bg: #F3F8FF;
+  --comparison-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 24px 105px;
+  background:
+    radial-gradient(ellipse at 5% 15%, rgba(79,157,214,.13), transparent 35%),
+    radial-gradient(ellipse at 95% 85%, rgba(11,110,218,.10), transparent 35%),
+    linear-gradient(180deg, #F5F9FF 0%, #EDF4FF 55%, #F7FAFF 100%);
+  color: var(--navy);
+}
+
+/* ==========================================
+   2. FONDO DECORATIVO
+========================================== */
+
+.comparison-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(11,110,218,.10);
+}
+
+.bg-circle-one {
+  width: 420px;
+  height: 420px;
+  top: -240px;
+  left: -190px;
+  box-shadow:
+    0 0 0 35px rgba(11,110,218,.025),
+    0 0 0 75px rgba(11,110,218,.018);
+}
+
+.bg-circle-two {
+  width: 500px;
+  height: 500px;
+  right: -280px;
+  bottom: -260px;
+  box-shadow:
+    0 0 0 35px rgba(11,110,218,.025),
+    0 0 0 75px rgba(11,110,218,.018);
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .22;
+  background-image: radial-gradient(#8DB8E9 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+.bg-wave {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border: 1px solid rgba(79,157,214,.10);
+  border-radius: 42%;
+  transform: rotate(35deg);
+}
+
+.bg-wave-one {
+  top: -460px;
+  right: 8%;
+}
+
+.bg-wave-two {
+  bottom: -490px;
+  left: 5%;
+  transform: rotate(-30deg);
+}
+
+/* ==========================================
+   3. CONTENEDOR
+========================================== */
+
+.comparison-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   4. ENCABEZADO
+========================================== */
+
+.comparison-header {
+  max-width: 850px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 19px;
+  border: 1px solid rgba(11,110,218,.20);
+  border-radius: 50px;
+  background: rgba(255,255,255,.75);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .13em;
+  box-shadow: 0 5px 20px rgba(14,30,61,.04);
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px rgba(11,110,218,.12);
+}
+
+.comparison-title {
+  margin: 24px 0 16px;
+  color: var(--navy);
+  font-size: clamp(36px, 5vw, 57px);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  font-weight: 900;
+  text-wrap: balance;
+}
+
+.comparison-title span {
+  color: var(--blue);
+}
+
+.comparison-description {
+  max-width: 670px;
+  margin: 0 auto;
+  color: #64748B;
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 450;
+  text-wrap: balance;
+}
+
+.comparison-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #53647D;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-before {
+  background: #A8B4C5;
+}
+
+.legend-after {
+  background: #0B6EDA;
+  box-shadow: 0 0 0 4px rgba(11,110,218,.10);
+}
+
+.legend-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  font-size: 17px;
+}
+
+/* ==========================================
+   5. LISTA DE COMPARACIONES
+========================================== */
+
+.comparison-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+
+/* ==========================================
+   6. PANELES
+========================================== */
+
+.comparison-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  min-width: 0;
+  min-height: 142px;
+  padding: 25px 27px;
+  border-radius: 23px;
+  overflow: hidden;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.before-panel {
+  border: 1px solid rgba(148,163,184,.20);
+  background: rgba(255,255,255,.92);
+  box-shadow:
+    0 10px 30px rgba(14,30,61,.055),
+    inset 0 1px 0 #FFFFFF;
+}
+
+.before-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(148,163,184,.42);
+  box-shadow: 0 18px 40px rgba(14,30,61,.09);
+}
+
+.after-panel {
+  border: 1px solid rgba(79,157,214,.50);
+  background: linear-gradient(
+    115deg,
+    #0E1E3D 0%,
+    #1457A5 46%,
+    #278BE0 100%
+  );
+  box-shadow:
+    0 12px 32px rgba(11,110,218,.18),
+    inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+.after-panel:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 45px rgba(11,110,218,.25),
+    inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.after-glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  right: -85px;
+  top: -90px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgba(255,255,255,.025),
+    0 0 0 40px rgba(255,255,255,.018);
+  pointer-events: none;
+}
+
+/* ==========================================
+   7. NÚMEROS
+========================================== */
+
+.panel-number {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 65px;
+  width: 65px;
+  height: 65px;
+  border-radius: 19px;
+  background: #EAF1FC;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+
+.success-check {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 47px;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: #20D3C2;
+  color: #063E67;
+  font-size: 23px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px rgba(32,211,194,.25);
+}
+
+/* ==========================================
+   8. CONTENIDO
+========================================== */
+
+.panel-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.panel-topline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.panel-label {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -.01em;
+}
+
+.panel-category {
+  color: #94A3B8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .10em;
+}
+
+.after-panel .panel-label {
+  color: #FFFFFF;
+}
+
+.after-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #A9D7FF;
+}
+
+.after-category :global(svg) {
+  width: 12px;
+  height: 12px;
+}
+
+.panel-text {
+  margin: 0;
+  color: #64748B;
+  font-size: 14px;
+  line-height: 1.65;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.after-panel .panel-text {
+  color: rgba(255,255,255,.94);
+}
+
+/* ==========================================
+   9. ICONOS GRANDES
+========================================== */
+
+.panel-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  border-radius: 19px;
+  font-size: 30px;
+  transition: transform .4s ease;
+}
+
+.before-icon {
+  background: #EDF3FC;
+  color: #315D91;
+}
+
+.after-icon {
+  background: rgba(255,255,255,.13);
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,.20);
+}
+
+.comparison-panel:hover .panel-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* ==========================================
+   10. FLECHAS DE TRANSICIÓN
+========================================== */
+
+.comparison-transition {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.transition-line {
+  width: 1px;
+  height: 13px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(11,110,218,.32),
+    transparent
+  );
+}
+
+.transition-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(11,110,218,.15);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--blue);
+  font-size: 19px;
+  box-shadow:
+    0 5px 18px rgba(14,30,61,.10),
+    0 0 0 5px rgba(255,255,255,.48);
+  animation: arrowPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes arrowPulse {
+  0%, 100% {
+    transform: translateX(0);
+    box-shadow: 0 5px 18px rgba(14,30,61,.10), 0 0 0 5px rgba(255,255,255,.48);
+  }
+  50% {
+    transform: translateX(4px);
+    box-shadow: 0 8px 22px rgba(11,110,218,.18), 0 0 0 8px rgba(11,110,218,.06);
+  }
+}
+
+/* ==========================================
+   11. CIERRE
+========================================== */
+
+.comparison-ending {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+  max-width: 850px;
+  margin: 65px auto 0;
+  padding: 27px 35px;
+  overflow: hidden;
+  border: 1px solid rgba(79,157,214,.35);
+  border-radius: 23px;
+  background: linear-gradient(110deg, #0E1E3D, #1457A5 55%, #0B6EDA);
+  box-shadow: 0 15px 35px rgba(11,110,218,.18);
+  color: #FFFFFF;
+}
+
+.ending-symbol {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 16px;
+  background: rgba(255,255,255,.12);
+  color: #78D9FF;
+  font-size: 24px;
+}
+
+.ending-text {
+  position: relative;
+  z-index: 1;
+}
+
+.ending-text > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #8FD8FF;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .22em;
+}
+
+.ending-text h3 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.ending-text strong {
+  color: #9FEAFF;
+  font-weight: 900;
+}
+
+.ending-decoration {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: rgba(255,255,255,.35);
+  font-size: 38px;
+}
+
+.ending-decoration :global(svg) {
+  width: 42px;
+  height: 42px;
+}
+
+/* ==========================================
+   12. ANIMACIONES DE SCROLL
+   ENTRADA Y SALIDA CONTINUA
+========================================== */
+
+.comparison-section [data-reveal] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+.comparison-section.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, -35px, 0);
+  filter: blur(4px);
+
+  transition:
+    opacity 850ms var(--comparison-ease),
+    transform 1000ms var(--comparison-ease),
+    filter 850ms var(--comparison-ease);
+
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.comparison-section.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+/* MOVIMIENTO SUAVE EN LAS FILAS */
+.comparison-row {
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+/* ==========================================
+   13. TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+  .comparison-section {
+    padding: 90px 22px;
+  }
+
+  .comparison-row {
+    grid-template-columns: minmax(0, 1fr) 45px minmax(0, 1fr);
+  }
+
+  .comparison-panel {
+    gap: 13px;
+    padding: 22px 17px;
+  }
+
+  .panel-number {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    font-size: 17px;
+  }
+
+  .success-check {
+    flex-basis: 39px;
+    width: 39px;
+    height: 39px;
+  }
+
+  .panel-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
+  .panel-category {
+    font-size: 8px;
+  }
+
+  .panel-text {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   14. MÓVILES
+========================================== */
+
+@media (max-width: 650px) {
+  .comparison-section {
+    padding: 75px 17px;
+  }
+
+  .comparison-header {
+    margin-bottom: 38px;
+  }
+
+  .comparison-title {
+    font-size: clamp(34px, 9vw, 43px);
+    margin-top: 21px;
+  }
+
+  .comparison-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .comparison-legend {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .legend-item {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .comparison-list {
+    gap: 24px;
+  }
+
+  .comparison-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .comparison-panel {
+    min-height: 125px;
+    padding: 20px 17px;
+    gap: 12px;
+    border-radius: 19px;
+  }
+
+  .panel-number {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  .success-check {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .panel-icon {
+    flex-basis: 43px;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    font-size: 22px;
+  }
+
+  .panel-topline {
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+
+  .panel-label {
+    font-size: 11px;
+  }
+
+  .panel-category {
+    font-size: 7px;
+  }
+
+  .panel-text {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .comparison-transition {
+    flex-direction: row;
+    height: 45px;
+    gap: 7px;
+  }
+
+  .transition-line {
+    width: 18px;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(11,110,218,.35),
+      transparent
+    );
+  }
+
+  .transition-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    transform: rotate(90deg);
+    animation: arrowMobile 2.6s ease-in-out infinite;
+  }
+
+  @keyframes arrowMobile {
+    0%, 100% {
+      transform: rotate(90deg) translateX(0);
+    }
+    50% {
+      transform: rotate(90deg) translateX(3px);
+    }
+  }
+
+  .comparison-ending {
+    margin-top: 45px;
+    padding: 23px 18px;
+    gap: 14px;
+    border-radius: 19px;
+  }
+
+  .ending-symbol {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .ending-text h3 {
+    font-size: 14px;
+  }
+
+  .ending-decoration {
+    display: none;
+  }
+
+  .comparison-section.motion-ready [data-reveal] {
+    transform: translate3d(0, -25px, 0);
+    filter: blur(3px);
+    transition-duration: 750ms, 850ms, 750ms;
+  }
+
+  .comparison-section.motion-ready [data-reveal].is-visible {
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* ==========================================
+   15. MÓVILES PEQUEÑOS
+========================================== */
+
+@media (max-width: 380px) {
+  .comparison-section {
+    padding-inline: 12px;
+  }
+
+  .comparison-panel {
+    gap: 9px;
+    padding: 17px 12px;
+  }
+
+  .panel-number {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .success-check {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .panel-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .panel-label {
+    font-size: 10px;
+  }
+
+  .panel-text {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   16. ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-section *,
+  .comparison-section *::before,
+  .comparison-section *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .comparison-section.motion-ready [data-reveal],
+  .comparison-section.motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    will-change: auto;
+  }
+}
+</style>
+
+<script>
+  function initComparisonAnimations() {
+    const sections = document.querySelectorAll('[data-comparison]');
+
+    sections.forEach((section) => {
+      const element = section as HTMLElement;
+
+      if (element.dataset.initialized === 'true') return;
+
+      const revealElements = element.querySelectorAll('[data-reveal]');
+
+      const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+      if (
+        !('IntersectionObserver' in window) ||
+        reduceMotion
+      ) {
+        revealElements.forEach((item) => {
+          item.classList.add('is-visible');
+        });
+
+        element.dataset.initialized = 'true';
+        return;
+      }
+
+      element.dataset.initialized = 'true';
+      element.classList.add('motion-ready');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // ENTRA EN PANTALLA: APARECE
+              entry.target.classList.add('is-visible');
+            } else {
+              // SALE DE PANTALLA: SE PREPARA PARA REPETIR
+              entry.target.classList.remove('is-visible');
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -35px 0px'
+        }
+      );
+
+      revealElements.forEach((item) => {
+        observer.observe(item);
+      });
+    });
+  }
+
+  initComparisonAnimations();
+
+  document.addEventListener(
+    'astro:page-load',
+    initComparisonAnimations
+  );
+</script>
