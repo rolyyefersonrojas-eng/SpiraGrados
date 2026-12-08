@@ -1,4 +1,3 @@
-
 ---
 import { Icon } from 'astro-icon/components';
 
@@ -22,10 +21,10 @@ const navLinks = [
     <!-- CONTENIDO -->
     <div class="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
-      <!-- LOGO -->
-      <a href="/" class="header-logo group flex h-full shrink-0 items-center gap-3" aria-label="SpiraGrados - Inicio">
+      <!-- LOGO (Ruta corregida para GitHub Pages) -->
+      <a href={import.meta.env.BASE_URL} class="header-logo group flex h-full shrink-0 items-center gap-3" aria-label="SpiraGrados - Inicio">
         <img
-          src="/logo-spira.png"
+          src={`${import.meta.env.BASE_URL}logo-spira.png`}
           alt="Spira Tech"
           class="h-10 w-auto object-contain transition-transform duration-500 group-hover:scale-110 sm:h-11"
         />
@@ -47,7 +46,7 @@ const navLinks = [
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class="nav-link relative whitespace-nowrap rounded-lg px-3 py-2 text-[14px] font-bold text-[#0E1E3D] transition-colors duration-300 hover:text-[#4F46E5] xl:text-[15px]"
+            class="nav-link relative whitespace-nowrap rounded-lg px-3 py-2 text-[14px] font-bold text-[#0E1E3D] transition-colors duration-300 hover:text-[#4F46E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4F46E5] xl:text-[15px]"
           >
             {link.label}
             <span class="nav-underline" aria-hidden="true">
@@ -61,7 +60,7 @@ const navLinks = [
       <div class="hidden shrink-0 lg:block">
         <a
           href="#contacto"
-          class="header-cta group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#176DDA] to-[#5146E5] px-6 py-3 text-sm font-bold text-white shadow-[0_7px_20px_rgba(37,99,235,0.22)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(79,70,229,0.35)]"
+          class="header-cta group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#176DDA] to-[#5146E5] px-6 py-3 text-sm font-bold text-white shadow-[0_7px_20px_rgba(37,99,235,0.22)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(79,70,229,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]"
         >
           Solicitar demostración gratuita
           <Icon name="lucide:arrow-up-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -72,7 +71,7 @@ const navLinks = [
       <button
         id="mobile-menu-btn"
         type="button"
-        class="mobile-toggle relative z-50 flex size-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#142746] shadow-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 lg:hidden"
+        class="mobile-toggle relative z-50 flex size-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#142746] shadow-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4F46E5] lg:hidden"
         aria-label="Abrir menú"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -102,7 +101,7 @@ const navLinks = [
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold text-[#0E1E3D] transition-all duration-200 hover:text-indigo-600"
+            class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold text-[#0E1E3D] transition-all duration-200 hover:text-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4F46E5]"
           >
             {link.label}
             <Icon name="lucide:chevron-right" class="size-4 text-slate-300" />
@@ -113,7 +112,7 @@ const navLinks = [
       <div class="mt-5 border-t border-slate-100 pt-5">
         <a
           href="#contacto"
-          class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#176DDA] to-[#5146E5] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:shadow-xl"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#176DDA] to-[#5146E5] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all duration-300 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]"
         >
           <Icon name="lucide:message-circle" class="size-5" />
           Solicitar demostración gratuita
@@ -128,7 +127,6 @@ const navLinks = [
   /* =====================================
      ENTRADA PROFESIONAL DEL HEADER
   ====================================== */
-
   .site-header {
     opacity: 0;
     transform: translateY(-35px);
@@ -145,58 +143,23 @@ const navLinks = [
   }
 
   @keyframes header-enter {
-    0% {
-      opacity: 0;
-      transform: translateY(-35px);
-    }
-    70% {
-      opacity: 1;
-      transform: translateY(3px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    0% { opacity: 0; transform: translateY(-35px); }
+    70% { opacity: 1; transform: translateY(3px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
 
   /* =====================================
      FONDO AZUL
   ====================================== */
-
   .header-brand-bg {
     width: min(480px,42vw);
     clip-path: polygon(0 0,100% 0,88% 100%,0 100%);
     overflow: hidden;
   }
 
-  .header-brand-glow {
-    background: radial-gradient(circle at 25% 20%,rgba(255,255,255,.19),transparent 65%);
-    animation: brand-glow 7s ease-in-out infinite alternate;
-  }
-
-  .header-brand-shine {
-    position: absolute;
-    inset: 0;
-    width: 45%;
-    background: linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);
-    transform: translateX(-150%) skewX(-20deg);
-    animation: brand-shine 7s ease-in-out 1.5s infinite;
-  }
-
-  @keyframes brand-glow {
-    from { opacity:.45; }
-    to { opacity:1; }
-  }
-
-  @keyframes brand-shine {
-    0%,65% { transform:translateX(-150%) skewX(-20deg); }
-    100% { transform:translateX(350%) skewX(-20deg); }
-  }
-
   /* =====================================
      LOGO Y MARCA
   ====================================== */
-
   .header-logo {
     opacity: 0;
     transform: translateX(-20px);
@@ -208,16 +171,12 @@ const navLinks = [
   }
 
   @keyframes logo-enter {
-    to {
-      opacity:1;
-      transform:translateX(0);
-    }
+    to { opacity:1; transform:translateX(0); }
   }
 
   /* =====================================
      ENTRADA ESCALONADA DE ENLACES
   ====================================== */
-
   .nav-link {
     opacity: 0;
     transform: translateY(-12px);
@@ -230,18 +189,12 @@ const navLinks = [
   .nav-link:nth-child(3) { animation-delay:.68s; }
 
   @keyframes nav-enter {
-    to {
-      opacity:1;
-      transform:translateY(0);
-    }
+    to { opacity:1; transform:translateY(0); }
   }
 
-  /* SUBRAYADO */
   .nav-underline {
     position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 0;
+    left: 12px; right: 12px; bottom: 0;
     height: 2px;
     border-radius: 9999px;
     background: linear-gradient(90deg,#3b82f6,#6366f1,#3b82f6);
@@ -262,27 +215,9 @@ const navLinks = [
     opacity: 0;
   }
 
-  .nav-link:hover .nav-underline,
-  .nav-link:focus-visible .nav-underline {
-    transform: scaleX(1);
-    opacity: 1;
-    animation: bg-shift 3s linear infinite;
-  }
-
-  .nav-link:hover .nav-spark,
-  .nav-link:focus-visible .nav-spark {
-    animation: spark-travel 1.5s ease-in-out infinite;
-  }
-
-  .nav-link:focus-visible {
-    outline: none;
-    color: #4F46E5;
-  }
-
   /* =====================================
-     BOTÓN CTA
+     BOTÓN CTA Y MENÚ MÓVIL
   ====================================== */
-
   .header-cta {
     opacity: 0;
     transform: translateY(-12px) scale(.96);
@@ -291,34 +226,9 @@ const navLinks = [
     overflow: hidden;
   }
 
-  .header-cta::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg,transparent 25%,rgba(255,255,255,.25),transparent 70%);
-    transform: translateX(-130%);
-    transition: transform .7s ease;
-  }
-
-  .header-cta:hover::before {
-    transform: translateX(130%);
-  }
-
-  .header-cta svg {
-    position: relative;
-    z-index: 1;
-  }
-
   @keyframes cta-enter {
-    to {
-      opacity:1;
-      transform:translateY(0) scale(1);
-    }
+    to { opacity:1; transform:translateY(0) scale(1); }
   }
-
-  /* =====================================
-     MENÚ MÓVIL
-  ====================================== */
 
   .mobile-toggle {
     opacity: 0;
@@ -327,10 +237,7 @@ const navLinks = [
   }
 
   @keyframes mobile-button-enter {
-    to {
-      opacity:1;
-      transform:translateX(0);
-    }
+    to { opacity:1; transform:translateX(0); }
   }
 
   .mobile-toggle .icon-close {
@@ -368,14 +275,8 @@ const navLinks = [
   }
 
   @keyframes menu-enter {
-    from {
-      opacity:0;
-      transform:translateY(-14px) scaleY(.96);
-    }
-    to {
-      opacity:1;
-      transform:translateY(0) scaleY(1);
-    }
+    from { opacity:0; transform:translateY(-14px) scaleY(.96); }
+    to { opacity:1; transform:translateY(0) scaleY(1); }
   }
 
   @keyframes menu-exit {
@@ -399,18 +300,13 @@ const navLinks = [
   .mobile-menu.menu-opening .mobile-nav-link:nth-child(3) { animation-delay:.21s; }
 
   @keyframes mobile-link-enter {
-    to {
-      opacity:1;
-      transform:translateX(0);
-    }
+    to { opacity:1; transform:translateX(0); }
   }
 
   .mobile-nav-link::after {
     content: "";
     position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 6px;
+    left: 16px; right: 16px; bottom: 6px;
     height: 2px;
     border-radius: 9999px;
     background: linear-gradient(90deg,#3b82f6,#6366f1,#3b82f6);
@@ -420,47 +316,14 @@ const navLinks = [
     transition: transform .35s ease,opacity .25s ease;
   }
 
-  .mobile-nav-link:hover::after,
-  .mobile-nav-link:active::after,
-  .mobile-nav-link:focus-visible::after {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-
-  .mobile-nav-link:focus-visible {
-    outline: none;
-    color: #4F46E5;
-  }
-
-  .mobile-nav-link svg {
-    transition: transform .25s ease,color .25s ease;
-  }
-
   .mobile-nav-link:hover svg {
     transform:translateX(4px);
     color:#4F46E5;
   }
 
   /* =====================================
-     ANIMACIONES GENERALES
-  ====================================== */
-
-  @keyframes bg-shift {
-    from { background-position:0% 50%; }
-    to { background-position:200% 50%; }
-  }
-
-  @keyframes spark-travel {
-    0% { transform:translateX(-100%);opacity:0; }
-    20% { opacity:1; }
-    80% { opacity:1; }
-    100% { transform:translateX(100%);opacity:0; }
-  }
-
-  /* =====================================
      RESPONSIVE
   ====================================== */
-
   @media (max-width:1023px) {
     .header-brand-bg {
       width:min(440px,88vw);
@@ -474,20 +337,71 @@ const navLinks = [
     .header-logo > span:nth-child(2) { margin-left:2px; }
   }
 
+  /* =====================================
+     ANIMACIONES Y EFECTOS (SOLO PARA PC)
+     Aquí aplicamos la recomendación de César:
+     En celular, no se ejecutan estas animaciones.
+  ====================================== */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .header-brand-glow {
+      background: radial-gradient(circle at 25% 20%,rgba(255,255,255,.19),transparent 65%);
+      animation: brand-glow 7s ease-in-out infinite alternate;
+    }
+
+    .header-brand-shine {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);
+      transform: translateX(-150%) skewX(-20deg);
+      animation: brand-shine 7s ease-in-out 1.5s infinite;
+    }
+
+    .nav-link:hover .nav-underline,
+    .nav-link:focus-visible .nav-underline {
+      transform: scaleX(1);
+      opacity: 1;
+      animation: bg-shift 3s linear infinite;
+    }
+
+    .nav-link:hover .nav-spark,
+    .nav-link:focus-visible .nav-spark {
+      animation: spark-travel 1.5s ease-in-out infinite;
+    }
+
+    .header-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg,transparent 25%,rgba(255,255,255,.25),transparent 70%);
+      transform: translateX(-130%);
+      transition: transform .7s ease;
+    }
+
+    .header-cta:hover::before {
+      transform: translateX(130%);
+    }
+
+    .mobile-nav-link:hover::after,
+    .mobile-nav-link:active::after,
+    .mobile-nav-link:focus-visible::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    @keyframes brand-glow { from { opacity:.45; } to { opacity:1; } }
+    @keyframes brand-shine { 0%,65% { transform:translateX(-150%) skewX(-20deg); } 100% { transform:translateX(350%) skewX(-20deg); } }
+    @keyframes bg-shift { from { background-position:0% 50%; } to { background-position:200% 50%; } }
+    @keyframes spark-travel { 0% { transform:translateX(-100%);opacity:0; } 20% { opacity:1; } 80% { opacity:1; } 100% { transform:translateX(100%);opacity:0; } }
+  }
+
   /* ACCESIBILIDAD */
   @media (prefers-reduced-motion:reduce) {
-    .site-header,
-    .site-header *,
-    .site-header *::before,
-    .site-header *::after {
+    .site-header, .site-header *, .site-header *::before, .site-header *::after {
       animation:none !important;
       transition:none !important;
     }
-
-    .site-header .header-logo,
-    .site-header .nav-link,
-    .site-header .header-cta,
-    .site-header .mobile-toggle {
+    .site-header .header-logo, .site-header .nav-link, .site-header .header-cta, .site-header .mobile-toggle {
       opacity:1;
       transform:none;
     }
@@ -502,7 +416,6 @@ const navLinks = [
 
     if (!header || !btn || !menu) return;
 
-    // Sombra elegante al desplazarse
     const updateHeader = () => {
       header.classList.toggle('header-scrolled', window.scrollY > 20);
     };
@@ -510,15 +423,12 @@ const navLinks = [
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true });
 
-    // Menú móvil
     const closeMenu = () => {
       if (btn.getAttribute('aria-expanded') !== 'true') return;
-
       menu.classList.remove('menu-opening');
       menu.classList.add('menu-closing');
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-label', 'Abrir menú');
-
       window.setTimeout(() => {
         if (btn.getAttribute('aria-expanded') === 'false') {
           menu.classList.add('hidden');
@@ -532,7 +442,6 @@ const navLinks = [
       menu.classList.remove('menu-opening');
       void menu.offsetWidth;
       menu.classList.add('menu-opening');
-
       btn.setAttribute('aria-expanded', 'true');
       btn.setAttribute('aria-label', 'Cerrar menú');
     };
@@ -550,7 +459,7 @@ const navLinks = [
     });
 
     document.addEventListener('click', (event) => {
-      if (!menu.contains(event.target) && !btn.contains(event.target)) {
+      if (!menu.contains(event.target as Node) && !btn.contains(event.target as Node)) {
         closeMenu();
       }
     });
@@ -565,11 +474,6 @@ const navLinks = [
       }
     });
   };
-
-  initHeader();
-  document.addEventListener('astro:page-load', initHeader);
-</script>
-
 
   initHeader();
   document.addEventListener('astro:page-load', initHeader);
