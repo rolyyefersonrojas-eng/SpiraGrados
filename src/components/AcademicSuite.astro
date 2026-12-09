@@ -1,4 +1,3 @@
-
 ---
 import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
@@ -9,12 +8,14 @@ const suite = site.academicSuite;
 <section
   id={suite.id}
   class="ecosystem-section relative isolate overflow-hidden bg-[#070B18] py-24 sm:py-32 lg:py-36"
+  data-eco-section
+  aria-labelledby="eco-titulo"
 >
-  <!-- FONDO ANIMADO -->
+  <!-- FONDO (degradados radiales: sin blur pesado) -->
   <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <div class="eco-orb eco-orb-blue absolute -top-48 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[150px]"></div>
-    <div class="eco-orb eco-orb-violet absolute -bottom-52 -left-40 size-[600px] rounded-full bg-violet-600/20 blur-[150px]"></div>
-    <div class="eco-orb eco-orb-sky absolute right-[-180px] top-[35%] size-[500px] rounded-full bg-sky-500/10 blur-[140px]"></div>
+    <div class="eco-orb eco-orb-blue absolute -top-48 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full"></div>
+    <div class="eco-orb eco-orb-violet absolute -bottom-52 -left-40 size-[600px] rounded-full"></div>
+    <div class="eco-orb eco-orb-sky absolute right-[-180px] top-[35%] size-[500px] rounded-full"></div>
 
     <div
       class="absolute inset-0 opacity-[0.055]"
@@ -30,17 +31,17 @@ const suite = site.academicSuite;
 
     <!-- ENCABEZADO -->
     <header class="eco-reveal eco-header mx-auto mb-16 max-w-3xl text-center lg:mb-24">
-      <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-blue-300/20 bg-blue-400/[0.08] px-5 py-2.5 shadow-[0_0_35px_rgba(59,130,246,0.08)] backdrop-blur-xl">
-        <span class="relative flex size-2.5">
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-sky-400 opacity-60"></span>
-          <span class="relative size-2.5 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]"></span>
+      <div class="eco-glass mb-7 inline-flex items-center gap-3 rounded-full border border-blue-300/30 bg-[#10224a]/90 px-5 py-2.5">
+        <span class="relative flex size-2.5" aria-hidden="true">
+          <span class="eco-ping absolute inline-flex size-full rounded-full bg-sky-400 opacity-60"></span>
+          <span class="relative size-2.5 rounded-full bg-sky-400"></span>
         </span>
-        <span class="text-[10px] font-extrabold tracking-[0.24em] text-blue-200 sm:text-xs">
+        <span class="text-[11px] font-extrabold tracking-[0.24em] text-blue-100 sm:text-xs">
           {suite.eyebrow}
         </span>
       </div>
 
-      <h2 class="text-4xl font-extrabold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl lg:text-[4.25rem]">
+      <h2 id="eco-titulo" class="text-4xl font-extrabold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl lg:text-[4.25rem]">
         {suite.titleLine1}
         <br />
         <span class="relative inline-block bg-gradient-to-r from-sky-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
@@ -48,11 +49,11 @@ const suite = site.academicSuite;
         </span>
       </h2>
 
-      <p class="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+      <p class="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
         {suite.intro}
       </p>
 
-      <div class="mx-auto mt-9 flex items-center justify-center gap-3">
+      <div class="mx-auto mt-9 flex items-center justify-center gap-3" aria-hidden="true">
         <span class="h-px w-10 bg-gradient-to-r from-transparent to-blue-400/70"></span>
         <span class="size-1.5 rounded-full bg-blue-400"></span>
         <span class="size-1.5 rounded-full bg-violet-400"></span>
@@ -64,143 +65,143 @@ const suite = site.academicSuite;
     <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-6 lg:grid-cols-[1fr_120px_1fr] lg:gap-0">
 
       <!-- SPIRAGRADOS -->
-      <article
-        class="eco-reveal eco-card eco-reveal-left eco-card-blue group relative flex min-h-[440px] flex-col overflow-hidden rounded-[30px] border border-blue-300/20 bg-[#101C35] p-7 shadow-[0_25px_80px_-35px_rgba(37,99,235,0.35)] transition-all duration-700 hover:-translate-y-2 hover:border-blue-300/50 hover:shadow-[0_30px_90px_-25px_rgba(37,99,235,0.38)] sm:rounded-[34px] sm:p-10"
-      >
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/[0.13] via-transparent to-transparent opacity-80"></div>
-        <div class="eco-card-glow pointer-events-none absolute -right-28 -top-28 size-80 rounded-full bg-blue-500/20 blur-[85px]"></div>
-        <div class="pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full bg-sky-500/[0.09] blur-[80px]"></div>
+      <article class="eco-reveal eco-reveal-left" aria-labelledby="eco-name-spiragrados">
+        <div class="eco-card eco-card-blue group relative flex h-full min-h-[440px] flex-col overflow-hidden rounded-[30px] border border-blue-300/25 bg-[#101C35] p-7 sm:rounded-[34px] sm:p-10">
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/[0.13] via-transparent to-transparent opacity-80" aria-hidden="true"></div>
+          <div class="eco-card-glow eco-glow-blue pointer-events-none absolute -right-28 -top-28 size-80 rounded-full" aria-hidden="true"></div>
+          <div class="eco-glow-sky pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full" aria-hidden="true"></div>
 
-        <div class="pointer-events-none absolute right-7 top-24 select-none text-[100px] font-black leading-none text-blue-200/[0.035] sm:right-10 sm:text-[130px]">
-          01
-        </div>
+          <div class="pointer-events-none absolute right-7 top-24 select-none text-[100px] font-black leading-none text-blue-200/[0.045] sm:right-10 sm:text-[130px]" aria-hidden="true">
+            01
+          </div>
 
-        <div class="relative z-10 flex items-center justify-between">
-          <span class="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-3.5 py-2 text-[10px] font-extrabold tracking-[0.18em] text-blue-200">
-            <span class="size-1.5 rounded-full bg-sky-400"></span>
-            {suite.spiraGrados.tag}
-          </span>
-          <Icon name="lucide:graduation-cap" class="size-7 text-blue-300/60 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110" />
-        </div>
-
-        <div class="relative z-10 mt-10 flex size-[82px] items-center justify-center rounded-[25px] border border-blue-300/25 bg-gradient-to-br from-blue-400/25 to-indigo-600/20 shadow-[0_12px_40px_rgba(37,99,235,0.2)] transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 group-hover:shadow-[0_15px_45px_rgba(37,99,235,0.3)]">
-          <div class="absolute inset-2 rounded-[18px] border border-blue-200/10"></div>
-          <Icon name="lucide:graduation-cap" class="size-10 text-sky-300" />
-          <span class="absolute -right-1 -top-1 size-3 rounded-full border-2 border-[#142442] bg-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.8)]"></span>
-        </div>
-
-        <div class="relative z-10 mt-8">
-          <p class="mb-2 text-[10px] font-extrabold uppercase tracking-[0.22em] text-blue-300 sm:text-xs">
-            {suite.spiraGrados.kicker}
-          </p>
-
-          <h3 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            {suite.spiraGrados.name}
-          </h3>
-
-          <p class="mt-4 max-w-md text-sm leading-7 text-slate-300 sm:text-base">
-            {suite.spiraGrados.text}
-          </p>
-        </div>
-
-        <div class="relative z-10 mt-auto flex flex-wrap gap-2 pt-8">
-          {suite.spiraGrados.chips.map((chip, i) => (
-            <span class="eco-chip border-blue-300/15 bg-blue-300/[0.07] text-slate-200">
-              <Icon name={i === 0 ? "lucide:folder-check" : i === 1 ? "lucide:file-check" : "lucide:bar-chart-3"} class="size-3.5 text-blue-300" />
-              {chip}
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 rounded-full border border-blue-300/25 bg-blue-400/10 px-3.5 py-2 text-[11px] font-extrabold tracking-[0.18em] text-blue-100">
+              <span class="size-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>
+              {suite.spiraGrados.tag}
             </span>
-          ))}
-        </div>
+            <Icon name="lucide:graduation-cap" class="eco-top-icon eco-top-icon-left size-7 text-blue-300/70" aria-hidden="true" />
+          </div>
 
-        <div class="pointer-events-none absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent"></div>
+          <div class="eco-big-icon relative z-10 mt-10 flex size-[82px] items-center justify-center rounded-[25px] border border-blue-300/30 bg-gradient-to-br from-blue-400/25 to-indigo-600/20" aria-hidden="true">
+            <div class="absolute inset-2 rounded-[18px] border border-blue-200/10"></div>
+            <Icon name="lucide:graduation-cap" class="size-10 text-sky-300" aria-hidden="true" />
+            <span class="absolute -right-1 -top-1 size-3 rounded-full border-2 border-[#142442] bg-sky-300"></span>
+          </div>
+
+          <div class="relative z-10 mt-8">
+            <p class="mb-2 text-[11px] font-extrabold uppercase tracking-[0.22em] text-blue-200 sm:text-xs">
+              {suite.spiraGrados.kicker}
+            </p>
+
+            <h3 id="eco-name-spiragrados" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {suite.spiraGrados.name}
+            </h3>
+
+            <p class="mt-4 max-w-md text-sm leading-7 text-slate-200 sm:text-base">
+              {suite.spiraGrados.text}
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-auto flex flex-wrap gap-2 pt-8">
+            {suite.spiraGrados.chips.map((chip, i) => (
+              <span class="eco-chip border-blue-300/20 bg-blue-300/[0.09] text-slate-100">
+                <Icon name={i === 0 ? "lucide:folder-check" : i === 1 ? "lucide:file-check" : "lucide:bar-chart-3"} class="size-3.5 text-blue-300" aria-hidden="true" />
+                {chip}
+              </span>
+            ))}
+          </div>
+
+          <div class="pointer-events-none absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-blue-400/50 to-transparent" aria-hidden="true"></div>
+        </div>
       </article>
 
       <!-- CONECTOR CENTRAL -->
       <div class="eco-reveal eco-connector relative flex min-h-[110px] items-center justify-center lg:min-h-0">
-        <div class="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-blue-400/60 to-violet-400/60 lg:left-0 lg:top-1/2 lg:h-px lg:w-full lg:-translate-y-1/2 lg:translate-x-0 lg:bg-gradient-to-r"></div>
+        <div class="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-blue-400/60 to-violet-400/60 lg:left-0 lg:top-1/2 lg:h-px lg:w-full lg:-translate-y-1/2 lg:translate-x-0 lg:bg-gradient-to-r" aria-hidden="true"></div>
 
-        <div class="eco-connector-core relative z-10 flex size-[82px] items-center justify-center rounded-full border border-blue-300/30 bg-[#10182D] shadow-[0_0_55px_rgba(59,130,246,0.22)]">
-          <div class="absolute inset-1.5 rounded-full border border-dashed border-blue-300/40 animate-[spin_22s_linear_infinite]"></div>
-          <div class="absolute inset-[-9px] rounded-full border border-blue-400/10 animate-pulse"></div>
+        <div class="eco-connector-core relative z-10 flex size-[82px] items-center justify-center rounded-full border border-blue-300/35 bg-[#10182D]" aria-hidden="true">
+          <div class="eco-ring-spin absolute inset-1.5 rounded-full border border-dashed border-blue-300/40"></div>
+          <div class="eco-ring-pulse absolute inset-[-9px] rounded-full border border-blue-400/15"></div>
           <div class="absolute inset-3 rounded-full bg-gradient-to-br from-blue-500/20 to-violet-500/20"></div>
-          <Icon name="lucide:workflow" class="relative z-10 size-8 text-sky-300" />
+          <Icon name="lucide:workflow" class="relative z-10 size-8 text-sky-300" aria-hidden="true" />
         </div>
 
-        <span class="absolute bottom-0 z-20 rounded-full border border-blue-300/20 bg-[#10182D] px-4 py-1.5 text-[9px] font-extrabold tracking-[0.2em] text-blue-200 shadow-lg lg:bottom-auto lg:translate-y-14">
+        <span class="absolute bottom-0 z-20 rounded-full border border-blue-300/25 bg-[#10182D] px-4 py-1.5 text-[10px] font-extrabold tracking-[0.2em] text-blue-100 shadow-lg lg:bottom-auto lg:translate-y-14">
           {suite.connectorLabel}
         </span>
       </div>
 
       <!-- CERTISPIRA -->
-      <article
-        class="eco-reveal eco-card eco-reveal-right eco-card-violet group relative flex min-h-[440px] flex-col overflow-hidden rounded-[30px] border border-violet-300/20 bg-[#19152F] p-7 shadow-[0_25px_80px_-35px_rgba(124,58,237,0.35)] transition-all duration-700 hover:-translate-y-2 hover:border-violet-300/50 hover:shadow-[0_30px_90px_-25px_rgba(124,58,237,0.38)] sm:rounded-[34px] sm:p-10"
-      >
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet-500/[0.15] via-transparent to-transparent opacity-80"></div>
-        <div class="eco-card-glow pointer-events-none absolute -right-28 -top-28 size-80 rounded-full bg-violet-500/20 blur-[85px]"></div>
-        <div class="pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full bg-fuchsia-500/[0.08] blur-[80px]"></div>
+      <article class="eco-reveal eco-reveal-right" aria-labelledby="eco-name-certispira">
+        <div class="eco-card eco-card-violet group relative flex h-full min-h-[440px] flex-col overflow-hidden rounded-[30px] border border-violet-300/25 bg-[#19152F] p-7 sm:rounded-[34px] sm:p-10">
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet-500/[0.15] via-transparent to-transparent opacity-80" aria-hidden="true"></div>
+          <div class="eco-card-glow eco-glow-violet pointer-events-none absolute -right-28 -top-28 size-80 rounded-full" aria-hidden="true"></div>
+          <div class="eco-glow-fuchsia pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full" aria-hidden="true"></div>
 
-        <div class="pointer-events-none absolute right-7 top-24 select-none text-[100px] font-black leading-none text-violet-200/[0.035] sm:right-10 sm:text-[130px]">
-          02
-        </div>
+          <div class="pointer-events-none absolute right-7 top-24 select-none text-[100px] font-black leading-none text-violet-200/[0.045] sm:right-10 sm:text-[130px]" aria-hidden="true">
+            02
+          </div>
 
-        <div class="relative z-10 flex items-center justify-between">
-          <span class="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-400/10 px-3.5 py-2 text-[10px] font-extrabold tracking-[0.18em] text-violet-200">
-            <span class="size-1.5 rounded-full bg-violet-400"></span>
-            {suite.certiSpira.tag}
-          </span>
-          <Icon name="lucide:file-check-2" class="size-7 text-violet-300/60 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110" />
-        </div>
-
-        <div class="relative z-10 mt-10 flex size-[82px] items-center justify-center rounded-[25px] border border-violet-300/25 bg-gradient-to-br from-violet-400/25 to-purple-600/20 shadow-[0_12px_40px_rgba(124,58,237,0.2)] transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 group-hover:shadow-[0_15px_45px_rgba(124,58,237,0.3)]">
-          <div class="absolute inset-2 rounded-[18px] border border-violet-200/10"></div>
-          <Icon name="lucide:files" class="size-10 text-violet-300" />
-          <span class="absolute -right-1 -top-1 size-3 rounded-full border-2 border-[#211A3D] bg-violet-300 shadow-[0_0_12px_rgba(167,139,250,0.8)]"></span>
-        </div>
-
-        <div class="relative z-10 mt-8">
-          <p class="mb-2 text-[10px] font-extrabold uppercase tracking-[0.22em] text-violet-300 sm:text-xs">
-            {suite.certiSpira.kicker}
-          </p>
-
-          <h3 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            {suite.certiSpira.name}
-          </h3>
-
-          <p class="mt-4 max-w-md text-sm leading-7 text-slate-300 sm:text-base">
-            {suite.certiSpira.text}
-          </p>
-        </div>
-
-        <div class="relative z-10 mt-auto flex flex-wrap gap-2 pt-8">
-          {suite.certiSpira.chips.map((chip, i) => (
-            <span class="eco-chip border-violet-300/15 bg-violet-300/[0.07] text-slate-200">
-              <Icon name={i === 0 ? "lucide:file-text" : i === 1 ? "lucide:shield-check" : "lucide:qr-code"} class="size-3.5 text-violet-300" />
-              {chip}
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 rounded-full border border-violet-300/25 bg-violet-400/10 px-3.5 py-2 text-[11px] font-extrabold tracking-[0.18em] text-violet-100">
+              <span class="size-1.5 rounded-full bg-violet-400" aria-hidden="true"></span>
+              {suite.certiSpira.tag}
             </span>
-          ))}
-        </div>
+            <Icon name="lucide:file-check-2" class="eco-top-icon eco-top-icon-right size-7 text-violet-300/70" aria-hidden="true" />
+          </div>
 
-        <div class="pointer-events-none absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-violet-400/50 to-transparent"></div>
+          <div class="eco-big-icon relative z-10 mt-10 flex size-[82px] items-center justify-center rounded-[25px] border border-violet-300/30 bg-gradient-to-br from-violet-400/25 to-purple-600/20" aria-hidden="true">
+            <div class="absolute inset-2 rounded-[18px] border border-violet-200/10"></div>
+            <Icon name="lucide:files" class="size-10 text-violet-300" aria-hidden="true" />
+            <span class="absolute -right-1 -top-1 size-3 rounded-full border-2 border-[#211A3D] bg-violet-300"></span>
+          </div>
+
+          <div class="relative z-10 mt-8">
+            <p class="mb-2 text-[11px] font-extrabold uppercase tracking-[0.22em] text-violet-200 sm:text-xs">
+              {suite.certiSpira.kicker}
+            </p>
+
+            <h3 id="eco-name-certispira" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {suite.certiSpira.name}
+            </h3>
+
+            <p class="mt-4 max-w-md text-sm leading-7 text-slate-200 sm:text-base">
+              {suite.certiSpira.text}
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-auto flex flex-wrap gap-2 pt-8">
+            {suite.certiSpira.chips.map((chip, i) => (
+              <span class="eco-chip border-violet-300/20 bg-violet-300/[0.09] text-slate-100">
+                <Icon name={i === 0 ? "lucide:file-text" : i === 1 ? "lucide:shield-check" : "lucide:qr-code"} class="size-3.5 text-violet-300" aria-hidden="true" />
+                {chip}
+              </span>
+            ))}
+          </div>
+
+          <div class="pointer-events-none absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-violet-400/50 to-transparent" aria-hidden="true"></div>
+        </div>
       </article>
     </div>
 
     <!-- BENEFICIO CENTRAL -->
-    <div class="eco-reveal eco-benefit relative mx-auto mt-16 max-w-6xl overflow-hidden rounded-[28px] border border-white/[0.11] bg-[#111A2D]/80 p-6 shadow-[0_20px_70px_-35px_rgba(59,130,246,0.3)] backdrop-blur-2xl sm:mt-20 sm:p-8">
-      <div class="pointer-events-none absolute -right-20 -top-32 size-72 rounded-full bg-blue-500/10 blur-[80px]"></div>
-      <div class="pointer-events-none absolute -bottom-32 left-1/3 size-64 rounded-full bg-violet-500/10 blur-[80px]"></div>
-      <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/40 to-transparent"></div>
+    <div class="eco-reveal eco-benefit eco-glass relative mx-auto mt-16 max-w-6xl overflow-hidden rounded-[28px] border border-white/[0.14] bg-[#111A2D]/95 p-6 sm:mt-20 sm:p-8">
+      <div class="eco-glow-blue pointer-events-none absolute -right-28 -top-40 size-80 rounded-full" aria-hidden="true"></div>
+      <div class="eco-glow-violet pointer-events-none absolute -bottom-40 left-1/3 size-72 rounded-full" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/40 to-transparent" aria-hidden="true"></div>
 
       <div class="relative z-10 flex flex-col items-center justify-between gap-7 text-center md:flex-row md:text-left">
         <div class="flex flex-col items-center gap-5 sm:flex-row">
-          <div class="eco-benefit-icon flex size-16 shrink-0 items-center justify-center rounded-[22px] border border-blue-300/20 bg-gradient-to-br from-blue-400/15 to-violet-400/10 shadow-[0_10px_35px_rgba(59,130,246,0.12)]">
-            <Icon name="lucide:network" class="size-8 text-sky-300" />
+          <div class="eco-benefit-icon flex size-16 shrink-0 items-center justify-center rounded-[22px] border border-blue-300/25 bg-gradient-to-br from-blue-400/15 to-violet-400/10" aria-hidden="true">
+            <Icon name="lucide:network" class="size-8 text-sky-300" aria-hidden="true" />
           </div>
 
           <div>
-            <h4 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+            <h3 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">
               {suite.benefitTitle}
-            </h4>
-            <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
+            </h3>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
               {suite.benefitText}
             </p>
           </div>
@@ -210,167 +211,311 @@ const suite = site.academicSuite;
           href={suite.ctaHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(79,70,229,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(79,70,229,0.4)] sm:w-auto"
+          class="eco-cta group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(79,70,229,0.25)] sm:w-auto"
         >
           {suite.cta}
-          <Icon name="lucide:arrow-up-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+          <Icon name="lucide:arrow-up-right" class="eco-cta-icon size-4" aria-hidden="true" />
         </a>
       </div>
     </div>
 
     <!-- CIERRE -->
-    <p class="eco-reveal eco-closing mt-12 text-center text-[10px] font-semibold tracking-[0.24em] text-slate-500 sm:mt-14 sm:text-xs">
+    <p class="eco-reveal eco-closing mt-12 text-center text-[11px] font-semibold tracking-[0.24em] text-slate-400 sm:mt-14 sm:text-xs">
       {suite.closing}
     </p>
   </div>
 </section>
 
 <style>
-  /* ==========================================
-     ECOSYSTEM - ANIMACIONES BIDIRECCIONALES
-  ========================================== */
+  /* =========================================
+     FONDO Y ESTILOS BASE
+  ========================================= */
 
-  .ecosystem-section.eco-motion-ready .eco-reveal {
+  /* Luces: degradado radial en lugar de blur gigante */
+  .eco-orb-blue { background: radial-gradient(ellipse, rgba(37, 99, 235, 0.3), transparent 68%); }
+  .eco-orb-violet { background: radial-gradient(circle, rgba(124, 58, 237, 0.3), transparent 68%); }
+  .eco-orb-sky { background: radial-gradient(circle, rgba(14, 165, 233, 0.18), transparent 68%); }
+
+  .eco-glow-blue { background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent 68%); }
+  .eco-glow-violet { background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent 68%); }
+  .eco-glow-sky { background: radial-gradient(circle, rgba(14, 165, 233, 0.14), transparent 68%); }
+  .eco-glow-fuchsia { background: radial-gradient(circle, rgba(217, 70, 239, 0.12), transparent 68%); }
+
+  /* Cristal esmerilado: solo PC */
+  .eco-glass { backdrop-filter: none; }
+  .ecosystem-section[data-motion="full"] .eco-glass { backdrop-filter: blur(16px); }
+
+  /* Chips (etiquetas de cada plataforma) */
+  .eco-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* =========================================
+     TARJETAS
+  ========================================= */
+
+  .eco-card-blue { box-shadow: 0 25px 80px -35px rgba(37, 99, 235, 0.35); }
+  .eco-card-violet { box-shadow: 0 25px 80px -35px rgba(124, 58, 237, 0.35); }
+
+  .eco-card {
+    transition: transform 0.45s ease, border-color 0.3s ease, box-shadow 0.45s ease;
+  }
+
+  .eco-card-glow { transition: opacity 0.5s ease, transform 0.7s ease; }
+  .eco-big-icon { transition: transform 0.45s ease; }
+  .eco-top-icon { transition: transform 0.45s ease; }
+
+  .eco-cta { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .eco-cta-icon { transition: transform 0.3s ease; }
+
+  .eco-cta:focus-visible {
+    outline: 3px solid #7dd3fc;
+    outline-offset: 4px;
+  }
+
+  /* Hover: solo con mouse */
+  @media (hover: hover) and (pointer: fine) {
+    .eco-card:hover { transform: translateY(-8px); }
+    .eco-card-blue:hover {
+      border-color: rgba(147, 197, 253, 0.55);
+      box-shadow: 0 30px 90px -25px rgba(37, 99, 235, 0.4);
+    }
+    .eco-card-violet:hover {
+      border-color: rgba(196, 181, 253, 0.55);
+      box-shadow: 0 30px 90px -25px rgba(124, 58, 237, 0.4);
+    }
+    .eco-card:hover .eco-card-glow { opacity: 1; transform: scale(1.15); }
+    .eco-card:hover .eco-big-icon { transform: scale(1.1) rotate(3deg); }
+    .eco-card-left:hover .eco-top-icon-left,
+    .eco-card:hover .eco-top-icon-left { transform: rotate(-8deg) scale(1.1); }
+    .eco-card:hover .eco-top-icon-right { transform: rotate(6deg) scale(1.1); }
+
+    .eco-cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 45px rgba(79, 70, 229, 0.4);
+    }
+    .eco-cta:hover .eco-cta-icon { transform: translate(4px, -4px); }
+  }
+
+  /* =========================================
+     ANIMACIONES CONTINUAS (solo PC, solo si la sección se ve)
+  ========================================= */
+
+  .eco-ping { display: none; }
+  .ecosystem-section[data-motion="full"] .eco-ping {
+    display: inline-flex;
+    animation: eco-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .ecosystem-section[data-motion="full"] .eco-ring-spin {
+    animation: eco-spin 22s linear infinite;
+  }
+
+  .ecosystem-section[data-motion="full"] .eco-ring-pulse {
+    animation: eco-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes eco-ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
+  }
+
+  @keyframes eco-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes eco-pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Pausa cuando la sección no se ve */
+  .ecosystem-section:not(.is-live) *,
+  .ecosystem-section:not(.is-live) *::before {
+    animation-play-state: paused !important;
+  }
+
+  /* =========================================
+     ENTRADA AL HACER SCROLL
+     lite = fundido + subida corta, una sola vez
+     full = desenfoque de arriba, con giro, se repite
+  ========================================= */
+
+  /* lite */
+  .ecosystem-section[data-motion="lite"].eco-motion-ready .eco-reveal:not(.is-visible) {
     opacity: 0;
-    visibility: hidden;
-    transform: translate3d(0, -42px, 0) scale(.985);
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .ecosystem-section[data-motion="lite"].eco-motion-ready .eco-reveal {
+    transition: opacity 0.5s ease, transform 0.55s ease-out;
+  }
+
+  .ecosystem-section[data-motion="lite"].eco-motion-ready .eco-reveal-right { transition-delay: 90ms; }
+
+  /* full */
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translate3d(0, -42px, 0) scale(0.985);
     filter: blur(8px);
-
-    transition:
-      opacity 850ms ease,
-      transform 1050ms cubic-bezier(.16, 1, .3, 1),
-      filter 850ms ease,
-      visibility 850ms ease;
-
     will-change: opacity, transform, filter;
   }
 
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal {
+    transition:
+      opacity 850ms ease,
+      transform 1050ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 850ms ease;
+  }
+
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-left:not(.is-visible) {
+    transform: translate3d(-45px, -25px, 0) scale(0.975);
+  }
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-right:not(.is-visible) {
+    transform: translate3d(45px, -25px, 0) scale(0.975);
+  }
+
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-left { transition-delay: 100ms; }
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-right { transition-delay: 250ms; }
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-connector { transition-delay: 180ms; }
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-benefit { transition-delay: 150ms; }
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-closing { transition-delay: 120ms; }
+
   .ecosystem-section.eco-motion-ready .eco-reveal.is-visible {
     opacity: 1;
-    visibility: visible;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
+    transform: none;
+    filter: none;
   }
 
-  /* Encabezado */
-  .ecosystem-section.eco-motion-ready .eco-header {
-    transition-duration: 850ms, 1100ms, 850ms, 850ms;
+  /* Giros de entrada: solo PC */
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-connector-core,
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-benefit-icon {
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Primera plataforma */
-  .ecosystem-section.eco-motion-ready .eco-reveal-left {
-    transform: translate3d(-45px, -25px, 0) scale(.975);
-    transition-delay: 100ms;
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-connector.is-visible .eco-connector-core {
+    transform: rotate(180deg);
   }
 
-  /* Segunda plataforma */
-  .ecosystem-section.eco-motion-ready .eco-reveal-right {
-    transform: translate3d(45px, -25px, 0) scale(.975);
-    transition-delay: 250ms;
-  }
-
-  .ecosystem-section.eco-motion-ready .eco-reveal-left.is-visible,
-  .ecosystem-section.eco-motion-ready .eco-reveal-right.is-visible {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  /* Conector central */
-  .ecosystem-section.eco-motion-ready .eco-connector {
-    transition-delay: 180ms;
-  }
-
-  .ecosystem-section.eco-motion-ready .eco-connector-core {
-    transition: transform 900ms cubic-bezier(.16, 1, .3, 1);
-  }
-
-  .ecosystem-section.eco-motion-ready .eco-connector.is-visible .eco-connector-core {
-    transform: rotate(180deg) scale(1);
-  }
-
-  /* Panel de beneficio */
-  .ecosystem-section.eco-motion-ready .eco-benefit {
-    transition-delay: 150ms;
-  }
-
-  .ecosystem-section.eco-motion-ready .eco-benefit-icon {
-    transition: transform 900ms cubic-bezier(.16, 1, .3, 1);
-  }
-
-  .ecosystem-section.eco-motion-ready .eco-benefit.is-visible .eco-benefit-icon {
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-benefit.is-visible .eco-benefit-icon {
     transform: rotate(360deg);
   }
 
-  /* Cierre */
-  .ecosystem-section.eco-motion-ready .eco-closing {
-    transition-delay: 120ms;
+  /* =========================================
+     SIN MOVIMIENTO
+  ========================================= */
+
+  .ecosystem-section[data-motion="off"] *,
+  .ecosystem-section[data-motion="off"] *::before,
+  .ecosystem-section[data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
-  /* Luces de tarjetas */
-  .ecosystem-section .eco-card-glow {
-    transition: opacity 700ms ease, transform 1000ms ease;
+  .ecosystem-section[data-motion="off"] .eco-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 
-  .ecosystem-section .eco-card:hover .eco-card-glow {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-
-  /* Accesibilidad */
   @media (prefers-reduced-motion: reduce) {
-    .ecosystem-section.eco-motion-ready .eco-reveal,
-    .ecosystem-section.eco-motion-ready .eco-reveal.is-visible {
-      opacity: 1;
-      visibility: visible;
-      transform: none;
-      filter: none;
-      transition: none;
-      animation: none;
-      will-change: auto;
+    .ecosystem-section *,
+    .ecosystem-section *::before,
+    .ecosystem-section *::after {
+      animation: none !important;
+      transition: none !important;
     }
 
-    .ecosystem-section.eco-motion-ready .eco-connector-core,
-    .ecosystem-section.eco-motion-ready .eco-benefit-icon {
-      transform: none;
-      transition: none;
-    }
-
-    .ecosystem-section .eco-orb,
-    .ecosystem-section .eco-card-glow {
-      animation: none;
-      transition: none;
+    .eco-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
     }
   }
 </style>
 
 <script>
+  type Level = 'full' | 'lite' | 'off';
+
+  /* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+  function detectLevel(): Level {
+    const fromRoot = document.documentElement.dataset.motion as Level | undefined;
+    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = !!nav.connection?.saveData;
+    const small = matchMedia('(max-width: 1024px)').matches;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const cores = navigator.hardwareConcurrency || 4;
+    const mem = nav.deviceMemory || 4;
+
+    if (reduce || saveData) return 'off';
+    if (small || touch || cores <= 4 || mem <= 4) return 'lite';
+    return 'full';
+  }
+
+  /* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
+  function watchPerformance(section: HTMLElement) {
+    if (section.dataset.motion !== 'full') return;
+
+    let frames = 0;
+    let last = 0;
+    let total = 0;
+
+    const tick = (now: number) => {
+      if (last) {
+        total += now - last;
+        frames++;
+      }
+      last = now;
+
+      if (frames < 24) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      if (total / frames > 34) section.dataset.motion = 'lite';
+    };
+
+    requestAnimationFrame(tick);
+  }
+
   function initEcosystemAnimations() {
-    const sections = document.querySelectorAll<HTMLElement>(
-      '.ecosystem-section:not([data-eco-initialized])'
-    );
+    const sections = document.querySelectorAll<HTMLElement>('[data-eco-section]');
 
     sections.forEach((section) => {
+      if (section.dataset.ecoInitialized === 'true') return;
       section.dataset.ecoInitialized = 'true';
 
-      const elements = section.querySelectorAll<HTMLElement>('.eco-reveal');
+      const level = detectLevel();
+      section.dataset.motion = level;
 
-      const motionQuery = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      );
+      const elements = Array.from(section.querySelectorAll<HTMLElement>('.eco-reveal'));
 
-      const showAll = () => {
-        section.classList.remove('eco-motion-ready');
-
-        elements.forEach((element) => {
-          element.classList.add('is-visible');
-        });
-      };
-
-      if (!('IntersectionObserver' in window) || motionQuery.matches) {
-        showAll();
+      if (level === 'off' || !('IntersectionObserver' in window)) {
+        elements.forEach((e) => e.classList.add('is-visible'));
+        section.classList.add('is-live');
         return;
       }
 
       section.classList.add('eco-motion-ready');
+
+      const repeat = level === 'full';
+      let perfChecked = false;
+
+      /* ---------- Entrada al hacer scroll ---------- */
 
       const observer = new IntersectionObserver(
         (entries) => {
@@ -379,43 +524,53 @@ const suite = site.academicSuite;
 
             if (entry.isIntersecting) {
               element.classList.add('is-visible');
-            } else {
+              if (!repeat) observer.unobserve(element);
+            } else if (repeat) {
               element.classList.remove('is-visible');
             }
           });
         },
-        {
-          threshold: 0.12,
-          rootMargin: '0px 0px -45px 0px'
-        }
+        { threshold: 0.12, rootMargin: '0px 0px -45px 0px' }
       );
 
-      elements.forEach((element) => {
-        observer.observe(element);
-      });
+      elements.forEach((e) => observer.observe(e));
 
-      motionQuery.addEventListener('change', (event) => {
-        if (event.matches) {
-          observer.disconnect();
-          showAll();
-        } else {
-          section.classList.remove('eco-motion-ready');
+      /* ---------- Pausa de animaciones fuera de pantalla ---------- */
 
-          requestAnimationFrame(() => {
-            section.classList.add('eco-motion-ready');
+      const liveObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((e) => e.isIntersecting);
+          section.classList.toggle('is-live', visible);
 
-            elements.forEach((element) => {
-              element.classList.remove('is-visible');
-              observer.observe(element);
-            });
-          });
-        }
+          if (visible && !perfChecked) {
+            perfChecked = true;
+            watchPerformance(section);
+          }
+        },
+        { threshold: 0 }
+      );
+      liveObserver.observe(section);
+
+      /* ---------- Cambio de preferencia de movimiento ---------- */
+
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+        if (!event.matches) return;
+
+        observer.disconnect();
+        liveObserver.disconnect();
+
+        section.dataset.motion = 'off';
+        section.classList.remove('eco-motion-ready');
+        elements.forEach((e) => e.classList.add('is-visible'));
       });
     });
   }
 
-  document.addEventListener('DOMContentLoaded', initEcosystemAnimations);
   document.addEventListener('astro:page-load', initEcosystemAnimations);
 
-  initEcosystemAnimations();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEcosystemAnimations, { once: true });
+  } else {
+    initEcosystemAnimations();
+  }
 </script>
