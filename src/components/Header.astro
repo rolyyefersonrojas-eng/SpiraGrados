@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
 
 const navLinks = [
   { label: 'Beneficios', href: '#beneficios' },
@@ -26,11 +27,11 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         class="header-logo group flex h-full shrink-0 items-center gap-2 sm:gap-3"
         aria-label="SpiraGrados - Inicio"
       >
-        <img
+        <Image
           src={`${baseUrl}logo-spira.png`}
           alt="Spira Tech"
-          width="160"
-          height="48"
+          width={160}
+          height={48}
           loading="eager"
           fetchpriority="high"
           decoding="async"
