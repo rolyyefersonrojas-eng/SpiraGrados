@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/outfit';
 import { site } from '../data/site';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import BackToTop from '../components/BackToTop.astro';
@@ -140,7 +142,7 @@ const jsonLd = isHome
     </script>
   </head>
 
-  <body class="bg-white text-[#1F2937] antialiased">
+  <body class="font-sans text-gray-800 antialiased bg-white overflow-x-hidden">
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#0E1E3D] focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
@@ -154,6 +156,28 @@ const jsonLd = isHome
 
     <WhatsAppButton />
     <BackToTop />
+
+    <!-- Animación de entrada al hacer scroll (elementos con la clase "reveal") -->
+    <script>
+      const level = document.documentElement.dataset.motion;
+
+      if (level !== 'off' && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animate-fade-up');
+              entry.target.classList.remove('opacity-0', 'translate-y-8');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+          el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out');
+          observer.observe(el);
+        });
+      }
+    </script>
   </body>
 </html>
 
