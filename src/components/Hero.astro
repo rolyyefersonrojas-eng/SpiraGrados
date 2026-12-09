@@ -5,7 +5,12 @@ import { site } from '../data/site';
 
 const hero = site.hero;
 const { contact } = site;
-const d = hero.diploma;
+// Texto del diploma de muestra: cámbielo aquí
+const d = {
+  ...hero.diploma,
+  university: 'SU UNIVERSIDAD',
+  universitySubtitle: 'GRADOS Y TÍTULOS UNIVERSITARIOS',
+};
 ---
 
 <section
@@ -128,6 +133,12 @@ const d = hero.diploma;
     <div class="hero-visual relative mx-auto flex w-full max-w-[650px] items-center justify-center" data-reveal>
       <div class="hero-visual-glow"></div>
 
+      <div class="hero-halo" aria-hidden="true">
+        <div class="halo-rays"></div>
+        <i class="halo-ring"></i><i class="halo-ring"></i><i class="halo-ring"></i>
+        <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+      </div>
+
       <div class="hero-orbit hero-orbit-one"></div>
       <div class="hero-orbit hero-orbit-two"></div>
       <div class="hero-orbit hero-orbit-three"></div>
@@ -137,15 +148,36 @@ const d = hero.diploma;
       <!-- DIPLOMA -->
       <div class="hero-diploma-scene relative z-10 w-full">
 
-        <div class="hero-cap">
-          <div class="hero-cap-glow"></div>
-          <div class="hero-cap-board">
-            <div class="hero-cap-center">
-              <Icon name="lucide:graduation-cap" class="size-9 text-sky-200" />
-            </div>
-          </div>
-          <div class="hero-cap-base"></div>
-          <div class="hero-cap-tassel"></div>
+        <div class="hero-cap" aria-hidden="true">
+          <svg class="hero-cap-svg" viewBox="0 0 200 130">
+            <defs>
+              <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d6aa8" />
+                <stop offset=".5" stop-color="#14315c" />
+                <stop offset="1" stop-color="#0a1c3b" />
+              </linearGradient>
+              <linearGradient id="capBase" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#07152f" />
+                <stop offset=".5" stop-color="#1b3d6b" />
+                <stop offset="1" stop-color="#050f24" />
+              </linearGradient>
+            </defs>
+            <!-- Casquete -->
+            <path d="M52 55 L52 88 C65 108 135 108 148 88 L148 55 L100 74 Z" fill="url(#capBase)" />
+            <path d="M52 84 C66 103 134 103 148 84" fill="none" stroke="#4f7fbd" stroke-width="1.5" opacity=".6" />
+            <!-- Canto y tablero -->
+            <path d="M6 42 L100 78 L194 42 L194 48 L100 85 L6 48 Z" fill="#040c1d" />
+            <path d="M100 6 L194 42 L100 78 L6 42 Z" fill="url(#capTop)" stroke="#6d9bd6" stroke-width="1" stroke-linejoin="round" />
+            <!-- Cordón y borla -->
+            <path d="M100 42 Q140 44 170 54" fill="none" stroke="#e9bd5a" stroke-width="2.5" stroke-linecap="round" />
+            <ellipse cx="100" cy="42" rx="7" ry="4" fill="#f4d27a" />
+            <g class="hero-cap-tassel">
+              <path d="M170 54 L170 90" stroke="#e9bd5a" stroke-width="2.5" />
+              <circle cx="170" cy="91" r="4.5" fill="#f4d27a" />
+              <path d="M166 93 L174 93 L179 120 L161 120 Z" fill="#d9a43c" />
+              <path d="M168 96 L165 120 M170 96 L170 120 M172 96 L175 120" stroke="#fbe3a0" stroke-width="1" />
+            </g>
+          </svg>
         </div>
 
         <div class="hero-diploma-shadow"></div>
@@ -1174,6 +1206,156 @@ const d = hero.diploma;
   }
 }
 
+
+/* =========================================================
+   BIRRETE (todas las pantallas)
+========================================================= */
+.hero-cap { height: auto; }
+.hero-cap-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 12px 12px rgba(0,0,0,.45)); }
+.hero-cap-tassel { position: static; width: auto; height: auto; background: none; border-radius: 0; transform: none; transform-box: view-box; transform-origin: 170px 54px; }
+.hero-cap-tassel::after { content: none; }
+
+/* =========================================================
+   TABLET Y PC: DIPLOMA ORDENADO
+   Todo escala con el ancho del diploma (cqw).
+========================================================= */
+@media (min-width:641px) {
+  .hero-diploma { container-type: inline-size; }
+  .hero-diploma-frame { padding: 5cqw 4cqw 0; }
+  .hero-university-emblem { width: 5.6cqw; height: 5.6cqw; }
+  .hero-university-emblem svg { width: 3.2cqw; height: 3.2cqw; }
+  .hero-university-name { margin-top: .6cqw; font-size: 2.2cqw; }
+  .hero-university-subtitle { margin-top: .2cqw; font-size: 1.1cqw; }
+  .hero-document-divider { margin-top: .7cqw; }
+  .hero-document-title { margin-top: .8cqw; }
+  .hero-document-title > span:first-child { font-size: 1.25cqw; }
+  .hero-document-title h2 { font-size: 5.2cqw; }
+  .hero-document-title > span:last-child { font-size: 1.1cqw; }
+  .hero-document-body { margin-top: 1.2cqw; }
+  .hero-document-body p { max-width: 58cqw; font-size: 1.4cqw; line-height: 1.5; }
+  .hero-document-body h3 { margin-top: .6cqw; font-size: 2.9cqw; }
+  .hero-name-underline { margin: .4cqw auto .8cqw; }
+  .hero-document-body strong { margin-top: .8cqw; font-size: 1.55cqw; }
+  .hero-document-location { margin-top: .4cqw; font-size: 1.1cqw; }
+
+  /* Abajo: firma | sello | firma */
+  .hero-signatures { right: 8%; bottom: 6%; left: 8%; gap: 30%; }
+  .hero-signature-drawing { height: 5.5cqw; }
+  .hero-signature strong { font-size: 1.2cqw; }
+  .hero-signature small { font-size: 1cqw; }
+  .hero-gold-seal { bottom: 8%; width: 11cqw; height: 11cqw; }
+  .hero-seal-center svg { width: 4cqw; height: 4cqw; }
+  .hero-seal-ribbon { width: 3cqw; height: 6cqw; }
+  .ribbon-left { left: 2cqw; }
+  .ribbon-right { right: 2cqw; }
+
+  /* QR arriba a la izquierda, libre de firmas y tarjetas */
+  .hero-diploma-qr { top: 7%; bottom: auto; left: 5%; right: auto; }
+
+  .hero-cap { top: -76px; }
+}
+
+/* =========================================================
+   PC: TARJETAS Y FONDO MEJORADO
+========================================================= */
+
+@media (min-width:1024px) {
+  .hero-badge-top { top: 6%; right: -3%; }
+  .hero-visual { container-type: inline-size; }
+  .hero-badge-bottom { right: auto; bottom: auto; top: calc(50% + 32.5cqw); left: -3%; }
+
+  .hero-glow, .hero-light { position: absolute; }
+}
+
+@media (min-width:1024px) and (prefers-reduced-motion: no-preference) {
+  .hero-cap-tassel { animation: tassel-swing 4s ease-in-out infinite; }
+
+  @keyframes tassel-swing {
+    0%,100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+}
+
+/* =========================================================
+   FONDO DEL DIPLOMA: rayos de luz, ondas y destellos
+========================================================= */
+.hero-halo { display: none; }
+
+@media (min-width:1024px) {
+  /* Sin movimiento detrás de las letras ni efectos anteriores */
+  .hero-glow, .hero-light, .hero-stars, .hero-particle,
+  .hero-orbit, .hero-energy-line { display: none; }
+  .hero-title-gradient { animation: none; background-size: 100% auto; }
+
+  .hero-halo { display: block; position: absolute; inset: 0; pointer-events: none; }
+
+  .halo-rays, .halo-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+
+  .halo-rays {
+    width: 125%;
+    background: repeating-conic-gradient(
+      rgba(125,211,252,.17) 0deg,
+      transparent 7deg 17deg,
+      rgba(125,211,252,.17) 24deg
+    );
+    -webkit-mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
+    mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
+  }
+
+  .halo-ring {
+    width: 118%;
+    border: 1px solid rgba(125,211,252,.45);
+    box-shadow: 0 0 24px rgba(56,189,248,.18), inset 0 0 24px rgba(56,189,248,.14);
+    opacity: 0;
+  }
+
+  .hero-halo b {
+    position: absolute;
+    bottom: 8%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fde7ac;
+    box-shadow: 0 0 10px 3px rgba(245,196,90,.55);
+    opacity: 0;
+  }
+  .hero-halo b:nth-of-type(even) { background: #e0f2fe; box-shadow: 0 0 10px 3px rgba(56,189,248,.6); }
+  .hero-halo b:nth-of-type(1) { left: 1%;  --delay: 0s; }
+  .hero-halo b:nth-of-type(2) { left: 12%; --delay: -5s; }
+  .hero-halo b:nth-of-type(3) { left: 26%; --delay: -2s; }
+  .hero-halo b:nth-of-type(4) { left: 41%; --delay: -7s; }
+  .hero-halo b:nth-of-type(5) { left: 60%; --delay: -3.5s; }
+  .hero-halo b:nth-of-type(6) { left: 75%; --delay: -8s; }
+  .hero-halo b:nth-of-type(7) { left: 90%; --delay: -1s; }
+  .hero-halo b:nth-of-type(8) { left: 99%; --delay: -6s; }
+}
+
+@media (min-width:1024px) and (prefers-reduced-motion: no-preference) {
+  .halo-rays { animation: halo-spin 60s linear infinite; }
+  .halo-ring { animation: halo-wave 6s ease-out infinite; }
+  .halo-ring:nth-of-type(2) { animation-delay: 2s; }
+  .halo-ring:nth-of-type(3) { animation-delay: 4s; }
+  .hero-halo b { animation: halo-rise 9s var(--delay) linear infinite; }
+
+  @keyframes halo-spin { to { rotate: 360deg; } }
+  @keyframes halo-wave {
+    0% { scale: .55; opacity: 0; }
+    25% { opacity: .8; }
+    100% { scale: 1.08; opacity: 0; }
+  }
+  @keyframes halo-rise {
+    0% { translate: 0 0; opacity: 0; }
+    20%, 70% { opacity: .9; }
+    100% { translate: 0 -430px; opacity: 0; }
+  }
+}
 </style>
 
 <script>
