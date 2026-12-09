@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Rastreadores de IA permitidos
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Cambiar por la direcci\u00f3n final cuando se configure el dominio propio
+Sitemap: https://rolyyefersonrojas-eng.github.io/SpiraGrados/sitemap-index.xml

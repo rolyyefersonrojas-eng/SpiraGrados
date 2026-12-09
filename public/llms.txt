@@ -1,0 +1,33 @@
+# SpiraGrados
+
+> SpiraGrados es la solución de gestión de grados académicos y títulos profesionales de Spira Tech para universidades del Perú. Ordena todo el proceso de grados y títulos, genera resoluciones y diplomas de toda una sesión en minutos y deja listos los reportes para SUNEDU.
+
+## Qué ofrece
+
+- Todo el proceso en un solo lugar: expedientes, sesiones de consejo, resoluciones y diplomas, ordenados y con historial.
+- Diplomas y resoluciones en minutos, con el formato oficial de cada universidad.
+- Información lista para los reportes ante SUNEDU, sin volver a digitarla.
+- Firmas de autoridades más rápidas, sin trasladar documentos.
+- Diplomas verificables con código QR.
+- Control y trazabilidad: cada acción queda registrada.
+
+## Para quién es
+
+Universidades públicas y privadas del Perú y sus escuelas de posgrado: unidad de grados y títulos, responsable SUNEDU, Secretaría General y autoridades, y oficina de TI.
+
+## Cómo trabajamos
+
+Demostración, propuesta adaptada a los formatos de la universidad, implementación con capacitación, y acompañamiento y soporte.
+
+## Contacto
+
+- Empresa: SPIRA TECH S.A.C.S. (RUC 20616036603), Ayacucho, Perú
+- Correo: info@spiratech.pe
+- Teléfono: +51 921 510 701
+- WhatsApp: +51 926 652 223
+- Solicitar una demostración gratuita o la ficha técnica: por correo o WhatsApp
+
+## Más información
+
+- Página principal: https://rolyyefersonrojas-eng.github.io/SpiraGrados/
+- CertiSpira, plataforma complementaria de certificados de estudios: https://certispira.spiratech.pe
