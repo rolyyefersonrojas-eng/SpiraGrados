@@ -4,10 +4,6 @@ import { site } from '../data/site';
 
 const trust = site.trust;
 
-// Imagen de la sección. Hoy viene del sitio de Spira Tech.
-// Para que no dependa de otro sitio, descárgala a public/images y usa:
-// const trustImage = `${base}images/hero-4.webp`;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const trustImage = "https://spiratech.pe/images/hero-4.webp";
 
 const visualIcons = [
@@ -31,7 +27,6 @@ const trustItems = trust.items.map((item, i) => ({
   data-trust-section
   aria-labelledby="trust-titulo"
 >
-  <!-- Fondo tecnológico (degradados radiales: sin blur pesado) -->
   <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="trust-grid absolute inset-0"></div>
 
@@ -47,7 +42,6 @@ const trustItems = trust.items.map((item, i) => ({
 
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-    <!-- ENCABEZADO -->
     <header class="trust-reveal mx-auto mb-14 max-w-4xl text-center sm:mb-16 lg:mb-20">
 
       <div class="trust-glass mb-6 inline-flex items-center gap-3 rounded-full border border-sky-400/30 bg-[#0d2347]/90 px-5 py-2.5">
@@ -79,12 +73,10 @@ const trustItems = trust.items.map((item, i) => ({
       </div>
     </header>
 
-    <!-- PANEL PRINCIPAL -->
     <div class="trust-reveal trust-main-shell relative rounded-[2rem] p-[1px] sm:rounded-[2.5rem]">
 
       <div class="trust-main relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
 
-        <!-- Luces interiores -->
         <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div class="trust-main-grid absolute inset-0"></div>
           <div class="trust-main-glow absolute -right-40 -top-40 size-[550px] rounded-full"></div>
@@ -94,7 +86,6 @@ const trustItems = trust.items.map((item, i) => ({
 
         <div class="relative grid items-center lg:grid-cols-2">
 
-          <!-- INFORMACIÓN DE LA EMPRESA -->
           <div class="trust-company relative z-10 p-7 sm:p-12 lg:p-14 xl:p-16">
 
             <div class="relative mb-8 flex size-[4.5rem] items-center justify-center rounded-2xl border border-sky-300/25 bg-gradient-to-br from-sky-400/20 to-indigo-500/10" aria-hidden="true">
@@ -116,7 +107,6 @@ const trustItems = trust.items.map((item, i) => ({
               Una empresa peruana de tecnología que desarrolla software, automatización e inteligencia artificial para convertir ideas en soluciones digitales.
             </p>
 
-            <!-- DATOS -->
             <div class="mt-9 space-y-3">
 
               <div class="trust-info-row flex items-center gap-4 rounded-2xl border border-white/[0.14] bg-white/[0.05] p-4">
@@ -158,7 +148,6 @@ const trustItems = trust.items.map((item, i) => ({
 
             </div>
 
-            <!-- CTA -->
             <a
               href={site.contact.whatsappLink}
               target="_blank"
@@ -172,21 +161,17 @@ const trustItems = trust.items.map((item, i) => ({
 
           </div>
 
-          <!-- IMAGEN TECNOLÓGICA -->
           <div class="trust-visual relative flex min-h-[420px] items-center justify-center overflow-hidden px-5 py-12 sm:min-h-[550px] lg:min-h-[650px]">
 
-            <!-- Aros -->
             <div class="trust-orbit trust-orbit-outer absolute left-1/2 top-1/2 size-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/20 sm:size-[480px] lg:size-[540px]" aria-hidden="true"></div>
             <div class="trust-orbit trust-orbit-inner absolute left-1/2 top-1/2 size-[275px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-indigo-400/25 sm:size-[375px] lg:size-[420px]" aria-hidden="true"></div>
 
             <div class="trust-center-glow absolute left-1/2 top-1/2 size-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-[420px]" aria-hidden="true"></div>
 
-            <!-- Partículas -->
             <div class="trust-particle absolute left-[19%] top-[25%] size-2 rounded-full bg-sky-300" aria-hidden="true"></div>
             <div class="trust-particle trust-particle-two absolute right-[20%] top-[30%] size-1.5 rounded-full bg-violet-300" aria-hidden="true"></div>
             <div class="trust-particle trust-particle-three absolute bottom-[23%] left-[27%] size-2 rounded-full bg-blue-300" aria-hidden="true"></div>
 
-            <!-- Imagen -->
             <div class="trust-image-wrap relative z-10 flex w-full items-center justify-center">
               <img
                 src={trustImage}
@@ -199,7 +184,6 @@ const trustItems = trust.items.map((item, i) => ({
               />
             </div>
 
-            <!-- Etiqueta flotante superior -->
             <div class="trust-float trust-float-top trust-glass absolute right-4 top-7 z-20 rounded-2xl border border-sky-300/25 bg-[#101d39]/95 px-4 py-3 sm:right-8 sm:top-10">
               <div class="flex items-center gap-2.5">
                 <span class="flex size-8 items-center justify-center rounded-lg bg-sky-400/15" aria-hidden="true">
@@ -212,7 +196,6 @@ const trustItems = trust.items.map((item, i) => ({
               </div>
             </div>
 
-            <!-- Etiqueta flotante inferior -->
             <div class="trust-float trust-float-bottom trust-glass absolute bottom-8 left-3 z-20 rounded-2xl border border-white/15 bg-[#101d39]/95 p-4 sm:bottom-14 sm:left-8">
               <div class="flex items-center gap-3">
                 <div class="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600" aria-hidden="true">
@@ -228,7 +211,6 @@ const trustItems = trust.items.map((item, i) => ({
               </div>
             </div>
 
-            <!-- Etiqueta lateral -->
             <div class="trust-side-label trust-glass absolute bottom-8 right-3 z-20 hidden items-center gap-2 rounded-xl border border-white/15 bg-[#101d39]/95 px-3 py-2 sm:flex">
               <span class="size-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
               <span class="text-[11px] font-semibold text-slate-200">Desarrollo tecnológico</span>
@@ -237,7 +219,6 @@ const trustItems = trust.items.map((item, i) => ({
           </div>
         </div>
 
-        <!-- FRANJA INFERIOR -->
         <div class="relative z-10 border-t border-white/[0.12] bg-white/[0.03] px-7 py-6 sm:px-12">
 
           <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
@@ -269,7 +250,6 @@ const trustItems = trust.items.map((item, i) => ({
       </div>
     </div>
 
-    <!-- TARJETAS DE CONFIANZA -->
     <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
 
       {trustItems.map((item, i) => (
@@ -311,10 +291,6 @@ const trustItems = trust.items.map((item, i) => ({
 </section>
 
 <style>
-  /* =========================================
-     FONDO Y ESTILOS BASE
-  ========================================= */
-
   .trust-section {
     background:
       radial-gradient(ellipse at 50% 0%, rgba(30, 64, 140, 0.35), transparent 55%),
@@ -331,7 +307,6 @@ const trustItems = trust.items.map((item, i) => ({
     mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
   }
 
-  /* Luces: degradado radial en lugar de blur gigante */
   .trust-orb-one { background: radial-gradient(circle, rgba(37, 99, 235, 0.28), transparent 68%); }
   .trust-orb-two { background: radial-gradient(circle, rgba(99, 72, 255, 0.24), transparent 68%); }
   .trust-orb-three { background: radial-gradient(circle, rgba(14, 165, 233, 0.2), transparent 68%); }
@@ -377,22 +352,15 @@ const trustItems = trust.items.map((item, i) => ({
   .trust-main-glow-two { background: radial-gradient(circle, rgba(14, 165, 233, 0.2), transparent 68%); }
   .trust-center-glow { background: radial-gradient(circle, rgba(59, 130, 246, 0.28), transparent 65%); }
 
-  /* Cristal esmerilado: solo PC */
   .trust-glass { backdrop-filter: none; }
   .trust-section[data-motion="full"] .trust-glass { backdrop-filter: blur(14px); }
 
-  /* Sombra de la imagen: solo PC */
   .trust-section[data-motion="full"] .trust-image {
     filter: drop-shadow(0 0 40px rgba(56, 189, 248, 0.25));
   }
 
-  /* Destellos de partículas: sin sombras de brillo en lite */
   .trust-particle { opacity: 0.8; }
   .trust-section[data-motion="full"] .trust-particle { box-shadow: 0 0 15px currentColor; }
-
-  /* =========================================
-     BOTÓN
-  ========================================= */
 
   .trust-cta { transition: transform 0.3s ease, box-shadow 0.3s ease; }
 
@@ -400,10 +368,6 @@ const trustItems = trust.items.map((item, i) => ({
     outline: 3px solid #7dd3fc;
     outline-offset: 4px;
   }
-
-  /* =========================================
-     TARJETAS
-  ========================================= */
 
   .trust-card-body {
     transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.4s ease;
@@ -420,7 +384,6 @@ const trustItems = trust.items.map((item, i) => ({
   .trust-card-number { transition: color 0.3s ease; }
   .trust-card-line { transition: transform 0.45s ease; }
 
-  /* Hover: solo con mouse */
   @media (hover: hover) and (pointer: fine) {
     .trust-card-body:hover {
       transform: translateY(-8px);
@@ -441,10 +404,6 @@ const trustItems = trust.items.map((item, i) => ({
       box-shadow: 0 18px 45px rgba(56, 189, 248, 0.35);
     }
   }
-
-  /* =========================================
-     ANIMACIONES CONTINUAS (solo PC, solo si la sección se ve)
-  ========================================= */
 
   .trust-ping { display: none; }
   .trust-section[data-motion="full"] .trust-ping {
@@ -471,12 +430,10 @@ const trustItems = trust.items.map((item, i) => ({
     50% { opacity: 1; }
   }
 
-  /* lite: solo un parpadeo suave de partículas (opacidad) */
   .trust-section[data-motion="lite"] .trust-particle { animation: trust-twinkle 3.6s ease-in-out infinite; }
   .trust-section[data-motion="lite"] .trust-particle-two { animation-delay: -1.2s; }
   .trust-section[data-motion="lite"] .trust-particle-three { animation-delay: -2.4s; }
 
-  /* full: aros, flotación de etiquetas e imagen, partículas */
   .trust-section[data-motion="full"] .trust-orbit-outer { animation: trust-breathe 7s ease-in-out infinite; }
   .trust-section[data-motion="full"] .trust-orbit-inner { animation: trust-breathe 5.5s ease-in-out infinite reverse; }
   .trust-section[data-motion="full"] .trust-image { animation: trust-float 8s ease-in-out infinite; }
@@ -486,19 +443,11 @@ const trustItems = trust.items.map((item, i) => ({
   .trust-section[data-motion="full"] .trust-particle-two { animation-delay: -1.5s, -1.2s; }
   .trust-section[data-motion="full"] .trust-particle-three { animation-delay: -3s, -2.4s; }
 
-  /* Se pausan cuando la sección no se ve */
   .trust-section:not(.is-live) *,
   .trust-section:not(.is-live) *::before {
     animation-play-state: paused !important;
   }
 
-  /* =========================================
-     ENTRADA AL HACER SCROLL
-     lite = fundido + subida corta, una sola vez
-     full = desenfoque de arriba hacia abajo, se repite
-  ========================================= */
-
-  /* lite */
   .trust-section[data-motion="lite"].motion-ready .trust-reveal:not(.is-in-view),
   .trust-section[data-motion="lite"].motion-ready .trust-card:not(.is-in-view) {
     opacity: 0;
@@ -514,7 +463,6 @@ const trustItems = trust.items.map((item, i) => ({
     transition-delay: calc(var(--card-delay, 0ms) / 2);
   }
 
-  /* full */
   .trust-section[data-motion="full"].motion-ready .trust-reveal:not(.is-in-view),
   .trust-section[data-motion="full"].motion-ready .trust-card:not(.is-in-view) {
     opacity: 0;
@@ -540,10 +488,6 @@ const trustItems = trust.items.map((item, i) => ({
     transform: none;
     filter: none;
   }
-
-  /* =========================================
-     SIN MOVIMIENTO
-  ========================================= */
 
   .trust-section[data-motion="off"] *,
   .trust-section[data-motion="off"] *::before,
@@ -579,7 +523,6 @@ const trustItems = trust.items.map((item, i) => ({
 <script>
   type Level = 'full' | 'lite' | 'off';
 
-  /* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
   function detectLevel(): Level {
     const fromRoot = document.documentElement.dataset.motion as Level | undefined;
     if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
@@ -600,7 +543,6 @@ const trustItems = trust.items.map((item, i) => ({
     return 'full';
   }
 
-  /* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
   function watchPerformance(section: HTMLElement) {
     if (section.dataset.motion !== 'full') return;
 
@@ -650,8 +592,6 @@ const trustItems = trust.items.map((item, i) => ({
       const repeat = level === 'full';
       let perfChecked = false;
 
-      /* ---------- Entrada al hacer scroll ---------- */
-
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -670,8 +610,6 @@ const trustItems = trust.items.map((item, i) => ({
 
       revealElements.forEach((e) => observer.observe(e));
 
-      /* ---------- Pausa de animaciones fuera de pantalla ---------- */
-
       const liveObserver = new IntersectionObserver(
         (entries) => {
           const visible = entries.some((e) => e.isIntersecting);
@@ -685,8 +623,6 @@ const trustItems = trust.items.map((item, i) => ({
         { threshold: 0 }
       );
       liveObserver.observe(el);
-
-      /* ---------- Cambio de preferencia de movimiento ---------- */
 
       matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
         if (!event.matches) return;

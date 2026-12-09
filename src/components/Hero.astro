@@ -5,7 +5,7 @@ import { site } from '../data/site';
 
 const hero = site.hero;
 const { contact } = site;
-// Texto del diploma de muestra: cámbielo aquí
+
 const d = {
   ...hero.diploma,
   university: 'SU UNIVERSIDAD',
@@ -18,7 +18,6 @@ const d = {
   aria-labelledby="hero-titulo"
   class="hero-section relative isolate flex w-full flex-col justify-center overflow-hidden bg-[#061735] text-white"
 >
-  <!-- FONDO ANIMADO -->
   <div class="hero-background pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
     <div class="hero-gradient-bg absolute inset-0"></div>
     <div class="hero-grid"></div>
@@ -42,10 +41,8 @@ const d = {
     </div>
   </div>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <div class="hero-container relative mx-auto grid w-full max-w-[1440px] items-center px-6 sm:px-8 lg:grid-cols-[1.02fr_.98fr] lg:gap-5 xl:px-12">
 
-    <!-- COLUMNA IZQUIERDA -->
     <div class="hero-copy relative z-10 mx-auto w-full max-w-[650px] text-center lg:mx-0 lg:text-left">
 
       <div class="hero-reveal mb-5" data-reveal>
@@ -70,7 +67,6 @@ const d = {
         {hero.lead}
       </p>
 
-      <!-- CARACTERÍSTICAS -->
       <div class="hero-reveal mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs font-medium text-slate-300 sm:text-sm lg:justify-start" data-reveal>
         {hero.chips.map((chip) => (
           <span class="inline-flex items-center gap-2">
@@ -80,7 +76,6 @@ const d = {
         ))}
       </div>
 
-      <!-- BOTONES -->
       <div class="hero-reveal hero-buttons-container mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start" data-reveal>
         <div class="hero-btn-left w-full sm:w-auto">
           <Button
@@ -110,7 +105,6 @@ const d = {
         </div>
       </div>
 
-      <!-- IDENTIDAD -->
       <div class="hero-reveal mt-10 flex items-center justify-center gap-3 lg:justify-start" data-reveal>
         <div class="flex -space-x-2">
           <span class="flex size-8 items-center justify-center rounded-full border-2 border-[#10264b] bg-blue-600 sm:size-9">
@@ -129,7 +123,6 @@ const d = {
       </div>
     </div>
 
-    <!-- COLUMNA DERECHA -->
     <div class="hero-visual relative mx-auto flex w-full max-w-[650px] items-center justify-center" data-reveal>
       <div class="hero-visual-glow"></div>
 
@@ -145,7 +138,6 @@ const d = {
 
       <div class="hero-energy-line"></div>
 
-      <!-- DIPLOMA -->
       <div class="hero-diploma-scene relative z-10 w-full">
 
         <div class="hero-cap" aria-hidden="true">
@@ -162,13 +154,10 @@ const d = {
                 <stop offset="1" stop-color="#050f24" />
               </linearGradient>
             </defs>
-            <!-- Casquete -->
             <path d="M52 55 L52 88 C65 108 135 108 148 88 L148 55 L100 74 Z" fill="url(#capBase)" />
             <path d="M52 84 C66 103 134 103 148 84" fill="none" stroke="#4f7fbd" stroke-width="1.5" opacity=".6" />
-            <!-- Canto y tablero -->
             <path d="M6 42 L100 78 L194 42 L194 48 L100 85 L6 48 Z" fill="#040c1d" />
             <path d="M100 6 L194 42 L100 78 L6 42 Z" fill="url(#capTop)" stroke="#6d9bd6" stroke-width="1" stroke-linejoin="round" />
-            <!-- Cordón y borla -->
             <path d="M100 42 Q140 44 170 54" fill="none" stroke="#e9bd5a" stroke-width="2.5" stroke-linecap="round" />
             <ellipse cx="100" cy="42" rx="7" ry="4" fill="#f4d27a" />
             <g class="hero-cap-tassel">
@@ -268,7 +257,6 @@ const d = {
         </div>
       </div>
 
-      <!-- TARJETAS FLOTANTES -->
       <div class="hero-floating-badge hero-badge-top">
         <div class="hero-badge-icon">
           <Icon name="lucide:shield-check" class="size-6 text-cyan-300" />
@@ -296,7 +284,6 @@ const d = {
     </div>
   </div>
 
-  <!-- INDICADOR PARA DESCUBRIR MÁS -->
   <div class="hero-scroll-indicator" aria-hidden="true">
     <span>DESCUBRE MÁS</span>
     <div class="hero-scroll-mouse">
@@ -304,7 +291,6 @@ const d = {
     </div>
   </div>
 
-  <!-- CURVA INFERIOR -->
   <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 translate-y-[1px]" aria-hidden="true">
     <svg viewBox="0 0 1440 100" class="block h-auto w-full" preserveAspectRatio="none">
       <path d="M0 20 C280 90 550 95 820 70 C1080 48 1270 20 1440 0 V100 H0 Z" fill="#07132B" />
@@ -314,7 +300,6 @@ const d = {
 </section>
 
 <style>
-/* ESTILOS BASE */
 .hero-section {
   --hero-ease: cubic-bezier(.16,1,.3,1);
   position: relative;
@@ -333,7 +318,6 @@ const d = {
 .building-columns { position: absolute; inset: 25% 5% 0; display: flex; justify-content: space-around; }
 .building-columns span { width: 9%; height: 100%; background: linear-gradient(90deg,transparent,rgba(125,180,255,.18),transparent); border-inline: 2px solid rgba(125,180,255,.15); }
 
-/* ANIMACIÓN DE ENTRADA (CONTROLADA POR JS) */
 .hero-reveal,
 .hero-visual {
   opacity: 0;
@@ -434,9 +418,6 @@ const d = {
 .hero-scroll-mouse i { width: 3px; height: 7px; border-radius: 5px; background: #7dd3fc; }
 .hero-curve-line { stroke-dasharray:1600; stroke-dashoffset:1600; filter: drop-shadow(0 0 5px rgba(56,189,248,.3)); }
 
-/* =========================================
-   ANIMACIONES (SOLO PARA PC)
-   ========================================= */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .hero-glow { width: 430px; height: 430px; border-radius: 50%; filter: blur(105px); animation: glow-move 12s ease-in-out infinite alternate; }
   .hero-glow-left { top: 5%; left: -15%; background: rgba(25,91,200,.23); }
@@ -492,7 +473,6 @@ const d = {
   .hero-curve-line { animation:curve-appear 2.5s 1s ease forwards; }
 }
 
-/* RESPONSIVE BÁSICO */
 @media (min-width:1024px) {
   .hero-section { min-height: max(720px,100svh); }
   .hero-container { min-height: min(820px,calc(100svh - 76px)); padding-top: 30px; padding-bottom: 100px; }
@@ -575,549 +555,113 @@ const d = {
   .hero-curve-line { stroke-dashoffset:0; }
 }
 
-/* #########################################################
-   DE AQUÍ HACIA ABAJO: SOLO CELULAR Y TABLET (hasta 1023px)
-   Nada de esto afecta a la PC.
-######################################################### */
-
-/* =========================================================
-   TABLETAS: EFECTOS MODERADOS
-========================================================= */
-
 @media (min-width:641px) and (max-width:1023px) {
-
-  .hero-section {
-    min-height: auto;
-    padding-top: 100px;
-  }
-
-  .hero-container {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    gap: 35px;
-    padding-top: 25px;
-    padding-bottom: 110px;
-  }
-
-  .hero-copy {
-    max-width: 720px;
-  }
-
-  .hero-heading {
-    font-size: clamp(2.8rem,7vw,4.5rem);
-    line-height: 1;
-  }
-
-  .hero-description {
-    max-width: 620px;
-  }
-
-  .hero-visual {
-    width: min(100%,600px);
-    aspect-ratio: 1/.82;
-    filter: none;
-    transform: none;
-    transition: opacity .65s ease,transform .7s var(--hero-ease);
-  }
-
-  .hero-reveal {
-    filter: none;
-    transform: translate3d(0,20px,0);
-    transition:
-      opacity .65s ease,
-      transform .7s var(--hero-ease);
-  }
-
-  .hero-reveal.is-visible,
-  .hero-visual.is-visible {
-    filter: none;
-    transform: translate3d(0,0,0);
-  }
-
-  .hero-visual-glow {
-    filter: blur(25px);
-    opacity: .55;
-  }
-
-  .hero-floating-badge {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: 0 8px 20px rgba(0,0,0,.2);
-  }
-
-  .hero-diploma-shadow {
-    filter: blur(9px);
-  }
-
-  .hero-orbit {
-    opacity: .35;
-  }
-
-  .hero-scroll-indicator,
-  .hero-scroll-mouse i {
-    animation: none;
-  }
-
-  .hero-badge-top,
-  .hero-badge-bottom {
-    right: 0;
-  }
+  .hero-section { min-height: auto; padding-top: 100px; }
+  .hero-container { min-height: auto; grid-template-columns: 1fr; gap: 35px; padding-top: 25px; padding-bottom: 110px; }
+  .hero-copy { max-width: 720px; }
+  .hero-heading { font-size: clamp(2.8rem,7vw,4.5rem); line-height: 1; }
+  .hero-description { max-width: 620px; }
+  .hero-visual { width: min(100%,600px); aspect-ratio: 1/.82; filter: none; transform: none; transition: opacity .65s ease,transform .7s var(--hero-ease); }
+  .hero-reveal { filter: none; transform: translate3d(0,20px,0); transition: opacity .65s ease, transform .7s var(--hero-ease); }
+  .hero-reveal.is-visible, .hero-visual.is-visible { filter: none; transform: translate3d(0,0,0); }
+  .hero-visual-glow { filter: blur(25px); opacity: .55; }
+  .hero-floating-badge { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+  .hero-diploma-shadow { filter: blur(9px); }
+  .hero-orbit { opacity: .35; }
+  .hero-scroll-indicator, .hero-scroll-mouse i { animation: none; }
+  .hero-badge-top, .hero-badge-bottom { right: 0; }
 }
-
-/* =========================================================
-   MÓVILES: MÁXIMA FLUIDEZ
-========================================================= */
 
 @media (max-width:640px) {
-
-  .hero-section {
-    min-height: auto;
-    padding-top: 85px;
-  }
-
-  .hero-container {
-    gap: 25px;
-    padding: 32px 20px 105px;
-  }
-
-  .hero-eyebrow {
-    padding: 9px 13px;
-    gap: 8px;
-  }
-
-  .hero-heading {
-    font-size: clamp(2.35rem,10vw,3.5rem);
-    line-height: 1.02;
-    letter-spacing: -.06em;
-  }
-
-  .hero-description {
-    margin-top: 17px;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .hero-copy > div:nth-of-type(2) {
-    gap: 10px 15px;
-    font-size: 11px;
-  }
-
-  .hero-buttons-container {
-    margin-top: 23px;
-  }
-
-  .hero-buttons-container > div {
-    width: 100%;
-  }
-
-  .hero-buttons-container a {
-    justify-content: center;
-  }
-
-  /* Entrada ligera: sin desenfoque */
-  .hero-reveal,
-  .hero-visual {
-    opacity: 0;
-    filter: none !important;
-    transform: translate3d(0,16px,0) !important;
-    transition:
-      opacity .55s ease,
-      transform .65s var(--hero-ease);
-    will-change: auto;
-  }
-
-  .hero-reveal.is-visible,
-  .hero-visual.is-visible {
-    opacity: 1;
-    filter: none !important;
-    transform: translate3d(0,0,0) !important;
-  }
-
-  .hero-copy [data-reveal] {
-    transition-delay: 0s !important;
-  }
-
-  .hero-visual {
-    width: 100%;
-    max-width: 500px;
-    aspect-ratio: 1/.88;
-    transition-delay: .12s !important;
-  }
-
-  /* Diploma */
-  .hero-diploma {
-    width: 94%;
-    margin: auto;
-    padding: 7px;
-    box-shadow: 0 15px 30px rgba(0,0,0,.25);
-  }
-
-  .hero-diploma-frame {
-    padding: 8px 12px;
-  }
-
-  .hero-university-emblem {
-    width: 30px;
-    height: 30px;
-  }
-
-  .hero-university-name {
-    font-size:9px;
-  }
-
-  .hero-university-subtitle {
-    font-size:5px;
-  }
-
-  .hero-document-title h2 {
-    font-size:21px;
-  }
-
-  .hero-document-body {
-    margin-top:6px;
-  }
-
-  .hero-document-body p {
-    font-size:6px;
-  }
-
-  .hero-document-body h3 {
-    font-size:11px;
-  }
-
-  .hero-document-body strong {
-    font-size:7px;
-  }
-
-  .hero-signatures {
-    bottom: 8%;
-    gap: 20%;
-  }
-
-  .hero-signature-drawing {
-    height:25px;
-    filter: none;
-  }
-
-  .hero-signature strong {
-    font-size:5px;
-  }
-
-  .hero-signature small {
-    font-size:4px;
-  }
-
-  .hero-gold-seal {
-    width: 54px;
-    height: 54px;
-  }
-
-  .hero-seal-ribbon {
-    height:45px;
-    width:16px;
-  }
-
-  .hero-diploma-qr {
-    width:34px;
-    height:34px;
-  }
-
-  .hero-diploma-qr svg {
-    width:27px;
-    height:27px;
-  }
-
-  .hero-cap {
-    scale:.72;
-    top:-10%;
-  }
-
-  /* Tarjetas */
-  .hero-floating-badge {
-    gap:7px;
-    padding:8px 10px;
-    border-radius:12px;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    box-shadow: 0 7px 18px rgba(0,0,0,.22);
-    background: #0b2850;
-  }
-
-  .hero-floating-badge p:first-child {
-    font-size:10px;
-  }
-
-  .hero-floating-badge p:last-child {
-    font-size:8px;
-  }
-
-  .hero-badge-icon {
-    width:30px;
-    height:30px;
-    border-radius:9px;
-  }
-
-  .hero-badge-icon svg {
-    width:18px;
-    height:18px;
-  }
-
-  .hero-badge-top {
-    top:1%;
-    right:0;
-  }
-
-  .hero-badge-bottom {
-    right:0;
-    bottom:1%;
-  }
-
-  /* Reducir efectos decorativos */
-  .hero-visual-glow {
-    filter: none !important;
-    opacity: .35;
-    background: radial-gradient(
-      circle,
-      rgba(59,130,246,.22),
-      transparent 70%
-    );
-  }
-
-  .hero-glow,
-  .hero-light,
-  .hero-stars,
-  .hero-particle,
-  .hero-energy-line {
-    display: none !important;
-  }
-
-  .hero-grid {
-    opacity: .09;
-    background-size: 75px 75px;
-  }
-
-  .hero-building {
-    opacity: .07;
-  }
-
-  .hero-orbit {
-    opacity: .25;
-  }
-
-  .hero-diploma-shadow,
-  .hero-cap-glow {
-    filter: none !important;
-  }
-
-  .hero-diploma-shadow {
-    opacity: .45;
-  }
-
-  .hero-watermark svg {
-    width:150px;
-    height:150px;
-  }
-
-  .hero-paper-shine,
-  .hero-qr-scan {
-    display: none !important;
-  }
-
-  /* Sin animaciones decorativas innecesarias */
-  .hero-eyebrow .animate-ping {
-    animation: none !important;
-  }
-
-  .hero-scroll-indicator,
-  .hero-scroll-mouse i,
-  .hero-curve-line,
-  .hero-title-gradient {
-    animation: none !important;
-  }
-
-  .hero-curve-line {
-    stroke-dashoffset: 0;
-  }
-
-  .hero-title-gradient {
-    background-size: 100% auto;
-  }
-
-  /* Desactivar movimientos hover en pantalla táctil */
-  .hero-btn-left:hover,
-  .hero-btn-right:hover {
-    transform: none;
-  }
-
-  .hero-btn-left a:hover,
-  .hero-btn-right a:hover,
-  .hero-btn-left button:hover,
-  .hero-btn-right button:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .hero-scroll-indicator {
-    bottom:43px;
-  }
+  .hero-section { min-height: auto; padding-top: 85px; }
+  .hero-container { gap: 25px; padding: 32px 20px 105px; }
+  .hero-eyebrow { padding: 9px 13px; gap: 8px; }
+  .hero-heading { font-size: clamp(2.35rem,10vw,3.5rem); line-height: 1.02; letter-spacing: -.06em; }
+  .hero-description { margin-top: 17px; font-size: 14px; line-height: 1.7; }
+  .hero-copy > div:nth-of-type(2) { gap: 10px 15px; font-size: 11px; }
+  .hero-buttons-container { margin-top: 23px; }
+  .hero-buttons-container > div { width: 100%; }
+  .hero-buttons-container a { justify-content: center; }
+  .hero-reveal, .hero-visual { opacity: 0; filter: none !important; transform: translate3d(0,16px,0) !important; transition: opacity .55s ease, transform .65s var(--hero-ease); will-change: auto; }
+  .hero-reveal.is-visible, .hero-visual.is-visible { opacity: 1; filter: none !important; transform: translate3d(0,0,0) !important; }
+  .hero-copy [data-reveal] { transition-delay: 0s !important; }
+  .hero-visual { width: 100%; max-width: 500px; aspect-ratio: 1/.88; transition-delay: .12s !important; }
+  .hero-diploma { width: 94%; margin: auto; padding: 7px; box-shadow: 0 15px 30px rgba(0,0,0,.25); }
+  .hero-diploma-frame { padding: 8px 12px; }
+  .hero-university-emblem { width: 30px; height: 30px; }
+  .hero-university-name { font-size:9px; }
+  .hero-university-subtitle { font-size:5px; }
+  .hero-document-title h2 { font-size:21px; }
+  .hero-document-body { margin-top:6px; }
+  .hero-document-body p { font-size:6px; }
+  .hero-document-body h3 { font-size:11px; }
+  .hero-document-body strong { font-size:7px; }
+  .hero-signatures { bottom: 8%; gap: 20%; }
+  .hero-signature-drawing { height:25px; filter: none; }
+  .hero-signature strong { font-size:5px; }
+  .hero-signature small { font-size:4px; }
+  .hero-gold-seal { width: 54px; height: 54px; }
+  .hero-seal-ribbon { height:45px; width:16px; }
+  .hero-diploma-qr { width:34px; height:34px; }
+  .hero-diploma-qr svg { width:27px; height:27px; }
+  .hero-cap { scale:.72; top:-10%; }
+  .hero-floating-badge { gap:7px; padding:8px 10px; border-radius:12px; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: 0 7px 18px rgba(0,0,0,.22); background: #0b2850; }
+  .hero-floating-badge p:first-child { font-size:10px; }
+  .hero-floating-badge p:last-child { font-size:8px; }
+  .hero-badge-icon { width:30px; height:30px; border-radius:9px; }
+  .hero-badge-icon svg { width:18px; height:18px; }
+  .hero-badge-top { top:1%; right:0; }
+  .hero-badge-bottom { right:0; bottom:1%; }
+  .hero-visual-glow { filter: none !important; opacity: .35; background: radial-gradient(circle, rgba(59,130,246,.22), transparent 70%); }
+  .hero-glow, .hero-light, .hero-stars, .hero-particle, .hero-energy-line { display: none !important; }
+  .hero-grid { opacity: .09; background-size: 75px 75px; }
+  .hero-building { opacity: .07; }
+  .hero-orbit { opacity: .25; }
+  .hero-diploma-shadow, .hero-cap-glow { filter: none !important; }
+  .hero-diploma-shadow { opacity: .45; }
+  .hero-watermark svg { width:150px; height:150px; }
+  .hero-paper-shine, .hero-qr-scan { display: none !important; }
+  .hero-eyebrow .animate-ping { animation: none !important; }
+  .hero-scroll-indicator, .hero-scroll-mouse i, .hero-curve-line, .hero-title-gradient { animation: none !important; }
+  .hero-curve-line { stroke-dashoffset: 0; }
+  .hero-title-gradient { background-size: 100% auto; }
+  .hero-btn-left:hover, .hero-btn-right:hover { transform: none; }
+  .hero-btn-left a:hover, .hero-btn-right a:hover, .hero-btn-left button:hover, .hero-btn-right button:hover { transform: none; box-shadow: none; }
+  .hero-scroll-indicator { bottom:43px; }
 }
 
-/* =========================================================
-   MÓVILES PEQUEÑOS
-========================================================= */
-
 @media (max-width:380px) {
-
-  .hero-container {
-    padding-right:15px;
-    padding-left:15px;
-    padding-bottom:95px;
-  }
-
-  .hero-heading {
-    font-size:2.25rem;
-  }
-
-  .hero-description {
-    font-size:13px;
-  }
-
-  .hero-visual {
-    aspect-ratio:1/.95;
-  }
-
-  .hero-floating-badge {
-    scale:.88;
-  }
-
-  .hero-cap {
-    scale:.65;
-  }
-
-  .hero-diploma {
-    padding:5px;
-  }
-
-  .hero-document-body h3 {
-    font-size:9px;
-  }
+  .hero-container { padding-right:15px; padding-left:15px; padding-bottom:95px; }
+  .hero-heading { font-size:2.25rem; }
+  .hero-description { font-size:13px; }
+  .hero-visual { aspect-ratio:1/.95; }
+  .hero-floating-badge { scale:.88; }
+  .hero-cap { scale:.65; }
+  .hero-diploma { padding:5px; }
+  .hero-document-body h3 { font-size:9px; }
 }
 
 @media (max-width:1023px) {
-
-/* =========================================================
-   PERFIL DE BAJO RENDIMIENTO
-   Conserva las transiciones de entrada, pero detiene
-   las animaciones continuas que consumen recursos.
-========================================================= */
-
-.hero-section.hero-performance-low *,
-.hero-section.hero-performance-low *::before,
-.hero-section.hero-performance-low *::after {
-  animation: none !important;
+.hero-section.hero-performance-low *, .hero-section.hero-performance-low *::before, .hero-section.hero-performance-low *::after { animation: none !important; }
+.hero-section.hero-performance-low .hero-reveal, .hero-section.hero-performance-low .hero-visual { filter: none !important; transition-duration: .4s !important; transition-delay: 0s !important; }
+.hero-section.hero-performance-low .hero-glow, .hero-section.hero-performance-low .hero-light, .hero-section.hero-performance-low .hero-stars, .hero-section.hero-performance-low .hero-particle, .hero-section.hero-performance-low .hero-energy-line, .hero-section.hero-performance-low .hero-paper-shine, .hero-section.hero-performance-low .hero-qr-scan { display: none !important; }
+.hero-section.hero-performance-low .hero-visual-glow { filter: none !important; opacity: .3; }
+.hero-section.hero-performance-low .hero-floating-badge { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: 0 5px 12px rgba(0,0,0,.2); }
+.hero-section.hero-performance-low .hero-orbit { opacity: .15; }
+.hero-section.hero-performance-low .hero-cap-glow, .hero-section.hero-performance-low .hero-diploma-shadow { filter: none !important; }
+.hero-section.hero-performance-low .hero-title-gradient { background-size: 100% auto; }
+.hero-section.hero-performance-low .hero-curve-line { stroke-dashoffset: 0; }
+.hero-section.hero-performance-low .hero-scroll-indicator, .hero-section.hero-performance-low .hero-scroll-mouse i { animation: none !important; }
+.hero-section.hero-paused.hero-paused * { animation-play-state: paused !important; }
 }
-
-.hero-section.hero-performance-low .hero-reveal,
-.hero-section.hero-performance-low .hero-visual {
-  filter: none !important;
-  transition-duration: .4s !important;
-  transition-delay: 0s !important;
-}
-
-.hero-section.hero-performance-low .hero-glow,
-.hero-section.hero-performance-low .hero-light,
-.hero-section.hero-performance-low .hero-stars,
-.hero-section.hero-performance-low .hero-particle,
-.hero-section.hero-performance-low .hero-energy-line,
-.hero-section.hero-performance-low .hero-paper-shine,
-.hero-section.hero-performance-low .hero-qr-scan {
-  display: none !important;
-}
-
-.hero-section.hero-performance-low .hero-visual-glow {
-  filter: none !important;
-  opacity: .3;
-}
-
-.hero-section.hero-performance-low .hero-floating-badge {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: 0 5px 12px rgba(0,0,0,.2);
-}
-
-.hero-section.hero-performance-low .hero-orbit {
-  opacity: .15;
-}
-
-.hero-section.hero-performance-low .hero-cap-glow,
-.hero-section.hero-performance-low .hero-diploma-shadow {
-  filter: none !important;
-}
-
-.hero-section.hero-performance-low .hero-title-gradient {
-  background-size: 100% auto;
-}
-
-.hero-section.hero-performance-low .hero-curve-line {
-  stroke-dashoffset: 0;
-}
-
-.hero-section.hero-performance-low .hero-scroll-indicator,
-.hero-section.hero-performance-low .hero-scroll-mouse i {
-  animation: none !important;
-}
-
-.hero-section.hero-paused.hero-paused * {
-  animation-play-state: paused !important;
-}
-}
-
-/* =========================================================
-   CELULAR: DIPLOMA ORDENADO, SIN ELEMENTOS ENCIMADOS
-   El texto del diploma escala según su propio ancho (cqw).
-========================================================= */
 
 @media (max-width:640px) {
-
-  .hero-visual {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 10px;
-    aspect-ratio: auto;
-    max-height: none;
-  }
-
-  .hero-diploma-scene {
-    grid-column: 1 / -1;
-    padding-top: 50px;
-  }
-
-  .hero-cap {
-    top: 0;
-    scale: .7;
-    transform-origin: center top;
-  }
-
-  .hero-diploma {
-    width: 96%;
-    aspect-ratio: 1.34 / 1;
-    transform: rotate(-3deg);
-    container-type: inline-size;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
-
+  .hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; aspect-ratio: auto; max-height: none; }
+  .hero-diploma-scene { grid-column: 1 / -1; padding-top: 50px; }
+  .hero-cap { top: 0; scale: .7; transform-origin: center top; }
+  .hero-diploma { width: 96%; aspect-ratio: 1.34 / 1; transform: rotate(-3deg); container-type: inline-size; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .hero-diploma-frame { padding: 8cqw 4cqw 0; }
-
-  /* Letra pequeña que en un celular no se puede leer */
-  .hero-university-emblem,
-  .hero-university-subtitle,
-  .hero-document-divider,
-  .hero-document-title > span:last-child,
-  .hero-document-body p,
-  .hero-document-location,
-  .hero-signature small { display: none; }
-
+  .hero-university-emblem, .hero-university-subtitle, .hero-document-divider, .hero-document-title > span:last-child, .hero-document-body p, .hero-document-location, .hero-signature small { display: none; }
   .hero-university-name { margin: 0; font-size: 3.8cqw; }
   .hero-document-title { margin-top: 3cqw; }
   .hero-document-title > span:first-child { font-size: 2.6cqw; }
@@ -1126,34 +670,17 @@ const d = {
   .hero-document-body h3 { margin: 0; font-size: 4.6cqw; }
   .hero-name-underline { margin: 1cqw auto 1.5cqw; }
   .hero-document-body strong { margin: 0; font-size: 2.8cqw; }
-
   .hero-signatures { right: 6%; bottom: 7%; left: 6%; gap: 30%; }
   .hero-signature-drawing { height: 8cqw; }
   .hero-signature strong { font-size: 2.3cqw; letter-spacing: .06em; }
-
   .hero-gold-seal { bottom: 11%; width: 17cqw; height: 17cqw; }
   .hero-seal-center svg { width: 6cqw; height: 6cqw; }
   .hero-seal-ribbon { width: 4.5cqw; height: 10cqw; }
   .ribbon-left { left: 3cqw; }
   .ribbon-right { right: 3cqw; }
-
-  /* QR arriba, para que no tape las firmas */
-  .hero-diploma-qr {
-    top: 5%;
-    right: 5%;
-    bottom: auto;
-    width: 12cqw;
-    height: 12cqw;
-  }
+  .hero-diploma-qr { top: 5%; right: 5%; bottom: auto; width: 12cqw; height: 12cqw; }
   .hero-diploma-qr svg { width: 9cqw; height: 9cqw; }
-
-  /* Tarjetas debajo del diploma, una al lado de la otra */
-  .hero-floating-badge {
-    position: static;
-    min-width: 0;
-    white-space: normal;
-  }
-
+  .hero-floating-badge { position: static; min-width: 0; white-space: normal; }
   .hero-scroll-indicator { display: none; }
 }
 
@@ -1163,62 +690,25 @@ const d = {
   .hero-badge-icon { display: none; }
 }
 
-/* =========================================================
-   CELULAR Y TABLET: ANIMACIONES LIGERAS
-   Solo transform, translate y opacity (las más baratas).
-========================================================= */
-
 @media (max-width:1023px) and (prefers-reduced-motion:no-preference) {
-
   .hero-diploma-scene { animation: m-float 6s ease-in-out infinite; }
   .hero-cap { animation: m-cap 5s ease-in-out infinite; }
   .hero-badge-top { animation: m-float 5s ease-in-out infinite; }
   .hero-badge-bottom { animation: m-float 5s 1.2s ease-in-out infinite; }
   .hero-cap-tassel { animation: m-tassel 3s ease-in-out infinite; }
-  .hero-paper-shine {
-    display: block !important;
-    animation: m-shine 7s ease-in-out infinite;
-  }
-
-  /* Gama baja: se mantiene un solo movimiento suave */
-  .hero-section.hero-performance-low .hero-diploma-scene {
-    animation: m-float 7s ease-in-out infinite !important;
-  }
-
-  @keyframes m-float {
-    0%,100% { translate: 0 0; }
-    50% { translate: 0 -6px; }
-  }
-
-  @keyframes m-cap {
-    0%,100% { transform: translate(-50%,0) rotate(-2deg); }
-    50% { transform: translate(-50%,-5px) rotate(2deg); }
-  }
-
-  @keyframes m-tassel {
-    0%,100% { transform: rotate(-7deg); }
-    50% { transform: rotate(5deg); }
-  }
-
-  @keyframes m-shine {
-    0%,60% { transform: translateX(-130%); }
-    90%,100% { transform: translateX(130%); }
-  }
+  .hero-paper-shine { display: block !important; animation: m-shine 7s ease-in-out infinite; }
+  .hero-section.hero-performance-low .hero-diploma-scene { animation: m-float 7s ease-in-out infinite !important; }
+  @keyframes m-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  @keyframes m-cap { 0%,100% { transform: translate(-50%,0) rotate(-2deg); } 50% { transform: translate(-50%,-5px) rotate(2deg); } }
+  @keyframes m-tassel { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(5deg); } }
+  @keyframes m-shine { 0%,60% { transform: translateX(-130%); } 90%,100% { transform: translateX(130%); } }
 }
 
-
-/* =========================================================
-   BIRRETE (todas las pantallas)
-========================================================= */
 .hero-cap { height: auto; }
 .hero-cap-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 12px 12px rgba(0,0,0,.45)); }
 .hero-cap-tassel { position: static; width: auto; height: auto; background: none; border-radius: 0; transform: none; transform-box: view-box; transform-origin: 170px 54px; }
 .hero-cap-tassel::after { content: none; }
 
-/* =========================================================
-   TABLET Y PC: DIPLOMA ORDENADO
-   Todo escala con el ancho del diploma (cqw).
-========================================================= */
 @media (min-width:641px) {
   .hero-diploma { container-type: inline-size; }
   .hero-diploma-frame { padding: 5cqw 4cqw 0; }
@@ -1237,8 +727,6 @@ const d = {
   .hero-name-underline { margin: .4cqw auto .8cqw; }
   .hero-document-body strong { margin-top: .8cqw; font-size: 1.55cqw; }
   .hero-document-location { margin-top: .4cqw; font-size: 1.1cqw; }
-
-  /* Abajo: firma | sello | firma */
   .hero-signatures { right: 8%; bottom: 6%; left: 8%; gap: 30%; }
   .hero-signature-drawing { height: 5.5cqw; }
   .hero-signature strong { font-size: 1.2cqw; }
@@ -1248,86 +736,37 @@ const d = {
   .hero-seal-ribbon { width: 3cqw; height: 6cqw; }
   .ribbon-left { left: 2cqw; }
   .ribbon-right { right: 2cqw; }
-
-  /* QR arriba a la izquierda, libre de firmas y tarjetas */
   .hero-diploma-qr { top: 7%; bottom: auto; left: 5%; right: auto; }
-
   .hero-cap { top: -76px; }
 }
-
-/* =========================================================
-   PC: TARJETAS Y FONDO MEJORADO
-========================================================= */
 
 @media (min-width:1024px) {
   .hero-badge-top { top: 6%; right: -3%; }
   .hero-visual { container-type: inline-size; }
   .hero-badge-bottom { right: auto; bottom: auto; top: calc(50% + 32.5cqw); left: -3%; }
-
   .hero-glow, .hero-light { position: absolute; }
 }
 
 @media (min-width:1024px) and (prefers-reduced-motion: no-preference) {
   .hero-cap-tassel { animation: tassel-swing 4s ease-in-out infinite; }
-
   @keyframes tassel-swing {
     0%,100% { transform: rotate(-6deg); }
     50% { transform: rotate(6deg); }
   }
 }
 
-/* =========================================================
-   FONDO DEL DIPLOMA: rayos de luz, ondas y destellos
-========================================================= */
 .hero-halo { display: none; }
 
 @media (min-width:1024px) {
-  /* Sin movimiento detrás de las letras ni efectos anteriores */
-  .hero-glow, .hero-light, .hero-stars, .hero-particle,
-  .hero-orbit, .hero-energy-line { display: none; }
+  .hero-glow, .hero-light, .hero-stars, .hero-particle, .hero-orbit, .hero-energy-line { display: none; }
   .hero-title-gradient { animation: none; background-size: 100% auto; }
-
   .hero-halo { display: block; position: absolute; inset: 0; pointer-events: none; }
-
-  .halo-rays, .halo-ring {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    translate: -50% -50%;
-  }
-
-  .halo-rays {
-    width: 125%;
-    background: repeating-conic-gradient(
-      rgba(125,211,252,.17) 0deg,
-      transparent 7deg 17deg,
-      rgba(125,211,252,.17) 24deg
-    );
-    -webkit-mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
-    mask-image: radial-gradient(closest-side, black 35%, transparent 100%);
-  }
-
-  .halo-ring {
-    width: 118%;
-    border: 1px solid rgba(125,211,252,.45);
-    box-shadow: 0 0 24px rgba(56,189,248,.18), inset 0 0 24px rgba(56,189,248,.14);
-    opacity: 0;
-  }
-
-  .hero-halo b {
-    position: absolute;
-    bottom: 8%;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #fde7ac;
-    box-shadow: 0 0 10px 3px rgba(245,196,90,.55);
-    opacity: 0;
-  }
+  .halo-rays, .halo-ring { position: absolute; top: 50%; left: 50%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; }
+  .halo-rays { width: 125%; background: repeating-conic-gradient(rgba(125,211,252,.17) 0deg, transparent 7deg 17deg, rgba(125,211,252,.17) 24deg); -webkit-mask-image: radial-gradient(closest-side, black 35%, transparent 100%); mask-image: radial-gradient(closest-side, black 35%, transparent 100%); }
+  .halo-ring { width: 118%; border: 1px solid rgba(125,211,252,.45); box-shadow: 0 0 24px rgba(56,189,248,.18), inset 0 0 24px rgba(56,189,248,.14); opacity: 0; }
+  .hero-halo b { position: absolute; bottom: 8%; width: 6px; height: 6px; border-radius: 50%; background: #fde7ac; box-shadow: 0 0 10px 3px rgba(245,196,90,.55); opacity: 0; }
   .hero-halo b:nth-of-type(even) { background: #e0f2fe; box-shadow: 0 0 10px 3px rgba(56,189,248,.6); }
-  .hero-halo b:nth-of-type(1) { left: 1%;  --delay: 0s; }
+  .hero-halo b:nth-of-type(1) { left: 1%; --delay: 0s; }
   .hero-halo b:nth-of-type(2) { left: 12%; --delay: -5s; }
   .hero-halo b:nth-of-type(3) { left: 26%; --delay: -2s; }
   .hero-halo b:nth-of-type(4) { left: 41%; --delay: -7s; }
@@ -1343,28 +782,17 @@ const d = {
   .halo-ring:nth-of-type(2) { animation-delay: 2s; }
   .halo-ring:nth-of-type(3) { animation-delay: 4s; }
   .hero-halo b { animation: halo-rise 9s var(--delay) linear infinite; }
-
   @keyframes halo-spin { to { rotate: 360deg; } }
-  @keyframes halo-wave {
-    0% { scale: .55; opacity: 0; }
-    25% { opacity: .8; }
-    100% { scale: 1.08; opacity: 0; }
-  }
-  @keyframes halo-rise {
-    0% { translate: 0 0; opacity: 0; }
-    20%, 70% { opacity: .9; }
-    100% { translate: 0 -430px; opacity: 0; }
-  }
+  @keyframes halo-wave { 0% { scale: .55; opacity: 0; } 25% { opacity: .8; } 100% { scale: 1.08; opacity: 0; } }
+  @keyframes halo-rise { 0% { translate: 0 0; opacity: 0; } 20%, 70% { opacity: .9; } 100% { translate: 0 -430px; opacity: 0; } }
 }
 </style>
 
 <script>
-  // ANIMACIONES: PC completa; celular y tablet en versión ligera
   const initHeroAnimations = () => {
     const hero = document.querySelector('.hero-section');
     if (!hero) return;
 
-    // Seleccionamos los elementos que deben aparecer
     const elements = hero.querySelectorAll('[data-reveal], .hero-visual');
 
     if (!('IntersectionObserver' in window)) {
@@ -1372,21 +800,17 @@ const d = {
       return;
     }
 
-    // Mismo corte que el CSS: hasta 1023px es celular o tablet
     const isSmall = window.matchMedia('(max-width: 1023px)').matches;
 
     if (isSmall) {
+      // @ts-ignore
       const memory = navigator.deviceMemory;
       const cores = navigator.hardwareConcurrency;
-      const lowEnd =
-        navigator.connection?.saveData === true ||
-        memory <= 2 ||
-        cores <= 2 ||
-        (memory <= 4 && cores <= 4);
+      // @ts-ignore
+      const lowEnd = navigator.connection?.saveData === true || memory <= 2 || cores <= 2 || (memory <= 4 && cores <= 4);
 
       if (lowEnd) hero.classList.add('hero-performance-low');
 
-      // Pausar las animaciones cuando el inicio no se ve
       new IntersectionObserver(([entry]) => {
         hero.classList.toggle('hero-paused', !entry.isIntersecting);
       }).observe(hero);
@@ -1396,12 +820,10 @@ const d = {
       (entries) => {
         entries.forEach((entry) => {
           if (isSmall) {
-            // Celular: aparece una sola vez
             if (!entry.isIntersecting) return;
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
           } else {
-            // PC: se vuelve a animar al subir y bajar
             entry.target.classList.toggle('is-visible', entry.isIntersecting);
           }
         });
@@ -1415,9 +837,6 @@ const d = {
     elements.forEach((element) => observer.observe(element));
   };
 
-  // Inicializamos al cargar la página
   initHeroAnimations();
-
-  // Inicializamos si Astro recarga la página sin recargar el navegador
   document.addEventListener('astro:page-load', initHeroAnimations);
 </script>

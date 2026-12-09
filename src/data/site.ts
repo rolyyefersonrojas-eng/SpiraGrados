@@ -1,37 +1,26 @@
-// ── Datos reutilizables ─────────────────────────────────────
-// WhatsApp: un solo número y UN SOLO mensaje para todo el sitio
-// (botón flotante, tooltip, encabezado, CTA final y pie).
 const whatsappNumber = "51926652223";
 const whatsappMessage = "Hola, quisiera una demostración de SpiraGrados";
 
-// Enlaces de otros productos: se completan con variables de entorno
-// (.env o secretos del workflow). Si una variable no existe, el enlace
-// NO se muestra en el pie, en vez de apuntar a "#".
 const spiraDentalUrl = import.meta.env.PUBLIC_SPIRADENTAL_URL as string | undefined;
 const spiraDocsUrl = import.meta.env.PUBLIC_SPIRADOCS_URL as string | undefined;
 
 export const site = {
-  // ── §9 SEO ──────────────────────────────────────────────
   seo: {
     title: "SpiraGrados | Sistema de grados y títulos para universidades",
     description:
       "Expedientes, resoluciones, diplomas firmados y reportes SUNEDU en un solo sistema. Solicite una demostración gratuita.",
     siteName: "SpiraGrados",
     locale: "es_PE",
-    // Imagen de 1200×630 que debe existir en public/ (o src/assets).
     ogImage: "og-spiragrados.jpg",
     ogImageAlt: "SpiraGrados: grados y títulos universitarios sin papeleo",
     twitterCard: "summary_large_image",
   },
 
-  // ── §7 Contacto ─────────────────────────────────────────
   contact: {
     whatsapp: "+51 926 652 223",
     whatsappNumber,
     whatsappMessage,
     whatsappLink: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
-    // Texto del tooltip del botón de WhatsApp, en trato de "usted".
-    // (Propuesta: reemplace el texto actual del tooltip por este.)
     whatsappTooltip: "¿Desea una demostración? Escríbanos por WhatsApp.",
     email: "info@spiratech.pe",
     phone: "+51 921 510 701",
@@ -40,8 +29,6 @@ export const site = {
     ruc: "20616036603",
     address: "Jr. Otto Valladares I2 - 8, Ayacucho, Perú",
 
-    // Mientras no exista el formulario conectado, estos enlaces abren el correo.
-    // Cuando se conecte el formulario, demoHref pasa a "#demostracion".
     demoHref:
       "mailto:info@spiratech.pe?subject=Demostraci%C3%B3n%20SpiraGrados&body=Hola%2C%20quisiera%20solicitar%20una%20demostraci%C3%B3n%20gratuita%20de%20SpiraGrados.%0D%0A%0D%0AUniversidad%3A%0D%0ACargo%3A%0D%0ANombre%3A%0D%0ATel%C3%A9fono%3A%0D%0AN%C3%BAmero%20aproximado%20de%20graduados%20al%20a%C3%B1o%3A%0D%0A",
 
@@ -49,7 +36,6 @@ export const site = {
       "mailto:info@spiratech.pe?subject=Ficha%20t%C3%A9cnica%20SpiraGrados&body=Hola%2C%20quisiera%20solicitar%20la%20ficha%20t%C3%A9cnica%20de%20SpiraGrados.%0D%0A%0D%0AUniversidad%3A%0D%0ACargo%3A%0D%0ANombre%3A%0D%0ATel%C3%A9fono%3A%0D%0AN%C3%BAmero%20aproximado%20de%20graduados%20al%20a%C3%B1o%3A%0D%0A",
   },
 
-  // ── Formulario de demostración (textos en trato de "usted") ──
   demoForm: {
     id: "demostracion",
     title: "Solicite una demostración gratuita",
@@ -72,7 +58,6 @@ export const site = {
     consentRequired: "Debe aceptar el tratamiento de sus datos para continuar.",
   },
 
-  // ── §4.1 Header ─────────────────────────────────────────
   header: {
     tagline: "un producto de Spira Tech",
     links: [
@@ -85,7 +70,6 @@ export const site = {
       "mailto:info@spiratech.pe?subject=Demostraci%C3%B3n%20SpiraGrados&body=Hola%2C%20quisiera%20solicitar%20una%20demostraci%C3%B3n%20gratuita%20de%20SpiraGrados.%0D%0A%0D%0AUniversidad%3A%0D%0ACargo%3A%0D%0ANombre%3A%0D%0ATel%C3%A9fono%3A%0D%0AN%C3%BAmero%20aproximado%20de%20graduados%20al%20a%C3%B1o%3A%0D%0A",
   },
 
-  // ── §3 + §4.2 Hero ──────────────────────────────────────
   hero: {
     eyebrow: "GRADOS Y TÍTULOS UNIVERSITARIOS",
     titleStart: "Grados y títulos",
@@ -127,7 +111,6 @@ export const site = {
     },
   },
 
-  // ── §4.3 El problema ────────────────────────────────────
   problem: {
     id: "problema",
     title: "El problema",
@@ -141,7 +124,6 @@ export const site = {
     ],
   },
 
-  // ── §4.4 Antes / después ────────────────────────────────
   beforeAfter: {
     id: "antes-despues",
     title: "De un proceso lento a uno ordenado",
@@ -165,7 +147,6 @@ export const site = {
     ],
   },
 
-  // ── §4.5 Beneficios ─────────────────────────────────────
   benefits: {
     id: "beneficios",
     title: "Beneficios",
@@ -203,7 +184,6 @@ export const site = {
     ],
   },
 
-  // ── §4.6 Para cada área ─────────────────────────────────
   audiences: {
     id: "para-cada-area",
     title: "Para cada área",
@@ -232,7 +212,6 @@ export const site = {
     ],
   },
 
-  // ── §4.7 Cómo trabajamos ────────────────────────────────
   howWeWork: {
     id: "como-trabajamos",
     title: "Cómo trabajamos con su universidad",
@@ -244,7 +223,6 @@ export const site = {
     ],
   },
 
-  // ── §4.8 Confianza ──────────────────────────────────────
   trust: {
     id: "confianza",
     title: "Confianza",
@@ -257,7 +235,6 @@ export const site = {
     ],
   },
 
-  // ── §4.9 Plataforma académica (CertiSpira) ──────────────
   academicSuite: {
     id: "plataforma-academica",
     eyebrow: "ECOSISTEMA SPIRA",
@@ -287,8 +264,6 @@ export const site = {
     closing: "SPIRA TECH · INNOVACIÓN PARA LA GESTIÓN ACADÉMICA",
   },
 
-  // ── §4.11 FAQ ───────────────────────────────────────────
-  // (también sirve de fuente para el JSON-LD FAQPage)
   faq: {
     id: "preguntas",
     title: "Preguntas frecuentes",
@@ -320,7 +295,6 @@ export const site = {
     ],
   },
 
-  // ── §4.12 CTA final ─────────────────────────────────────
   finalCta: {
     id: "contacto",
     title: "Agende una demostración gratuita y sin compromiso para su universidad",
@@ -329,9 +303,6 @@ export const site = {
     whatsappLabel: "WhatsApp",
   },
 
-  // ── Subpáginas (estructura lista; los textos llegan después) ──
-  // Rutas finales: /registro-grados-titulos-sunedu, etc.
-  // Los títulos son provisionales hasta recibir el contenido.
   subpages: [
     {
       slug: "registro-grados-titulos-sunedu",
@@ -350,17 +321,14 @@ export const site = {
     },
   ],
 
-  // ── §4.13 Footer ────────────────────────────────────────
   footer: {
     tagline: "un producto de Spira Tech",
-    // Solo se muestran los productos que tienen enlace real.
     otherProducts: [
       { name: "CertiSpira", href: "https://certispira.spiratech.pe" },
       { name: "SpiraDental", href: spiraDentalUrl },
       { name: "SpiraDocs", href: spiraDocsUrl },
     ].filter((product): product is { name: string; href: string } => Boolean(product.href)),
     privacyLabel: "Privacidad",
-    // Ruta interna: el pie le antepone BASE_URL.
     privacyHref: "/privacidad",
   },
 };

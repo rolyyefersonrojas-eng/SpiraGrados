@@ -1,10 +1,13 @@
 ---
 import { Icon } from 'astro-icon/components';
-const { href, size = 'md', variant = 'primary', icon, conversion, class: className = '' } = Astro.props;
+
+const { href, size = 'md', variant = 'primary', icon, class: className = '' } = Astro.props;
+
 const baseClass = "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-300";
 const sizeClass = size === 'xl' ? "px-8 py-4 text-lg" : "px-5 py-2.5 text-sm";
 const variantClass = variant === 'outline-light' ? "border border-white/20 text-white hover:bg-white/10 backdrop-blur-sm" : "bg-brand text-white hover:bg-blue-600 shadow-[0_0_20px_rgba(11,110,218,0.4)] hover:shadow-[0_0_30px_rgba(11,110,218,0.6)]";
 ---
+
 <a href={href} class={`${baseClass} ${sizeClass} ${variantClass} ${className}`}>
   {icon && <Icon name={icon} class="w-5 h-5" />}
   <slot />
