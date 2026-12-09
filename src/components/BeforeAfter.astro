@@ -1,4 +1,3 @@
-
 ---
 import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
@@ -38,11 +37,19 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 }));
 ---
 
+<!--
+  NIVELES DE MOVIMIENTO (data-motion):
+  full = PC con buen hardware: entrada con desenfoque, se repite al volver a pasar, flecha con anillo
+  lite = celulares, tablets y equipos modestos: entrada suave sin desenfoque, una sola vez
+  off  = "reducir movimiento" o ahorro de datos: todo estático
+  Arranca en "lite"; "is-inview" arranca puesto y solo se quita cuando la sección sale de pantalla.
+-->
 <section
   id={beforeAfter.id}
-  class="comparison-section"
+  class="comparison-section is-inview"
   aria-labelledby="comparison-title"
   data-comparison
+  data-motion="lite"
 >
   <!-- FONDO DECORATIVO -->
   <div class="comparison-bg" aria-hidden="true">
@@ -58,7 +65,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
     <!-- ENCABEZADO -->
     <header class="comparison-header" data-reveal style="--delay: 0ms">
       <div class="section-eyebrow">
-        <span class="eyebrow-dot"></span>
+        <span class="eyebrow-dot" aria-hidden="true"></span>
         NUESTRO IMPACTO
       </div>
 
@@ -72,14 +79,14 @@ const comparison = beforeAfter.rows.map((row, i) => ({
         una gestión más organizada, ágil y confiable.
       </p>
 
-      <div class="comparison-legend">
+      <div class="comparison-legend" aria-hidden="true">
         <div class="legend-item">
           <span class="legend-dot legend-before"></span>
           <span>Gestión tradicional</span>
         </div>
 
         <div class="legend-arrow">
-          <Icon name="lucide:arrow-left-right" />
+          <Icon name="lucide:arrow-left-right" aria-hidden="true" />
         </div>
 
         <div class="legend-item">
@@ -96,13 +103,14 @@ const comparison = beforeAfter.rows.map((row, i) => ({
         <article
           class="comparison-row"
           style={`--delay:${120 + i * 130}ms`}
+          aria-label={`Comparación ${item.number}: ${item.category}`}
           data-reveal
         >
 
           <!-- ANTES -->
           <div class="comparison-panel before-panel">
 
-            <div class="panel-number">
+            <div class="panel-number" aria-hidden="true">
               {item.number}
             </div>
 
@@ -122,18 +130,18 @@ const comparison = beforeAfter.rows.map((row, i) => ({
               </p>
             </div>
 
-            <div class="panel-icon before-icon">
-              <Icon name={item.beforeIcon} />
+            <div class="panel-icon before-icon" aria-hidden="true">
+              <Icon name={item.beforeIcon} aria-hidden="true" />
             </div>
 
           </div>
 
-          <!-- FLECHA ANIMADA -->
-          <div class="comparison-transition" aria-label="Transformación">
+          <!-- FLECHA (decorativa) -->
+          <div class="comparison-transition" aria-hidden="true">
             <span class="transition-line"></span>
 
             <div class="transition-circle">
-              <Icon name="lucide:arrow-left-right" />
+              <Icon name="lucide:arrow-left-right" aria-hidden="true" />
             </div>
 
             <span class="transition-line"></span>
@@ -142,8 +150,8 @@ const comparison = beforeAfter.rows.map((row, i) => ({
           <!-- DESPUÉS -->
           <div class="comparison-panel after-panel">
 
-            <div class="success-check">
-              <Icon name="lucide:check" />
+            <div class="success-check" aria-hidden="true">
+              <Icon name="lucide:check" aria-hidden="true" />
             </div>
 
             <div class="panel-content">
@@ -153,7 +161,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
                 </span>
 
                 <span class="panel-category after-category">
-                  <Icon name="lucide:check-circle-2" />
+                  <Icon name="lucide:check-circle-2" aria-hidden="true" />
                   GESTIÓN DIGITAL
                 </span>
               </div>
@@ -163,11 +171,11 @@ const comparison = beforeAfter.rows.map((row, i) => ({
               </p>
             </div>
 
-            <div class="panel-icon after-icon">
-              <Icon name={item.icon} />
+            <div class="panel-icon after-icon" aria-hidden="true">
+              <Icon name={item.icon} aria-hidden="true" />
             </div>
 
-            <div class="after-glow"></div>
+            <div class="after-glow" aria-hidden="true"></div>
           </div>
 
         </article>
@@ -178,8 +186,8 @@ const comparison = beforeAfter.rows.map((row, i) => ({
     <!-- CIERRE -->
     <div class="comparison-ending" data-reveal style="--delay: 180ms">
 
-      <div class="ending-symbol">
-        <Icon name="lucide:sparkles" />
+      <div class="ending-symbol" aria-hidden="true">
+        <Icon name="lucide:sparkles" aria-hidden="true" />
       </div>
 
       <div class="ending-text">
@@ -190,8 +198,8 @@ const comparison = beforeAfter.rows.map((row, i) => ({
         </h3>
       </div>
 
-      <div class="ending-decoration">
-        <Icon name="lucide:graduation-cap" />
+      <div class="ending-decoration" aria-hidden="true">
+        <Icon name="lucide:graduation-cap" aria-hidden="true" />
       </div>
 
     </div>
@@ -205,12 +213,22 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 ========================================== */
 
 .comparison-section {
+  /* Paleta (ajustada para mejor contraste) */
   --navy: #0E1E3D;
   --blue: #0B6EDA;
+  --blue-text: #0A5FC2;      /* azul para texto pequeño sobre fondo claro (≈6:1) */
   --blue-light: #4F9DD6;
   --cyan: #22C7D9;
-  --soft-bg: #F3F8FF;
+  --ink: #475569;            /* texto de párrafo sobre fondo claro (≈7.5:1) */
+  --ink-soft: #5B6B82;       /* etiquetas pequeñas sobre blanco (≈5.3:1) */
   --comparison-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Variables de entrada (cambian según el nivel) */
+  --rv-y: -35px;
+  --rv-filter: blur(4px);
+  --rv-d1: 850ms;
+  --rv-d2: 1000ms;
+  --rv-mul: 1;
 
   position: relative;
   isolation: isolate;
@@ -224,7 +242,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 }
 
 /* ==========================================
-   2. FONDO DECORATIVO
+   2. FONDO DECORATIVO (estático y barato)
 ========================================== */
 
 .comparison-bg {
@@ -233,12 +251,13 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  contain: paint;
 }
 
 .bg-circle {
   position: absolute;
   border-radius: 50%;
-  border: 1px solid rgba(11,110,218,.10);
+  border: 1px solid rgba(11,110,218,.12);
 }
 
 .bg-circle-one {
@@ -274,7 +293,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   position: absolute;
   width: 600px;
   height: 600px;
-  border: 1px solid rgba(79,157,214,.10);
+  border: 1px solid rgba(79,157,214,.12);
   border-radius: 42%;
   transform: rotate(35deg);
 }
@@ -317,14 +336,14 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   justify-content: center;
   gap: 10px;
   padding: 10px 19px;
-  border: 1px solid rgba(11,110,218,.20);
+  border: 1px solid rgba(11,110,218,.28);
   border-radius: 50px;
-  background: rgba(255,255,255,.75);
-  color: var(--blue);
-  font-size: 11px;
+  background: rgba(255,255,255,.9);
+  color: var(--blue-text);
+  font-size: 12px;
   font-weight: 850;
   letter-spacing: .13em;
-  box-shadow: 0 5px 20px rgba(14,30,61,.04);
+  box-shadow: 0 5px 20px rgba(14,30,61,.05);
 }
 
 .eyebrow-dot {
@@ -332,7 +351,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   height: 8px;
   border-radius: 50%;
   background: var(--blue);
-  box-shadow: 0 0 0 4px rgba(11,110,218,.12);
+  box-shadow: 0 0 0 4px rgba(11,110,218,.14);
 }
 
 .comparison-title {
@@ -352,7 +371,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 .comparison-description {
   max-width: 670px;
   margin: 0 auto;
-  color: #64748B;
+  color: var(--ink);
   font-size: 17px;
   line-height: 1.7;
   font-weight: 450;
@@ -371,24 +390,25 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #53647D;
+  color: var(--ink);
   font-size: 12px;
   font-weight: 750;
 }
 
 .legend-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
 }
 
 .legend-before {
-  background: #A8B4C5;
+  background: #94A3B8;
+  box-shadow: 0 0 0 3px rgba(100,116,139,.16);
 }
 
 .legend-after {
   background: #0B6EDA;
-  box-shadow: 0 0 0 4px rgba(11,110,218,.10);
+  box-shadow: 0 0 0 4px rgba(11,110,218,.16);
 }
 
 .legend-arrow {
@@ -430,44 +450,48 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   padding: 25px 27px;
   border-radius: 23px;
   overflow: hidden;
-  transition:
-    transform .35s ease,
-    box-shadow .35s ease,
-    border-color .35s ease;
 }
 
+/* ANTES: gris pizarra, claramente "apagado" frente al azul del después */
 .before-panel {
-  border: 1px solid rgba(148,163,184,.20);
-  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(100,116,139,.32);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F6F8FC 100%);
   box-shadow:
-    0 10px 30px rgba(14,30,61,.055),
+    0 10px 30px rgba(14,30,61,.07),
     inset 0 1px 0 #FFFFFF;
 }
 
-.before-panel:hover {
-  transform: translateY(-4px);
-  border-color: rgba(148,163,184,.42);
-  box-shadow: 0 18px 40px rgba(14,30,61,.09);
+.before-panel::before,
+.after-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
 }
 
+.before-panel::before {
+  background: #94A3B8;
+}
+
+/* DESPUÉS: azul más profundo en el extremo claro para que el texto blanco se lea bien */
 .after-panel {
-  border: 1px solid rgba(79,157,214,.50);
+  border: 1px solid rgba(79,157,214,.55);
   background: linear-gradient(
     115deg,
     #0E1E3D 0%,
-    #1457A5 46%,
-    #278BE0 100%
+    #14509A 46%,
+    #1A6FC4 100%
   );
   box-shadow:
-    0 12px 32px rgba(11,110,218,.18),
+    0 12px 32px rgba(11,110,218,.22),
     inset 0 1px 0 rgba(255,255,255,.28);
 }
 
-.after-panel:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 20px 45px rgba(11,110,218,.25),
-    inset 0 1px 0 rgba(255,255,255,.35);
+.after-panel::before {
+  background: var(--cyan);
 }
 
 .after-glow {
@@ -498,7 +522,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   width: 65px;
   height: 65px;
   border-radius: 19px;
-  background: #EAF1FC;
+  background: #DFEAFA;
   color: var(--navy);
   font-size: 20px;
   font-weight: 900;
@@ -515,11 +539,11 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   width: 47px;
   height: 47px;
   border-radius: 50%;
-  background: #20D3C2;
-  color: #063E67;
+  background: #2DE0CE;
+  color: #053A60;
   font-size: 23px;
   font-weight: 900;
-  box-shadow: 0 5px 18px rgba(32,211,194,.25);
+  box-shadow: 0 5px 18px rgba(32,211,194,.30);
 }
 
 /* ==========================================
@@ -549,10 +573,10 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 }
 
 .panel-category {
-  color: #94A3B8;
-  font-size: 9px;
+  color: var(--ink-soft);
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: .10em;
+  letter-spacing: .09em;
 }
 
 .after-panel .panel-label {
@@ -563,17 +587,17 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #A9D7FF;
+  color: #BFE3FF;
 }
 
 .after-category :global(svg) {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
 }
 
 .panel-text {
   margin: 0;
-  color: #64748B;
+  color: var(--ink);
   font-size: 14px;
   line-height: 1.65;
   font-weight: 500;
@@ -581,7 +605,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 }
 
 .after-panel .panel-text {
-  color: rgba(255,255,255,.94);
+  color: #FFFFFF;
 }
 
 /* ==========================================
@@ -599,22 +623,17 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   height: 62px;
   border-radius: 19px;
   font-size: 30px;
-  transition: transform .4s ease;
 }
 
 .before-icon {
-  background: #EDF3FC;
-  color: #315D91;
+  background: #DFEAFA;
+  color: #2A5486;
 }
 
 .after-icon {
-  background: rgba(255,255,255,.13);
+  background: rgba(255,255,255,.15);
   color: #FFFFFF;
-  border: 1px solid rgba(255,255,255,.20);
-}
-
-.comparison-panel:hover .panel-icon {
-  transform: scale(1.08) rotate(-4deg);
+  border: 1px solid rgba(255,255,255,.28);
 }
 
 /* ==========================================
@@ -637,37 +656,37 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(11,110,218,.32),
+    rgba(11,110,218,.40),
     transparent
   );
 }
 
 .transition-circle {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 43px;
   height: 43px;
-  border: 1px solid rgba(11,110,218,.15);
+  border: 1px solid rgba(11,110,218,.25);
   border-radius: 50%;
   background: #FFFFFF;
   color: var(--blue);
   font-size: 19px;
   box-shadow:
-    0 5px 18px rgba(14,30,61,.10),
-    0 0 0 5px rgba(255,255,255,.48);
-  animation: arrowPulse 2.6s ease-in-out infinite;
+    0 5px 18px rgba(14,30,61,.12),
+    0 0 0 5px rgba(255,255,255,.55);
 }
 
-@keyframes arrowPulse {
-  0%, 100% {
-    transform: translateX(0);
-    box-shadow: 0 5px 18px rgba(14,30,61,.10), 0 0 0 5px rgba(255,255,255,.48);
-  }
-  50% {
-    transform: translateX(4px);
-    box-shadow: 0 8px 22px rgba(11,110,218,.18), 0 0 0 8px rgba(11,110,218,.06);
-  }
+/* Anillo que pulsa (solo PC): se anima con transform y opacity, no con box-shadow */
+.transition-circle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(11,110,218,.35);
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ==========================================
@@ -684,10 +703,10 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   margin: 65px auto 0;
   padding: 27px 35px;
   overflow: hidden;
-  border: 1px solid rgba(79,157,214,.35);
+  border: 1px solid rgba(79,157,214,.40);
   border-radius: 23px;
-  background: linear-gradient(110deg, #0E1E3D, #1457A5 55%, #0B6EDA);
-  box-shadow: 0 15px 35px rgba(11,110,218,.18);
+  background: linear-gradient(110deg, #0E1E3D, #14509A 55%, #0B6EDA);
+  box-shadow: 0 15px 35px rgba(11,110,218,.20);
   color: #FFFFFF;
 }
 
@@ -700,10 +719,10 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   flex: 0 0 50px;
   width: 50px;
   height: 50px;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255,255,255,.28);
   border-radius: 16px;
-  background: rgba(255,255,255,.12);
-  color: #78D9FF;
+  background: rgba(255,255,255,.14);
+  color: #8FE0FF;
   font-size: 24px;
 }
 
@@ -715,10 +734,10 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 .ending-text > span {
   display: block;
   margin-bottom: 5px;
-  color: #8FD8FF;
-  font-size: 9px;
+  color: #BDE9FF;
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: .22em;
+  letter-spacing: .2em;
 }
 
 .ending-text h3 {
@@ -730,7 +749,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 }
 
 .ending-text strong {
-  color: #9FEAFF;
+  color: #A8EEFF;
   font-weight: 900;
 }
 
@@ -741,7 +760,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   align-items: center;
   justify-content: center;
   margin-left: auto;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.40);
   font-size: 38px;
 }
 
@@ -751,44 +770,124 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 }
 
 /* ==========================================
-   12. ANIMACIONES DE SCROLL
-   ENTRADA Y SALIDA CONTINUA
+   12. ENTRADA AL HACER SCROLL
+   (el nivel define distancia, desenfoque, duración y repetición)
 ========================================== */
 
-.comparison-section [data-reveal] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  filter: blur(0);
-}
-
+/* Estado oculto: solo cuando JS ya conoce el nivel */
 .comparison-section.motion-ready [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, -35px, 0);
-  filter: blur(4px);
-
+  transform: translate3d(0, var(--rv-y), 0);
+  filter: var(--rv-filter);
   transition:
-    opacity 850ms var(--comparison-ease),
-    transform 1000ms var(--comparison-ease),
-    filter 850ms var(--comparison-ease);
-
-  transition-delay: var(--delay, 0ms);
-  will-change: opacity, transform, filter;
+    opacity var(--rv-d1) var(--comparison-ease),
+    transform var(--rv-d2) var(--comparison-ease),
+    filter var(--rv-d1) var(--comparison-ease);
+  transition-delay: calc(var(--delay, 0ms) * var(--rv-mul));
+  will-change: opacity, transform;
 }
 
 .comparison-section.motion-ready [data-reveal].is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
-  filter: blur(0);
+  transform: none;
+  filter: none;
+  will-change: auto;
 }
 
-/* MOVIMIENTO SUAVE EN LAS FILAS */
-.comparison-row {
-  transform-origin: center;
-  backface-visibility: hidden;
+/* ───────── NIVEL FULL (PC) ───────── */
+.comparison-section[data-motion="full"] .transition-circle {
+  animation: arrowPulse 2.6s ease-in-out infinite;
+}
+.comparison-section[data-motion="full"] .transition-circle::after {
+  animation: arrowRing 2.6s ease-out infinite;
+}
+
+/* ───────── NIVEL LITE (celulares, tablets, gama media y baja) ─────────
+   Entrada con fundido y deslizamiento corto, sin desenfoque, una sola vez. */
+.comparison-section[data-motion="lite"] {
+  --rv-y: -18px;
+  --rv-filter: none;
+  --rv-d1: 550ms;
+  --rv-d2: 650ms;
+  --rv-mul: 0.5;
+}
+.comparison-section[data-motion="lite"] .transition-circle {
+  animation: arrowPulse 3s ease-in-out infinite;
+}
+
+/* ───────── NIVEL OFF ───────── */
+.comparison-section[data-motion="off"] *,
+.comparison-section[data-motion="off"] *::before,
+.comparison-section[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.comparison-section[data-motion="off"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Las animaciones infinitas se pausan cuando la sección no está en pantalla */
+.comparison-section:not(.is-inview) * {
+  animation-play-state: paused !important;
 }
 
 /* ==========================================
-   13. TABLETS
+   13. HOVER (solo con mouse)
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .comparison-panel {
+    transition:
+      transform .35s ease,
+      box-shadow .35s ease,
+      border-color .35s ease;
+  }
+
+  .before-panel:hover {
+    transform: translateY(-4px);
+    border-color: rgba(100,116,139,.5);
+    box-shadow: 0 18px 40px rgba(14,30,61,.11);
+  }
+
+  .after-panel:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 45px rgba(11,110,218,.28),
+      inset 0 1px 0 rgba(255,255,255,.35);
+  }
+
+  .panel-icon {
+    transition: transform .4s ease;
+  }
+
+  .comparison-panel:hover .panel-icon {
+    transform: scale(1.08) rotate(-4deg);
+  }
+}
+
+/* ==========================================
+   14. KEYFRAMES (solo transform y opacity)
+========================================== */
+
+@keyframes arrowPulse {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 4px 0; }
+}
+
+@keyframes arrowPulseDown {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 3px; }
+}
+
+@keyframes arrowRing {
+  0%   { opacity: .7; transform: scale(.9); }
+  70%, 100% { opacity: 0; transform: scale(1.45); }
+}
+
+/* ==========================================
+   15. TABLETS
 ========================================== */
 
 @media (max-width: 900px) {
@@ -827,7 +926,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   }
 
   .panel-category {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .panel-text {
@@ -836,7 +935,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 }
 
 /* ==========================================
-   14. MÓVILES
+   16. MÓVILES
 ========================================== */
 
 @media (max-width: 650px) {
@@ -854,7 +953,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   }
 
   .comparison-description {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.7;
   }
 
@@ -864,7 +963,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   }
 
   .legend-item {
-    font-size: 10px;
+    font-size: 11px;
     gap: 6px;
   }
 
@@ -909,20 +1008,20 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   }
 
   .panel-topline {
-    gap: 5px;
+    gap: 5px 10px;
     margin-bottom: 7px;
   }
 
   .panel-label {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .panel-category {
-    font-size: 7px;
+    font-size: 10px;
   }
 
   .panel-text {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.55;
   }
 
@@ -938,7 +1037,7 @@ const comparison = beforeAfter.rows.map((row, i) => ({
     background: linear-gradient(
       to right,
       transparent,
-      rgba(11,110,218,.35),
+      rgba(11,110,218,.45),
       transparent
     );
   }
@@ -947,17 +1046,15 @@ const comparison = beforeAfter.rows.map((row, i) => ({
     width: 34px;
     height: 34px;
     font-size: 16px;
-    transform: rotate(90deg);
-    animation: arrowMobile 2.6s ease-in-out infinite;
+    rotate: 90deg;
   }
 
-  @keyframes arrowMobile {
-    0%, 100% {
-      transform: rotate(90deg) translateX(0);
-    }
-    50% {
-      transform: rotate(90deg) translateX(3px);
-    }
+  /* En móvil la flecha apunta hacia abajo y empuja hacia el "después" */
+  .comparison-section:not([data-motion="off"]) .transition-circle {
+    animation: arrowPulseDown 3s ease-in-out infinite;
+  }
+  .comparison-section[data-motion="full"] .transition-circle::after {
+    animation: none;
   }
 
   .comparison-ending {
@@ -974,28 +1071,21 @@ const comparison = beforeAfter.rows.map((row, i) => ({
     font-size: 20px;
   }
 
+  .ending-text > span {
+    font-size: 10px;
+  }
+
   .ending-text h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .ending-decoration {
     display: none;
   }
-
-  .comparison-section.motion-ready [data-reveal] {
-    transform: translate3d(0, -25px, 0);
-    filter: blur(3px);
-    transition-duration: 750ms, 850ms, 750ms;
-  }
-
-  .comparison-section.motion-ready [data-reveal].is-visible {
-    transform: translate3d(0, 0, 0);
-    filter: blur(0);
-  }
 }
 
 /* ==========================================
-   15. MÓVILES PEQUEÑOS
+   17. MÓVILES PEQUEÑOS
 ========================================== */
 
 @media (max-width: 380px) {
@@ -1029,16 +1119,16 @@ const comparison = beforeAfter.rows.map((row, i) => ({
   }
 
   .panel-label {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .panel-text {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
 /* ==========================================
-   16. ACCESIBILIDAD
+   18. ACCESIBILIDAD
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1061,63 +1151,108 @@ const comparison = beforeAfter.rows.map((row, i) => ({
 </style>
 
 <script>
+  type Level = 'full' | 'lite' | 'off';
+
+  /* Decide el nivel de movimiento.
+     Si el <head> ya definió data-motion en <html>, se respeta; si no, se calcula aquí. */
+  function resolveLevel(): Level {
+    const preset = document.documentElement.dataset.motion;
+    if (preset === 'full' || preset === 'lite' || preset === 'off') return preset;
+
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = nav.connection?.saveData === true;
+    if (reduce || saveData) return 'off';
+
+    const small = window.matchMedia('(max-width: 1024px)').matches;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    const cores = nav.hardwareConcurrency ?? 4;
+    const memory = nav.deviceMemory ?? 4;
+
+    if (small || touch || cores <= 4 || memory <= 4) return 'lite';
+    return 'full';
+  }
+
+  /* Mide la fluidez real durante ~24 cuadros. Devuelve los ms promedio por cuadro. */
+  function measureFrames(done: (avgMs: number) => void) {
+    let last = performance.now();
+    let count = 0;
+    let sum = 0;
+
+    function tick(now: number) {
+      const delta = now - last;
+      last = now;
+      if (count >= 3) sum += delta; // se ignoran los primeros cuadros
+      count++;
+      if (count < 24) requestAnimationFrame(tick);
+      else done(sum / (count - 3));
+    }
+    requestAnimationFrame(tick);
+  }
+
   function initComparisonAnimations() {
-    const sections = document.querySelectorAll('[data-comparison]');
+    const sections = document.querySelectorAll<HTMLElement>('[data-comparison]');
 
     sections.forEach((section) => {
-      const element = section as HTMLElement;
+      if (section.dataset.initialized === 'true') return;
+      section.dataset.initialized = 'true';
 
-      if (element.dataset.initialized === 'true') return;
+      const level = resolveLevel();
+      section.dataset.motion = level;
 
-      const revealElements = element.querySelectorAll('[data-reveal]');
+      const items = section.querySelectorAll<HTMLElement>('[data-reveal]');
 
-      const reduceMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
-      if (
-        !('IntersectionObserver' in window) ||
-        reduceMotion
-      ) {
-        revealElements.forEach((item) => {
-          item.classList.add('is-visible');
-        });
-
-        element.dataset.initialized = 'true';
+      // Sin movimiento o navegador antiguo: todo visible y estático
+      if (level === 'off' || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
         return;
       }
 
-      element.dataset.initialized = 'true';
-      element.classList.add('motion-ready');
+      section.classList.add('motion-ready');
 
-      const observer = new IntersectionObserver(
+      // Las animaciones infinitas solo corren mientras la sección es visible
+      const presence = new IntersectionObserver(
+        ([entry]) => section.classList.toggle('is-inview', entry.isIntersecting),
+        { rootMargin: '200px 0px' }
+      );
+      presence.observe(section);
+
+      // En PC la entrada se repite al volver a pasar; en lite ocurre una sola vez
+      const reveal = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            const replay = section.dataset.motion === 'full';
+
             if (entry.isIntersecting) {
-              // ENTRA EN PANTALLA: APARECE
-              entry.target.classList.add('is-visible');
-            } else {
-              // SALE DE PANTALLA: SE PREPARA PARA REPETIR
-              entry.target.classList.remove('is-visible');
+              el.classList.add('is-visible');
+              if (!replay) reveal.unobserve(el);
+            } else if (replay) {
+              el.classList.remove('is-visible');
             }
           });
         },
-        {
-          threshold: 0.12,
-          rootMargin: '0px 0px -35px 0px'
-        }
+        { threshold: 0.12, rootMargin: '0px 0px -35px 0px' }
       );
+      items.forEach((el) => reveal.observe(el));
 
-      revealElements.forEach((item) => {
-        observer.observe(item);
-      });
+      // Red de seguridad: si un "PC" va lento, baja a lite automáticamente
+      if (level === 'full') {
+        const probe = () =>
+          measureFrames((avg) => {
+            if (avg > 30) section.dataset.motion = 'lite';
+          });
+
+        if (document.readyState === 'complete') probe();
+        else window.addEventListener('load', probe, { once: true });
+      }
     });
   }
 
   initComparisonAnimations();
-
-  document.addEventListener(
-    'astro:page-load',
-    initComparisonAnimations
-  );
+  document.addEventListener('astro:page-load', initComparisonAnimations);
 </script>
