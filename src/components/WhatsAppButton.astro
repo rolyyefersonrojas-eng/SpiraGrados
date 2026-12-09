@@ -1,7 +1,9 @@
----
-const numero = "51926652223";
-const mensaje = "Hola, quisiera obtener información sobre SpiraGrados.";
-const enlace = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+import { site } from '../data/site';
+
+
+const enlace = site.contact.whatsappLink;
+const tooltip = site.contact.whatsappTooltip;
 ---
 
 <a
@@ -9,14 +11,12 @@ const enlace = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
   class="whatsapp-float"
   target="_blank"
   rel="noopener noreferrer"
-  aria-label="Contactar por WhatsApp"
+  aria-label="Escribir por WhatsApp para solicitar una demostración (se abre en una pestaña nueva)"
 >
-  <span class="whatsapp-tooltip">
-    ¿Necesitas ayuda? Escríbenos
-  </span>
+  <span class="whatsapp-tooltip" aria-hidden="true">{tooltip}</span>
 
-  <span class="whatsapp-icon">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
+  <span class="whatsapp-icon" aria-hidden="true">
+    <svg viewBox="0 0 32 32" focusable="false">
       <path
         fill="currentColor"
         d="M16 .8A15.1 15.1 0 0 0 3.05 23.7L1 31l7.48-1.96A15.2 15.2 0 1 0 16 .8Zm0 27.7c-2.4 0-4.75-.65-6.8-1.9l-.49-.3-4.43 1.16 1.18-4.31-.32-.51A12.55 12.55 0 1 1 16 28.5Zm6.9-9.4c-.38-.19-2.23-1.1-2.58-1.22-.35-.13-.6-.19-.85.19-.25.37-.98 1.22-1.2 1.47-.22.25-.44.28-.82.1-.38-.19-1.6-.59-3.04-1.88-1.12-1-1.88-2.24-2.1-2.62-.22-.38-.02-.58.16-.76.17-.16.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.04-1.16-2.79-.3-.73-.62-.63-.85-.64h-.73c-.25 0-.66.1-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.66 1.55 3.91c.19.25 2.67 4.08 6.46 5.72.9.39 1.6.62 2.14.8.9.29 1.72.25 2.37.15.72-.11 2.23-.91 2.55-1.79.31-.88.31-1.63.22-1.79-.1-.16-.35-.25-.73-.44Z"
@@ -28,21 +28,37 @@ const enlace = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 <style>
   .whatsapp-float {
     position: fixed;
-    right: 28px;
-    bottom: 28px;
-    z-index: 99999;
+    right: max(28px, env(safe-area-inset-right, 0px));
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    isolation: isolate;
     width: 62px;
     height: 62px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #25D366;
-    color: white;
+    /* Verde un poco más oscuro que el de la marca para que el ícono
+       blanco tenga contraste suficiente (3:1 o más). */
+    background: #1da851;
+    color: #fff;
     border-radius: 50%;
     text-decoration: none;
-    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: whatsappPulse 2.5s infinite;
+    box-shadow: 0 6px 18px rgb(29 168 81 / 35%);
+    transition: transform 300ms ease, background-color 300ms ease;
+  }
+
+  /* Anillo que pulsa: solo transform y opacity (no se anima box-shadow) */
+  .whatsapp-float::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgb(29 168 81 / 45%);
+    opacity: 0;
+    pointer-events: none;
+    /* Sin nivel definido (o lite): pulsa 3 veces y se detiene */
+    animation: whatsappRing 2.5s ease-out 3;
   }
 
   .whatsapp-icon {
@@ -58,51 +74,86 @@ const enlace = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 
   .whatsapp-tooltip {
     position: absolute;
-    right: 76px;
+    right: calc(100% + 14px);
     white-space: nowrap;
-    background: #10213f;
-    color: white;
+    background: var(--color-navy, #0e1e3d);
+    color: #fff;
     padding: 11px 16px;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 1.2;
     opacity: 0;
     visibility: hidden;
     transform: translateX(8px);
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+    transition: opacity 250ms ease, transform 250ms ease, visibility 250ms ease;
+    box-shadow: 0 5px 18px rgb(0 0 0 / 18%);
+    pointer-events: none;
   }
 
-  .whatsapp-float:hover {
-    transform: scale(1.08);
-    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
-    animation: none;
+  /* Foco visible con teclado */
+  .whatsapp-float:focus-visible {
+    outline: 3px solid var(--color-navy, #0e1e3d);
+    outline-offset: 4px;
   }
 
-  .whatsapp-float:hover .whatsapp-tooltip {
+  .whatsapp-float:focus-visible .whatsapp-tooltip {
     opacity: 1;
     visibility: visible;
     transform: translateX(0);
   }
 
-  @keyframes whatsappPulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  /* Hover solo con mouse (no en pantallas táctiles) */
+  @media (hover: hover) {
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background: #178f43;
     }
-    70% {
-      box-shadow: 0 0 0 13px rgba(37, 211, 102, 0);
+
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes whatsappRing {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      transform: scale(1.5);
+      opacity: 0;
     }
+  }
+
+  /* full (PC con buen hardware): el anillo pulsa de forma continua */
+  :global(:root[data-motion="full"]) .whatsapp-float::before {
+    animation-iteration-count: infinite;
+  }
+
+  /* off (reducir movimiento o ahorro de datos): sin animación */
+  :global(:root[data-motion="off"]) .whatsapp-float,
+  :global(:root[data-motion="off"]) .whatsapp-tooltip {
+    transition: none;
+  }
+
+  :global(:root[data-motion="off"]) .whatsapp-float::before {
+    animation: none;
   }
 
   @media (max-width: 600px) {
     .whatsapp-float {
       width: 56px;
       height: 56px;
-      right: 18px;
-      bottom: 20px;
+      right: max(18px, env(safe-area-inset-right, 0px));
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .whatsapp-icon {
+      width: 30px;
+      height: 30px;
     }
 
     .whatsapp-tooltip {
@@ -111,8 +162,19 @@ const enlace = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .whatsapp-float {
+    .whatsapp-float,
+    .whatsapp-tooltip {
+      transition: none;
+    }
+
+    .whatsapp-float::before {
       animation: none;
+    }
+  }
+
+  @media print {
+    .whatsapp-float {
+      display: none;
     }
   }
 </style>
