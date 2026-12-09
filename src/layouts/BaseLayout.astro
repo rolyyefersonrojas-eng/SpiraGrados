@@ -1,203 +1,53 @@
----
+```astro
 import '../styles/global.css';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/outfit';
 import { site } from '../data/site';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-import BackToTop from '../components/BackToTop.astro';
 
-interface Props {
-  title?: string;
-  description?: string;
-  ogImage?: string;
-  noindex?: boolean;
-}
+const { title = site.seo.title, description = site.seo.description } = Astro.props;
 
-const {
-  title = site.seo.title,
-  description = site.seo.description,
-  ogImage = site.seo.ogImage,
-  noindex = false,
-} = Astro.props;
-
-// Rutas correctas en GitHub Pages (y en cualquier dominio propio)
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const origin = Astro.site ?? new URL(Astro.url.origin);
-
-const canonical = new URL(Astro.url.pathname, origin).href;
-const ogImageUrl = /^https?:\/\//.test(ogImage)
-  ? ogImage
-  : new URL(base + ogImage.replace(/^\/+/, ''), origin).href;
-const favicon = `${base}favicon.svg`;
-
-// ¿Es la página de inicio? (el FAQPage solo va ahí)
-const isHome = Astro.url.pathname.replace(/\/$/, '') === base.replace(/\/$/, '');
-
-const phone = String(site.contact.phone).replace(/[^\d+]/g, '');
-const siteUrl = new URL(base, origin).href;
-
-// ── Datos estructurados (JSON-LD) ─────────────────────────
-const organization = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: site.contact.company,
-  url: siteUrl,
-  taxID: site.contact.ruc,
-  email: site.contact.email,
-  telephone: phone,
-  sameAs: [site.contact.facebook],
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.contact.address,
-    addressCountry: 'PE',
-  },
-};
-
-const softwareApplication = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: site.seo.siteName,
-  description: site.seo.description,
-  applicationCategory: 'EducationalApplication',
-  operatingSystem: 'Web',
-  url: siteUrl,
-  publisher: { '@type': 'Organization', name: site.contact.company },
-};
-
-const faqPage = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: site.faq.items.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
-};
-
-const jsonLd = isHome
-  ? [organization, softwareApplication, faqPage]
-  : [organization];
+// Número de WhatsApp de Spira Tech: (+51) 926 652 223
+// Formateado correctamente para la API de WhatsApp (sin +, sin espacios, sin guiones)
+const spiraTechNumber = '51926652223'; 
+const whatsappMessage = encodeURIComponent('Hola, quisiera obtener información sobre SpiraGrados.');
+const whatsappUrl = `https://wa.me/${spiraTechNumber}?text=${whatsappMessage}`;
 ---
 
 <!doctype html>
-<html lang="es-PE">
+<html lang="es-PE" class="scroll-smooth">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0E1E3D" />
-
-    <title>{title}</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
-
-    <link rel="icon" type="image/svg+xml" href={favicon} />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.seo.siteName} />
-    <meta property="og:locale" content={site.seo.locale} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={site.seo.ogImageAlt} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content={site.seo.twitterCard} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={site.seo.ogImageAlt} />
-
-    <!-- Datos estructurados -->
-    {jsonLd.map((item) => (
-      <script type="application/ld+json" set:html={JSON.stringify(item)} />
-    ))}
-
-    <!--
-      Nivel de movimiento: full | lite | off
-      Corre antes de pintar la página para evitar parpadeos.
-      Lo leen Hero, Problem, DiplomaScene, BeforeAfter, Benefits, Footer
-      y los botones flotantes.
-    -->
-    <script is:inline>
-      (function () {
-        var d = document.documentElement;
-        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var saveData = navigator.connection && navigator.connection.saveData;
-        var small = matchMedia('(max-width: 1024px)').matches;
-        var touch = matchMedia('(pointer: coarse)').matches;
-        var cores = navigator.hardwareConcurrency || 4;
-        var mem = navigator.deviceMemory || 4;
-
-        var level = 'full';
-        if (small || touch || cores <= 4 || mem <= 4) level = 'lite';
-        if (reduce || saveData) level = 'off';
-
-        d.dataset.motion = level;
-      })();
-    </script>
+    <title>{title}</title>
   </head>
 
   <body class="font-sans text-gray-800 antialiased bg-white overflow-x-hidden">
-    <a
-      href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#0E1E3D] focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
-    >
-      Saltar al contenido
-    </a>
+    <slot />
 
-    <main id="contenido" tabindex="-1">
-      <slot />
-    </main>
-
+    <!-- Botón flotante de WhatsApp -->
     <WhatsAppButton />
-    <BackToTop />
 
-    <!-- Animación de entrada al hacer scroll (elementos con la clase "reveal") -->
+    <!-- Script para animaciones al hacer scroll -->
     <script>
-      const level = document.documentElement.dataset.motion;
-
-      if (level !== 'off' && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('animate-fade-up');
-              entry.target.classList.remove('opacity-0', 'translate-y-8');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.reveal').forEach((el) => {
-          el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out');
-          observer.observe(el);
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fade-up');
+            entry.target.classList.remove('opacity-0', 'translate-y-8');
+            observer.unobserve(entry.target);
+          }
         });
-      }
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach((el) => {
+        el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out');
+        observer.observe(el);
+      });
     </script>
   </body>
 </html>
+```
 
-<style is:global>
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
-
-  html[data-motion="off"] {
-    scroll-behavior: auto;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  #contenido:focus {
-    outline: none;
-  }
-</style>
+ este era mi layut enantes
