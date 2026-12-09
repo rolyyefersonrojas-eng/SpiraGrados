@@ -4,6 +4,9 @@ import { site } from '../data/site';
 
 const benefits = site.benefits;
 
+// Ruta base del sitio (necesaria en GitHub Pages, donde la web vive en /nombre-del-repo/)
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
 const visualIcons = [
   "lucide:layout-dashboard",
   "lucide:file-check",
@@ -13,23 +16,43 @@ const visualIcons = [
   "lucide:chart-no-axes-combined"
 ];
 
+// ─────────────────────────────────────────────────────────────
+// ÚNICA PARTE A REVISAR: qué foto va en cada tarjeta.
+// Los nombres deben coincidir EXACTO con los de public/images
+// (mayúsculas, guiones y extensión: GitHub Pages distingue entre
+// "Imagen.png" e "imagen.png").
+// El orden es el de las tarjetas: 1, 2, 3 arriba y 4, 5, 6 abajo.
+// ─────────────────────────────────────────────────────────────
 const visualImages = [
-  "/images/benefit-1.jpg",
-  "/images/benefit-2.jpg",
-  "/images/benefit-3.jpg",
-  "/images/benefit-4.jpg",
-  "/images/benefit-5.jpg",
-  "/images/benefit-6.jpg"
+  "01-gestion-academica.png",
+  "01-grados-y-titulos.jpg",
+  "02-diploma-y-graduacion.png",
+  "03-verificacion-digital.png",
+  "03-autoridades-secretaria.jpg",
+  "02-reportes-administrativos.jpg"
 ];
 
 const items = benefits.items.map((item, index) => ({
   ...item,
   icon: visualIcons[index],
-  image: visualImages[index]
+  image: `${base}images/${encodeURIComponent(visualImages[index] ?? '')}`,
+  hasImage: Boolean(visualImages[index])
 }));
 ---
 
-<section id={benefits.id} class="benefits-section" data-benefits>
+<!--
+  NIVELES DE MOVIMIENTO (data-motion):
+  full = PC con buen hardware: entrada con desenfoque (se repite), luces que flotan, cristal esmerilado
+  lite = celulares, tablets y equipos modestos: entrada suave sin desenfoque, una sola vez
+  off  = "reducir movimiento" o ahorro de datos: todo estático
+  Arranca en "lite"; "is-inview" arranca puesto y solo se quita cuando la sección sale de pantalla.
+-->
+<section
+  id={benefits.id}
+  class="benefits-section is-inview"
+  data-benefits
+  data-motion="lite"
+>
   <!-- FONDO TECNOLÓGICO -->
   <div class="benefits-background" aria-hidden="true">
     <div class="benefits-grid"></div>
@@ -43,7 +66,7 @@ const items = benefits.items.map((item, index) => ({
     <!-- ENCABEZADO -->
     <header class="benefits-header benefits-reveal">
       <span class="benefits-eyebrow">
-        <span class="eyebrow-dot"></span>
+        <span class="eyebrow-dot" aria-hidden="true"></span>
         BENEFICIOS
       </span>
 
@@ -82,13 +105,17 @@ const items = benefits.items.map((item, index) => ({
           style={`--card-delay: ${(index % 3) * 150}ms;`}
         >
           <div class="benefit-image-wrapper">
-            <img
-              src={item.image}
-              alt=""
-              class="benefit-image"
-              loading="lazy"
-              decoding="async"
-            />
+            {item.hasImage && (
+              <img
+                src={item.image}
+                alt=""
+                width="800"
+                height="600"
+                class="benefit-image"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
             <div class="benefit-image-overlay"></div>
           </div>
 
@@ -96,12 +123,12 @@ const items = benefits.items.map((item, index) => ({
 
           <div class="benefit-card-content">
             <div class="benefit-card-top">
-              <span class="benefit-number">
+              <span class="benefit-number" aria-hidden="true">
                 0{index + 1}
               </span>
 
-              <span class="benefit-icon">
-                <Icon name={item.icon} />
+              <span class="benefit-icon" aria-hidden="true">
+                <Icon name={item.icon} aria-hidden="true" />
               </span>
             </div>
 
@@ -114,9 +141,9 @@ const items = benefits.items.map((item, index) => ({
                 {item.text}
               </p>
 
-              <div class="benefit-card-footer">
+              <div class="benefit-card-footer" aria-hidden="true">
                 <span class="benefit-arrow">
-                  <Icon name="lucide:arrow-up-right" />
+                  <Icon name="lucide:arrow-up-right" aria-hidden="true" />
                 </span>
               </div>
             </div>
@@ -135,8 +162,8 @@ const items = benefits.items.map((item, index) => ({
 
       <p>SPIRA TECH · INNOVACIÓN PARA LA GESTIÓN ACADÉMICA</p>
 
-      <span class="closing-check">
-        <Icon name="lucide:check-circle-2" />
+      <span class="closing-check" aria-hidden="true">
+        <Icon name="lucide:check-circle-2" aria-hidden="true" />
       </span>
     </div>
 
@@ -149,6 +176,14 @@ const items = benefits.items.map((item, index) => ({
 ========================================= */
 
 .benefits-section {
+  /* Variables de entrada (cambian según el nivel) */
+  --rv-y: -38px;
+  --rv-scale: .985;
+  --rv-filter: blur(5px);
+  --rv-d1: 750ms;
+  --rv-d2: 900ms;
+  --rv-mul: 1;
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -164,7 +199,7 @@ const items = benefits.items.map((item, index) => ({
 }
 
 /* =========================================
-   2. FONDO TECNOLÓGICO
+   2. FONDO TECNOLÓGICO (barato en todos los niveles)
 ========================================= */
 
 .benefits-background {
@@ -173,6 +208,7 @@ const items = benefits.items.map((item, index) => ({
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  contain: paint;
 }
 
 .benefits-grid {
@@ -180,8 +216,8 @@ const items = benefits.items.map((item, index) => ({
   inset: 0;
   opacity: .25;
   background-image:
-    linear-gradient(rgba(80,105,160,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(80,105,160,.055) 1px, transparent 1px);
+    linear-gradient(rgba(80,105,160,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80,105,160,.07) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(
     to bottom,
@@ -192,27 +228,25 @@ const items = benefits.items.map((item, index) => ({
   );
 }
 
+/* Luces con degradado radial: se ven igual que el blur y casi no cuestan */
 .benefits-glow {
   position: absolute;
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  filter: blur(100px);
   pointer-events: none;
-  animation: glowFloat 13s ease-in-out infinite alternate;
 }
 
 .benefits-glow-one {
   top: 0;
   left: -270px;
-  background: rgba(103,139,255,.20);
+  background: radial-gradient(circle, rgba(103,139,255,.28) 0%, transparent 68%);
 }
 
 .benefits-glow-two {
   right: -280px;
   bottom: 0;
-  background: rgba(71,159,255,.16);
-  animation-delay: -5s;
+  background: radial-gradient(circle, rgba(71,159,255,.22) 0%, transparent 68%);
 }
 
 .benefits-glow-three {
@@ -220,17 +254,12 @@ const items = benefits.items.map((item, index) => ({
   left: 45%;
   width: 360px;
   height: 360px;
-  background: rgba(102,126,234,.08);
-  animation-delay: -8s;
+  background: radial-gradient(circle, rgba(102,126,234,.12) 0%, transparent 68%);
 }
 
 @keyframes glowFloat {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(35px, -25px, 0) scale(1.12);
-  }
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(35px, -25px, 0) scale(1.12); }
 }
 
 /* =========================================
@@ -248,29 +277,38 @@ const items = benefits.items.map((item, index) => ({
   align-items: center;
   gap: 9px;
   padding: 9px 16px;
-  border: 1px solid rgba(79,105,190,.14);
+  border: 1px solid rgba(79,105,190,.24);
   border-radius: 100px;
-  background: rgba(255,255,255,.8);
-  color: #536aab;
-  font-size: 11px;
+  background: rgba(255,255,255,.92);
+  color: #3F5496;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .15em;
-  box-shadow: 0 5px 20px rgba(40,65,120,.04);
+  box-shadow: 0 5px 20px rgba(40,65,120,.05);
 }
 
 .eyebrow-dot {
+  position: relative;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #5278ee;
-  box-shadow: 0 0 0 4px rgba(82,120,238,.12);
-  animation: dotPulse 2.5s ease-in-out infinite;
+  box-shadow: 0 0 0 4px rgba(82,120,238,.14);
+}
+
+/* Anillo que pulsa (solo PC): usa transform y opacity, no box-shadow */
+.eyebrow-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(82,120,238,.45);
+  opacity: 0;
 }
 
 @keyframes dotPulse {
-  50% {
-    box-shadow: 0 0 0 7px rgba(82,120,238,0);
-  }
+  0%   { opacity: .6; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(2.8); }
 }
 
 .benefits-title {
@@ -280,12 +318,13 @@ const items = benefits.items.map((item, index) => ({
   font-weight: 850;
   line-height: 1.12;
   letter-spacing: -.055em;
+  text-wrap: balance;
 }
 
 .benefits-title-highlight {
   position: relative;
   display: inline-block;
-  color: #5276e8;
+  color: #4468DE;
 }
 
 .title-underline {
@@ -295,15 +334,7 @@ const items = benefits.items.map((item, index) => ({
   width: 100%;
   height: 11px;
   color: #8da8ff;
-  opacity: .8;
-}
-
-.benefits-description {
-  max-width: 610px;
-  margin: 26px auto 0;
-  color: #68748e;
-  font-size: 16px;
-  line-height: 1.85;
+  opacity: .9;
 }
 
 .benefits-divider {
@@ -338,7 +369,7 @@ const items = benefits.items.map((item, index) => ({
 }
 
 /* =========================================
-   5. TARJETAS PREMIUM
+   5. TARJETAS
 ========================================= */
 
 .benefit-card {
@@ -352,7 +383,6 @@ const items = benefits.items.map((item, index) => ({
     0 12px 35px rgba(17,35,74,.09),
     0 2px 5px rgba(17,35,74,.04);
   isolation: isolate;
-  transform: translateZ(0);
   transition:
     transform 550ms cubic-bezier(.2,.8,.2,1),
     box-shadow 550ms ease,
@@ -371,19 +401,22 @@ const items = benefits.items.map((item, index) => ({
 .benefit-image {
   object-fit: cover;
   object-position: center;
-  opacity: .67;
+  opacity: .8;
   transform: scale(1.025);
   transition:
     transform 1200ms cubic-bezier(.2,.8,.2,1),
     opacity 700ms ease;
 }
 
+/* Degradado en dos tramos: oscurece arriba (número e ícono) y abajo (título y texto),
+   y deja la foto más visible en el centro */
 .benefit-image-overlay {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(7,18,40,.12) 0%,
-    rgba(7,18,40,.38) 36%,
+    rgba(7,18,40,.42) 0%,
+    rgba(7,18,40,.18) 34%,
+    rgba(6,17,38,.62) 58%,
     rgba(5,16,36,.96) 100%
   );
 }
@@ -420,10 +453,11 @@ const items = benefits.items.map((item, index) => ({
 }
 
 .benefit-number {
-  color: rgba(255,255,255,.78);
+  color: rgba(255,255,255,.92);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .14em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.45);
   transition: color 350ms ease;
 }
 
@@ -432,11 +466,10 @@ const items = benefits.items.map((item, index) => ({
   width: 46px;
   height: 46px;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.22);
+  border: 1px solid rgba(255,255,255,.30);
   border-radius: 14px;
-  background: rgba(255,255,255,.13);
+  background: rgba(255,255,255,.18);
   color: white;
-  backdrop-filter: blur(12px);
   transition:
     background 350ms ease,
     transform 450ms cubic-bezier(.2,.8,.2,1),
@@ -460,15 +493,17 @@ const items = benefits.items.map((item, index) => ({
   font-weight: 800;
   line-height: 1.28;
   letter-spacing: -.035em;
+  text-shadow: 0 2px 14px rgba(0,0,0,.4);
   transition: transform 400ms ease;
 }
 
 .benefit-card-text {
   max-width: 340px;
   margin: 0;
-  color: rgba(235,241,255,.78);
-  font-size: 13px;
-  line-height: 1.75;
+  color: rgba(241,246,255,.94);
+  font-size: 14px;
+  line-height: 1.7;
+  text-shadow: 0 1px 10px rgba(0,0,0,.4);
 }
 
 .benefit-card-footer {
@@ -477,8 +512,8 @@ const items = benefits.items.map((item, index) => ({
   justify-content: space-between;
   margin-top: 23px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255,255,255,.16);
-  color: rgba(255,255,255,.75);
+  border-top: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.85);
   font-size: 11px;
   font-weight: 650;
 }
@@ -488,7 +523,7 @@ const items = benefits.items.map((item, index) => ({
   width: 31px;
   height: 31px;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.28);
   border-radius: 50%;
   color: white;
   transition:
@@ -503,7 +538,7 @@ const items = benefits.items.map((item, index) => ({
 }
 
 /* =========================================
-   6. INTERACCIONES HOVER
+   6. HOVER (solo con mouse)
 ========================================= */
 
 @media (hover:hover) and (pointer:fine) {
@@ -518,7 +553,7 @@ const items = benefits.items.map((item, index) => ({
 
   .benefit-card:hover .benefit-image {
     transform: scale(1.12);
-    opacity: .86;
+    opacity: .92;
   }
 
   .benefit-card:hover .benefit-shine {
@@ -528,11 +563,11 @@ const items = benefits.items.map((item, index) => ({
   .benefit-card:hover .benefit-icon {
     transform: translateY(-4px) rotate(-6deg) scale(1.06);
     border-color: rgba(255,255,255,.55);
-    background: rgba(91,126,239,.48);
+    background: rgba(91,126,239,.55);
   }
 
   .benefit-card:hover .benefit-number {
-    color: #a9c1ff;
+    color: #c2d4ff;
   }
 
   .benefit-card:hover .benefit-card-title {
@@ -560,11 +595,10 @@ const items = benefits.items.map((item, index) => ({
   margin: 58px auto 0;
   padding: 21px 28px;
   overflow: hidden;
-  border: 1px solid rgba(87,117,208,.17);
+  border: 1px solid rgba(87,117,208,.26);
   border-radius: 16px;
-  background: rgba(255,255,255,.72);
-  box-shadow: 0 10px 30px rgba(35,60,120,.045);
-  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 10px 30px rgba(35,60,120,.06);
   text-align: center;
   transition:
     transform 400ms ease,
@@ -586,29 +620,17 @@ const items = benefits.items.map((item, index) => ({
   );
 }
 
-.benefits-closing.is-visible::after {
-  animation: closingGlow 1.8s ease-out 300ms both;
-}
-
 @keyframes closingGlow {
-  0% {
-    opacity: 0;
-    transform: scale(.85);
-  }
-  45% {
-    opacity: 1;
-  }
-  100% {
-    opacity: .35;
-    transform: scale(1.08);
-  }
+  0%   { opacity: 0; transform: scale(.85); }
+  45%  { opacity: 1; }
+  100% { opacity: .35; transform: scale(1.08); }
 }
 
 .benefits-closing p {
   position: relative;
   z-index: 1;
   margin: 0;
-  color: #354568;
+  color: #2B3A5E;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.6;
@@ -641,8 +663,8 @@ const items = benefits.items.map((item, index) => ({
   flex-shrink: 0;
   place-items: center;
   border-radius: 50%;
-  background: #eaf0ff;
-  color: #5276e8;
+  background: #e2eaff;
+  color: #4468DE;
   transition: transform 400ms ease;
 }
 
@@ -651,11 +673,11 @@ const items = benefits.items.map((item, index) => ({
   height: 17px;
 }
 
-@media (hover:hover) {
+@media (hover:hover) and (pointer:fine) {
   .benefits-closing:hover {
     transform: translateY(-3px);
-    border-color: rgba(87,117,208,.3);
-    box-shadow: 0 16px 40px rgba(35,60,120,.08);
+    border-color: rgba(87,117,208,.4);
+    box-shadow: 0 16px 40px rgba(35,60,120,.1);
   }
 
   .benefits-closing:hover .closing-check {
@@ -664,59 +686,128 @@ const items = benefits.items.map((item, index) => ({
 }
 
 /* =========================================
-   8. ANIMACIÓN DE SCROLL
-   Entrada desde arriba y salida al subir
+   8. ENTRADA AL HACER SCROLL
+   (el nivel define distancia, desenfoque, duración y repetición)
 ========================================= */
 
-/* Estado normal: visible si JS no está disponible */
+/* Sin JS: todo visible */
 .benefits-reveal {
   opacity: 1;
   transform: none;
   filter: none;
 }
 
-/* Elementos antes de entrar en pantalla */
+/* Antes de entrar en pantalla */
 .benefits-section.benefits-motion-ready
 .benefits-reveal:not(.is-visible) {
   opacity: 0;
-  transform: translate3d(0,-38px,0) scale(.985);
-  filter: blur(5px);
-  will-change: opacity, transform, filter;
+  transform: translate3d(0, var(--rv-y), 0) scale(var(--rv-scale));
+  filter: var(--rv-filter);
+  will-change: opacity, transform;
 }
 
-/* Elementos cuando entran en pantalla */
+/* Al entrar */
 .benefits-section.benefits-motion-ready
 .benefits-reveal.is-visible {
   opacity: 1;
-  transform: translate3d(0,0,0) scale(1);
-  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: none;
 }
 
-/* Transición de entrada y salida */
 .benefits-section.benefits-motion-ready .benefits-reveal {
   transition:
-    opacity 750ms ease var(--card-delay, 0ms),
-    transform 900ms cubic-bezier(.16,1,.3,1) var(--card-delay, 0ms),
-    filter 750ms ease var(--card-delay, 0ms);
+    opacity var(--rv-d1) ease calc(var(--card-delay, 0ms) * var(--rv-mul)),
+    transform var(--rv-d2) cubic-bezier(.16,1,.3,1) calc(var(--card-delay, 0ms) * var(--rv-mul)),
+    filter var(--rv-d1) ease calc(var(--card-delay, 0ms) * var(--rv-mul));
 }
 
-/* Encabezado */
-.benefits-header {
-  --card-delay: 0ms;
+/* Cuando la entrada ya terminó, el hover vuelve a usar sus propios tiempos
+   (antes heredaba la duración y el retraso de la entrada) */
+.benefits-section.benefits-motion-ready .benefit-card.is-settled {
+  transition:
+    transform 550ms cubic-bezier(.2,.8,.2,1),
+    box-shadow 550ms ease,
+    border-color 400ms ease;
 }
 
-/* Secuencia de tarjetas */
+.benefits-section.benefits-motion-ready .benefits-closing.is-settled {
+  transition:
+    transform 400ms ease,
+    box-shadow 400ms ease,
+    border-color 400ms ease;
+}
+
+.benefits-header { --card-delay: 0ms; }
+
 .benefit-card-1 { --card-delay: 0ms; }
 .benefit-card-2 { --card-delay: 120ms; }
 .benefit-card-3 { --card-delay: 240ms; }
-
 .benefit-card-4 { --card-delay: 0ms; }
 .benefit-card-5 { --card-delay: 120ms; }
 .benefit-card-6 { --card-delay: 240ms; }
 
-/* Cierre */
-.benefits-closing {
-  --card-delay: 100ms;
+.benefits-closing { --card-delay: 100ms; }
+
+/* ───────── NIVEL FULL (PC) ───────── */
+
+.benefits-section[data-motion="full"] .benefits-glow {
+  will-change: transform;
+  animation: glowFloat 13s ease-in-out infinite alternate;
+}
+.benefits-section[data-motion="full"] .benefits-glow-two   { animation-delay: -5s; }
+.benefits-section[data-motion="full"] .benefits-glow-three { animation-delay: -8s; }
+
+.benefits-section[data-motion="full"] .eyebrow-dot::after {
+  animation: dotPulse 2.5s ease-out infinite;
+}
+
+.benefits-section[data-motion="full"] .benefit-icon {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.benefits-section[data-motion="full"] .benefits-closing {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.benefits-section[data-motion="full"] .benefits-closing.is-visible::after {
+  animation: closingGlow 1.8s ease-out 300ms both;
+}
+
+/* ───────── NIVEL LITE (celulares, tablets, gama media y baja) ─────────
+   Entrada con fundido y deslizamiento corto, sin desenfoque, una sola vez.
+   Sin luces animadas, sin cristal esmerilado y sin anillos que pulsan. */
+
+.benefits-section[data-motion="lite"] {
+  --rv-y: -18px;
+  --rv-scale: 1;
+  --rv-filter: none;
+  --rv-d1: 550ms;
+  --rv-d2: 650ms;
+  --rv-mul: 0.5;
+}
+
+/* ───────── NIVEL OFF ───────── */
+
+.benefits-section[data-motion="off"] *,
+.benefits-section[data-motion="off"] *::before,
+.benefits-section[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.benefits-section[data-motion="off"] .benefits-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+.benefits-section[data-motion="off"] .benefit-shine {
+  display: none;
+}
+
+/* Las animaciones infinitas se pausan cuando la sección no está en pantalla */
+.benefits-section:not(.is-inview) * {
+  animation-play-state: paused !important;
 }
 
 /* =========================================
@@ -753,11 +844,6 @@ const items = benefits.items.map((item, index) => ({
     font-size: clamp(34px,9vw,43px);
   }
 
-  .benefits-description {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
   .benefits-grid-cards {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -776,6 +862,10 @@ const items = benefits.items.map((item, index) => ({
     font-size: 23px;
   }
 
+  .benefit-card-text {
+    font-size: 14px;
+  }
+
   .benefits-closing {
     gap: 12px;
     margin-top: 38px;
@@ -783,7 +873,7 @@ const items = benefits.items.map((item, index) => ({
   }
 
   .benefits-closing p {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .closing-decoration {
@@ -791,7 +881,7 @@ const items = benefits.items.map((item, index) => ({
   }
 
   .benefits-glow {
-    opacity: .22;
+    opacity: .7;
   }
 }
 
@@ -803,6 +893,10 @@ const items = benefits.items.map((item, index) => ({
   .benefit-card,
   .benefit-card-content {
     min-height: 340px;
+  }
+
+  .benefit-card-text {
+    font-size: 13.5px;
   }
 }
 
@@ -834,89 +928,117 @@ const items = benefits.items.map((item, index) => ({
 </style>
 
 <script>
-const initBenefitsReveal = () => {
-  const section = document.querySelector(
-    '[data-benefits]'
-  ) as HTMLElement | null;
+  type Level = 'full' | 'lite' | 'off';
 
-  if (!section || section.dataset.revealInitialized === "true") return;
+  /* Decide el nivel de movimiento.
+     Si el <head> ya definió data-motion en <html>, se respeta; si no, se calcula aquí. */
+  function resolveLevel(): Level {
+    const preset = document.documentElement.dataset.motion;
+    if (preset === 'full' || preset === 'lite' || preset === 'off') return preset;
 
-  section.dataset.revealInitialized = "true";
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
 
-  const elements = section.querySelectorAll<HTMLElement>(
-    ".benefits-reveal"
-  );
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = nav.connection?.saveData === true;
+    if (reduce || saveData) return 'off';
 
-  if (!elements.length) return;
+    const small = window.matchMedia('(max-width: 1024px)').matches;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    const cores = nav.hardwareConcurrency ?? 4;
+    const memory = nav.deviceMemory ?? 4;
 
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  // Mostrar todo si el usuario prefiere movimiento reducido
-  if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-    elements.forEach((element) => {
-      element.classList.add("is-visible");
-    });
-    return;
+    if (small || touch || cores <= 4 || memory <= 4) return 'lite';
+    return 'full';
   }
 
-  // Preparar la animación
-  section.classList.add("benefits-motion-ready");
+  /* Mide la fluidez real durante ~24 cuadros. Devuelve los ms promedio por cuadro. */
+  function measureFrames(done: (avgMs: number) => void) {
+    let last = performance.now();
+    let count = 0;
+    let sum = 0;
 
-  // Observar tanto la entrada como la salida
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const element = entry.target as HTMLElement;
-
-        if (entry.isIntersecting) {
-          // Al entrar: mostrar con animación
-          element.classList.add("is-visible");
-        } else {
-          // Al salir: ocultar para repetir la animación
-          element.classList.remove("is-visible");
-        }
-      });
-    },
-    {
-      threshold: 0.08,
-      rootMargin: "0px 0px -35px 0px",
+    function tick(now: number) {
+      const delta = now - last;
+      last = now;
+      if (count >= 3) sum += delta; // se ignoran los primeros cuadros
+      count++;
+      if (count < 24) requestAnimationFrame(tick);
+      else done(sum / (count - 3));
     }
-  );
+    requestAnimationFrame(tick);
+  }
 
-  elements.forEach((element) => {
-    observer.observe(element);
-  });
+  function initBenefitsReveal() {
+    const sections = document.querySelectorAll<HTMLElement>('[data-benefits]');
 
-  // Si cambia la preferencia de movimiento
-  reduceMotion.addEventListener("change", (event) => {
-    if (event.matches) {
-      section.classList.remove("benefits-motion-ready");
+    sections.forEach((section) => {
+      if (section.dataset.revealInitialized === 'true') return;
+      section.dataset.revealInitialized = 'true';
 
-      elements.forEach((element) => {
-        element.classList.add("is-visible");
-      });
+      const level = resolveLevel();
+      section.dataset.motion = level;
 
-      observer.disconnect();
-    } else {
-      section.classList.add("benefits-motion-ready");
+      const items = section.querySelectorAll<HTMLElement>('.benefits-reveal');
 
-      elements.forEach((element) => {
-        observer.observe(element);
-      });
-    }
-  });
-};
+      // Sin movimiento o navegador antiguo: todo visible y estático
+      if (level === 'off' || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
 
-// Inicialización normal y compatible con Astro
-document.addEventListener("astro:page-load", initBenefitsReveal);
+      section.classList.add('benefits-motion-ready');
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initBenefitsReveal, {
-    once: true,
-  });
-} else {
+      // Las animaciones infinitas solo corren mientras la sección es visible
+      const presence = new IntersectionObserver(
+        ([entry]) => section.classList.toggle('is-inview', entry.isIntersecting),
+        { rootMargin: '200px 0px' }
+      );
+      presence.observe(section);
+
+      // Marca cada elemento como "asentado" cuando termina su entrada
+      const timers = new WeakMap<HTMLElement, number>();
+
+      // En PC la entrada se repite al volver a pasar; en lite ocurre una sola vez
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            const replay = section.dataset.motion === 'full';
+
+            if (entry.isIntersecting) {
+              el.classList.add('is-visible');
+              window.clearTimeout(timers.get(el));
+              timers.set(
+                el,
+                window.setTimeout(() => el.classList.add('is-settled'), 1700)
+              );
+              if (!replay) reveal.unobserve(el);
+            } else if (replay) {
+              window.clearTimeout(timers.get(el));
+              el.classList.remove('is-visible', 'is-settled');
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -35px 0px' }
+      );
+      items.forEach((el) => reveal.observe(el));
+
+      // Red de seguridad: si un "PC" va lento, baja a lite automáticamente
+      if (level === 'full') {
+        const probe = () =>
+          measureFrames((avg) => {
+            if (avg > 30) section.dataset.motion = 'lite';
+          });
+
+        if (document.readyState === 'complete') probe();
+        else window.addEventListener('load', probe, { once: true });
+      }
+    });
+  }
+
   initBenefitsReveal();
-}
+  document.addEventListener('astro:page-load', initBenefitsReveal);
 </script>
