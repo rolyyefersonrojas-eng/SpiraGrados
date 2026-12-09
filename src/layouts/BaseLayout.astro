@@ -1,3 +1,4 @@
+
 ---
 import '../styles/global.css';
 import '@fontsource-variable/inter';
@@ -20,23 +21,26 @@ const {
   noindex = false,
 } = Astro.props;
 
-// Rutas correctas en GitHub Pages (y en cualquier dominio propio)
+// Rutas compatibles con GitHub Pages y dominio propio
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const origin = Astro.site ?? new URL(Astro.url.origin);
 
 const canonical = new URL(Astro.url.pathname, origin).href;
+
 const ogImageUrl = /^https?:\/\//.test(ogImage)
   ? ogImage
   : new URL(base + ogImage.replace(/^\/+/, ''), origin).href;
-const favicon = `${base}favicon.svg`;
 
-// ¿Es la página de inicio? (el FAQPage solo va ahí)
+// Favicon real ubicado en public/favicon.ico
+const favicon = `${base}favicon.ico`;
+
+// Página de inicio
 const isHome = Astro.url.pathname.replace(/\/$/, '') === base.replace(/\/$/, '');
 
 const phone = String(site.contact.phone).replace(/[^\d+]/g, '');
 const siteUrl = new URL(base, origin).href;
 
-// ── Datos estructurados (JSON-LD) ─────────────────────────
+// Datos estructurados
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -91,7 +95,9 @@ const jsonLd = isHome
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
 
-    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href={favicon} />
+    <link rel="shortcut icon" href={favicon} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -117,12 +123,7 @@ const jsonLd = isHome
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
 
-    <!--
-      Nivel de movimiento: full | lite | off
-      Corre antes de pintar la página para evitar parpadeos.
-      Lo leen Hero, Problem, DiplomaScene, BeforeAfter, Benefits, Footer
-      y los botones flotantes.
-    -->
+    <!-- Configuración de movimiento adaptable -->
     <script is:inline>
       (function () {
         var d = document.documentElement;
@@ -157,7 +158,7 @@ const jsonLd = isHome
     <WhatsAppButton />
     <BackToTop />
 
-    <!-- Animación de entrada al hacer scroll (elementos con la clase "reveal") -->
+    <!-- Animación de entrada al hacer scroll -->
     <script>
       const level = document.documentElement.dataset.motion;
 
