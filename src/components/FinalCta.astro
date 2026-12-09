@@ -1,18 +1,22 @@
-
 ---
 import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
+
+const phoneHref = `tel:${site.contact.phone.replace(/\s/g, '')}`;
+const emailHref = `mailto:${site.contact.email}`;
 ---
 
 <section
   id={site.finalCta.id}
   class="contact-section relative isolate overflow-hidden bg-[#070B1B] py-20 sm:py-28 lg:py-32"
+  data-contact-section
+  aria-labelledby="contact-titulo"
 >
-  <!-- FONDO ANIMADO -->
+  <!-- FONDO (degradados radiales: sin blur pesado) -->
   <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <div class="contact-orb contact-orb-blue absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-blue-600/20 blur-[150px]"></div>
-    <div class="contact-orb contact-orb-violet absolute -bottom-48 -left-40 h-[600px] w-[600px] rounded-full bg-violet-700/20 blur-[150px]"></div>
-    <div class="contact-orb contact-orb-cyan absolute left-1/2 top-1/2 h-[400px] w-[400px] rounded-full bg-cyan-500/[0.08] blur-[130px]"></div>
+    <div class="contact-orb contact-orb-blue absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full"></div>
+    <div class="contact-orb contact-orb-violet absolute -bottom-48 -left-40 h-[600px] w-[600px] rounded-full"></div>
+    <div class="contact-orb contact-orb-cyan absolute h-[400px] w-[400px] rounded-full"></div>
 
     <div
       class="absolute inset-0 opacity-[0.07]"
@@ -26,34 +30,34 @@ import { site } from '../data/site';
 
     <!-- ENCABEZADO -->
     <div class="contact-reveal mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-      <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-400/25 bg-sky-400/[0.08] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-300 shadow-[0_0_35px_rgba(56,189,248,0.08)] backdrop-blur-xl sm:text-[11px]">
-        <span class="relative flex size-2">
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-sky-400 opacity-60"></span>
+      <div class="contact-glass mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-400/30 bg-[#0c2142]/90 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-sky-200">
+        <span class="relative flex size-2" aria-hidden="true">
+          <span class="contact-ping absolute inline-flex size-full rounded-full bg-sky-400 opacity-60"></span>
           <span class="relative inline-flex size-2 rounded-full bg-sky-400"></span>
         </span>
         ESTAMOS PARA AYUDARLE
       </div>
 
-      <h2 class="text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+      <h2 id="contact-titulo" class="text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
         {site.finalCta.title}
       </h2>
 
-      <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
         Estamos listos para conocer sus necesidades y ayudarle a descubrir cómo SpiraGrados puede contribuir a la gestión académica de su universidad.
       </p>
     </div>
 
     <!-- PANEL PRINCIPAL -->
-    <div class="contact-reveal contact-main-panel relative mx-auto max-w-5xl overflow-hidden rounded-[1.8rem] border border-white/[0.12] bg-[#101A34]/75 p-5 shadow-[0_30px_100px_rgba(0,0,0,0.48)] backdrop-blur-2xl sm:rounded-[2.5rem] sm:p-9 md:p-12">
+    <div class="contact-reveal contact-main-panel contact-glass relative mx-auto max-w-5xl overflow-hidden rounded-[1.8rem] border border-white/[0.14] bg-[#101A34]/95 p-5 sm:rounded-[2.5rem] sm:p-9 md:p-12">
 
       <!-- BORDE LUMINOSO -->
-      <div class="pointer-events-none absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-sky-300/80 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-[12%] top-0 h-px bg-gradient-to-r from-transparent via-sky-300/80 to-transparent" aria-hidden="true"></div>
 
       <!-- LUCES INTERIORES -->
-      <div class="pointer-events-none absolute -right-28 -top-36 h-96 w-96 rounded-full bg-blue-500/[0.13] blur-[100px]"></div>
-      <div class="pointer-events-none absolute -bottom-40 -left-28 h-96 w-96 rounded-full bg-violet-500/[0.12] blur-[100px]"></div>
+      <div class="contact-glow-blue pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full" aria-hidden="true"></div>
+      <div class="contact-glow-violet pointer-events-none absolute -bottom-44 -left-32 h-[28rem] w-[28rem] rounded-full" aria-hidden="true"></div>
 
-      <div class="pointer-events-none absolute right-8 top-8 hidden items-center gap-2 opacity-40 sm:flex">
+      <div class="pointer-events-none absolute right-8 top-8 hidden items-center gap-2 opacity-40 sm:flex" aria-hidden="true">
         <span class="size-1.5 rounded-full bg-sky-300"></span>
         <span class="size-1.5 rounded-full bg-blue-400"></span>
         <span class="size-1.5 rounded-full bg-violet-400"></span>
@@ -62,16 +66,16 @@ import { site } from '../data/site';
       <div class="relative z-10">
 
         <!-- MENSAJE -->
-        <div class="contact-reveal mb-10 text-center">
-          <div class="contact-main-icon mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl border border-sky-300/20 bg-gradient-to-br from-sky-400/20 to-blue-600/20 text-sky-300 shadow-[0_10px_40px_rgba(56,189,248,0.12)]">
-            <Icon name="lucide:calendar-check" class="size-8" />
+        <div class="mb-10 text-center">
+          <div class="contact-main-icon mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl border border-sky-300/25 bg-gradient-to-br from-sky-400/20 to-blue-600/20 text-sky-300" aria-hidden="true">
+            <Icon name="lucide:calendar-check" class="size-8" aria-hidden="true" />
           </div>
 
           <h3 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
             Conversemos sobre su universidad
           </h3>
 
-          <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-200 sm:text-base">
             Elija el canal que prefiera. Nuestro equipo está listo para atenderle.
           </p>
         </div>
@@ -80,91 +84,95 @@ import { site } from '../data/site';
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 
           <!-- WHATSAPP -->
-          <a
-            href={site.contact.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Contactar por WhatsApp"
-            class="contact-card contact-card-whatsapp group relative flex min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center"
-          >
-            <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#25D366]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+          <div class="contact-card-wrap" style="--card-delay: 80ms">
+            <a
+              href={site.contact.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card contact-card-whatsapp group relative flex h-full min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 text-center"
+            >
+              <div class="contact-card-line pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#25D366]/60 to-transparent" aria-hidden="true"></div>
 
-            <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-[#25D366]/20 bg-[#25D366]/10 text-[#25D366]">
-              <Icon name="lucide:message-circle" class="size-7" />
-            </div>
+              <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-[#25D366]/25 bg-[#25D366]/10 text-[#25D366]" aria-hidden="true">
+                <Icon name="lucide:message-circle" class="size-7" aria-hidden="true" />
+              </div>
 
-            <div class="mt-5">
-              <p class="text-base font-bold text-white">{site.finalCta.whatsappLabel}</p>
-              <p class="mt-2 text-sm text-slate-300">{site.contact.whatsapp}</p>
-            </div>
+              <div class="mt-5">
+                <p class="text-base font-bold text-white">{site.finalCta.whatsappLabel}</p>
+                <p class="mt-2 text-sm text-slate-200">{site.contact.whatsapp}</p>
+              </div>
 
-            <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-[#4ADE80]">
-              Escribir por WhatsApp
-              <Icon name="lucide:arrow-up-right" class="size-4" />
-            </span>
+              <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-[#4ADE80]">
+                Escribir por WhatsApp
+                <span class="sr-only">(se abre en una pestaña nueva)</span>
+                <Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" />
+              </span>
 
-            <div class="pointer-events-none absolute -bottom-12 -right-12 size-32 rounded-full bg-[#25D366]/[0.07] blur-2xl transition-all duration-500 group-hover:scale-150"></div>
-          </a>
+              <div class="contact-card-glow contact-card-glow-green pointer-events-none absolute -bottom-16 -right-16 size-40 rounded-full" aria-hidden="true"></div>
+            </a>
+          </div>
 
           <!-- CORREO -->
-          <a
-            href={site.contact.demoHref}
-            aria-label="Contactar por correo electrónico"
-            class="contact-card contact-card-email group relative flex min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center"
-          >
-            <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-indigo-300/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+          <div class="contact-card-wrap" style="--card-delay: 190ms">
+            <a
+              href={emailHref}
+              class="contact-card contact-card-email group relative flex h-full min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 text-center"
+            >
+              <div class="contact-card-line pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-indigo-300/60 to-transparent" aria-hidden="true"></div>
 
-            <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
-              <Icon name="lucide:mail" class="size-7" />
-            </div>
+              <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-indigo-400/25 bg-indigo-500/10 text-indigo-300" aria-hidden="true">
+                <Icon name="lucide:mail" class="size-7" aria-hidden="true" />
+              </div>
 
-            <div class="mt-5 min-w-0 max-w-full">
-              <p class="text-base font-bold text-white">{site.finalCta.emailLabel}</p>
-              <p class="mt-2 break-all text-sm text-slate-300">{site.contact.email}</p>
-            </div>
+              <div class="mt-5 min-w-0 max-w-full">
+                <p class="text-base font-bold text-white">{site.finalCta.emailLabel}</p>
+                <p class="mt-2 break-all text-sm text-slate-200">{site.contact.email}</p>
+              </div>
 
-            <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-indigo-300">
-              Enviar correo
-              <Icon name="lucide:arrow-up-right" class="size-4" />
-            </span>
+              <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-indigo-200">
+                Enviar correo
+                <Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" />
+              </span>
 
-            <div class="pointer-events-none absolute -bottom-12 -right-12 size-32 rounded-full bg-indigo-500/[0.08] blur-2xl transition-all duration-500 group-hover:scale-150"></div>
-          </a>
+              <div class="contact-card-glow contact-card-glow-indigo pointer-events-none absolute -bottom-16 -right-16 size-40 rounded-full" aria-hidden="true"></div>
+            </a>
+          </div>
 
           <!-- TELÉFONO -->
-          <a
-            href={`tel:${site.contact.phone.replace(/\s/g, '')}`}
-            aria-label="Llamar por teléfono"
-            class="contact-card contact-card-phone group relative flex min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 text-center"
-          >
-            <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+          <div class="contact-card-wrap" style="--card-delay: 300ms">
+            <a
+              href={phoneHref}
+              class="contact-card contact-card-phone group relative flex h-full min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 text-center"
+            >
+              <div class="contact-card-line pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/60 to-transparent" aria-hidden="true"></div>
 
-            <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/10 text-violet-300">
-              <Icon name="lucide:phone" class="size-7" />
-            </div>
+              <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-violet-400/25 bg-violet-500/10 text-violet-300" aria-hidden="true">
+                <Icon name="lucide:phone" class="size-7" aria-hidden="true" />
+              </div>
 
-            <div class="mt-5">
-              <p class="text-base font-bold text-white">{site.finalCta.phoneLabel}</p>
-              <p class="mt-2 text-sm text-slate-300">{site.contact.phone}</p>
-            </div>
+              <div class="mt-5">
+                <p class="text-base font-bold text-white">{site.finalCta.phoneLabel}</p>
+                <p class="mt-2 text-sm text-slate-200">{site.contact.phone}</p>
+              </div>
 
-            <span class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-violet-300">
-              Llamar por teléfono
-              <Icon name="lucide:arrow-up-right" class="size-4" />
-            </span>
+              <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-violet-200">
+                Llamar por teléfono
+                <Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" />
+              </span>
 
-            <div class="pointer-events-none absolute -bottom-12 -right-12 size-32 rounded-full bg-violet-500/[0.08] blur-2xl transition-all duration-500 group-hover:scale-150"></div>
-          </a>
+              <div class="contact-card-glow contact-card-glow-violet pointer-events-none absolute -bottom-16 -right-16 size-40 rounded-full" aria-hidden="true"></div>
+            </a>
+          </div>
 
         </div>
 
         <!-- PIE DEL PANEL -->
-        <div class="contact-reveal mt-9 flex flex-col items-center justify-center gap-3 border-t border-white/[0.09] pt-7 text-center sm:flex-row sm:gap-4">
-          <div class="flex size-9 shrink-0 items-center justify-center rounded-full border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
-            <Icon name="lucide:shield-check" class="size-4" />
+        <div class="mt-9 flex flex-col items-center justify-center gap-3 border-t border-white/[0.12] pt-7 text-center sm:flex-row sm:gap-4">
+          <div class="flex size-9 shrink-0 items-center justify-center rounded-full border border-emerald-400/25 bg-emerald-400/10 text-emerald-300" aria-hidden="true">
+            <Icon name="lucide:shield-check" class="size-4" aria-hidden="true" />
           </div>
 
-          <p class="text-sm leading-6 text-slate-300">
+          <p class="text-sm leading-6 text-slate-200">
             <span class="font-semibold text-white">Sin compromiso.</span>
             Respuesta en menos de 24 horas hábiles.
           </p>
@@ -174,38 +182,139 @@ import { site } from '../data/site';
     </div>
 
     <!-- FIRMA INFERIOR -->
-    <div class="contact-reveal mt-10 flex flex-wrap items-center justify-center gap-3 text-center text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-500 sm:text-[10px] sm:tracking-[0.25em]">
-      <span class="h-px w-8 bg-gradient-to-r from-transparent to-slate-600"></span>
+    <div class="contact-reveal mt-10 flex flex-wrap items-center justify-center gap-3 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400 sm:tracking-[0.25em]">
+      <span class="h-px w-8 bg-gradient-to-r from-transparent to-slate-600" aria-hidden="true"></span>
       SPIRA TECH
-      <span class="size-1 rounded-full bg-sky-400"></span>
+      <span class="size-1 rounded-full bg-sky-400" aria-hidden="true"></span>
       TECNOLOGÍA PARA LA GESTIÓN ACADÉMICA
-      <span class="h-px w-8 bg-gradient-to-l from-transparent to-slate-600"></span>
+      <span class="h-px w-8 bg-gradient-to-l from-transparent to-slate-600" aria-hidden="true"></span>
     </div>
 
   </div>
 </section>
 
 <style>
-  .contact-section {
-    isolation: isolate;
-  }
+  /* =========================================
+     FONDO
+  ========================================= */
 
-  /* Luces animadas del fondo */
+  /* Luces: degradado radial en lugar de blur gigante */
   .contact-orb {
-    will-change: transform;
     pointer-events: none;
   }
-
-  .contact-orb-blue {
-    animation: contactFloatBlue 14s ease-in-out infinite alternate;
-  }
-
-  .contact-orb-violet {
-    animation: contactFloatViolet 17s ease-in-out infinite alternate;
-  }
-
+  .contact-orb-blue { background: radial-gradient(circle, rgba(37, 99, 235, 0.3), transparent 68%); }
+  .contact-orb-violet { background: radial-gradient(circle, rgba(109, 40, 217, 0.3), transparent 68%); }
   .contact-orb-cyan {
-    animation: contactFloatCyan 12s ease-in-out infinite alternate;
+    left: calc(50% - 200px);
+    top: calc(50% - 200px);
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.14), transparent 68%);
+  }
+
+  .contact-glow-blue { background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 68%); }
+  .contact-glow-violet { background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 68%); }
+
+  /* Cristal esmerilado: solo PC */
+  .contact-glass { backdrop-filter: none; }
+  .contact-section[data-motion="full"] .contact-glass { backdrop-filter: blur(18px); }
+
+  /* =========================================
+     PANEL Y TARJETAS
+  ========================================= */
+
+  .contact-main-panel {
+    box-shadow:
+      0 30px 100px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 0.4s ease;
+  }
+
+  .contact-card {
+    isolation: isolate;
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.35s ease,
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .contact-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.075), transparent 55%);
+    transition: opacity 0.4s ease;
+  }
+
+  .contact-card-line { opacity: 0; transition: opacity 0.4s ease; }
+
+  .contact-card-glow {
+    transition: transform 0.5s ease;
+  }
+  .contact-card-glow-green { background: radial-gradient(circle, rgba(37, 211, 102, 0.16), transparent 68%); }
+  .contact-card-glow-indigo { background: radial-gradient(circle, rgba(99, 102, 241, 0.18), transparent 68%); }
+  .contact-card-glow-violet { background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 68%); }
+
+  .contact-icon {
+    position: relative;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Foco visible para teclado */
+  .contact-card:focus-visible {
+    outline: 3px solid #7dd3fc;
+    outline-offset: 4px;
+    border-color: rgba(125, 211, 252, 0.6);
+  }
+
+  .contact-card:focus-visible .contact-card-line { opacity: 1; }
+
+  /* Hover: solo con mouse */
+  @media (hover: hover) and (pointer: fine) {
+    .contact-main-panel:hover { border-color: rgba(125, 211, 252, 0.25); }
+
+    .contact-card:hover { transform: translateY(-9px); }
+    .contact-card:hover::before { opacity: 1; }
+    .contact-card:hover .contact-card-line { opacity: 1; }
+    .contact-card:hover .contact-card-glow { transform: scale(1.5); }
+    .contact-card:hover .contact-icon { transform: translateY(-4px) scale(1.09) rotate(-4deg); }
+
+    .contact-card-whatsapp:hover {
+      border-color: rgba(37, 211, 102, 0.55);
+      background-color: rgba(37, 211, 102, 0.08);
+      box-shadow: 0 20px 50px rgba(37, 211, 102, 0.12);
+    }
+    .contact-card-email:hover {
+      border-color: rgba(129, 140, 248, 0.55);
+      background-color: rgba(99, 102, 241, 0.08);
+      box-shadow: 0 20px 50px rgba(99, 102, 241, 0.13);
+    }
+    .contact-card-phone:hover {
+      border-color: rgba(167, 139, 250, 0.55);
+      background-color: rgba(139, 92, 246, 0.08);
+      box-shadow: 0 20px 50px rgba(139, 92, 246, 0.13);
+    }
+  }
+
+  /* =========================================
+     ANIMACIONES CONTINUAS (solo PC, solo si la sección se ve)
+  ========================================= */
+
+  .contact-ping { display: none; }
+  .contact-section[data-motion="full"] .contact-ping {
+    display: inline-flex;
+    animation: contact-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .contact-section[data-motion="full"] .contact-orb-blue { animation: contactFloatBlue 14s ease-in-out infinite alternate; }
+  .contact-section[data-motion="full"] .contact-orb-violet { animation: contactFloatViolet 17s ease-in-out infinite alternate; }
+  .contact-section[data-motion="full"] .contact-orb-cyan { animation: contactFloatCyan 12s ease-in-out infinite alternate; }
+  .contact-section[data-motion="full"] .contact-main-icon { animation: contactIconFloat 4s ease-in-out infinite; }
+
+  @keyframes contact-ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
   }
 
   @keyframes contactFloatBlue {
@@ -219,105 +328,8 @@ import { site } from '../data/site';
   }
 
   @keyframes contactFloatCyan {
-    from { transform: translate3d(-50%, -50%, 0) scale(.92); }
-    to { transform: translate3d(-45%, -55%, 0) scale(1.12); }
-  }
-
-  /* Panel */
-  .contact-main-panel {
-    box-shadow:
-      0 30px 100px rgba(0, 0, 0, .42),
-      0 0 55px rgba(56, 189, 248, .045),
-      inset 0 1px 0 rgba(255, 255, 255, .06);
-    transition:
-      border-color .5s ease,
-      box-shadow .5s ease;
-  }
-
-  .contact-main-panel:hover {
-    border-color: rgba(125, 211, 252, .22);
-    box-shadow:
-      0 35px 110px rgba(0, 0, 0, .5),
-      0 0 65px rgba(56, 189, 248, .075),
-      inset 0 1px 0 rgba(255, 255, 255, .08);
-  }
-
-  /* Tarjetas */
-  .contact-card {
-    isolation: isolate;
-    transform: translateZ(0);
-    transition:
-      transform .55s cubic-bezier(.2,.8,.2,1),
-      border-color .45s ease,
-      background-color .45s ease,
-      box-shadow .45s ease;
-  }
-
-  .contact-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(255,255,255,.075),
-      transparent 55%
-    );
-    transition: opacity .5s ease;
-  }
-
-  .contact-card:hover::before {
-    opacity: 1;
-  }
-
-  .contact-card-whatsapp:hover {
-    transform: translateY(-9px);
-    border-color: rgba(37, 211, 102, .5);
-    background-color: rgba(37, 211, 102, .07);
-    box-shadow: 0 20px 50px rgba(37, 211, 102, .12);
-  }
-
-  .contact-card-email:hover {
-    transform: translateY(-9px);
-    border-color: rgba(129, 140, 248, .5);
-    background-color: rgba(99, 102, 241, .07);
-    box-shadow: 0 20px 50px rgba(99, 102, 241, .13);
-  }
-
-  .contact-card-phone:hover {
-    transform: translateY(-9px);
-    border-color: rgba(167, 139, 250, .5);
-    background-color: rgba(139, 92, 246, .07);
-    box-shadow: 0 20px 50px rgba(139, 92, 246, .13);
-  }
-
-  .contact-icon {
-    position: relative;
-    transition:
-      transform .55s cubic-bezier(.2,.8,.2,1),
-      box-shadow .45s ease;
-  }
-
-  .contact-card:hover .contact-icon {
-    transform: translateY(-4px) scale(1.09) rotate(-4deg);
-  }
-
-  .contact-card-whatsapp:hover .contact-icon {
-    box-shadow: 0 0 30px rgba(37, 211, 102, .2);
-  }
-
-  .contact-card-email:hover .contact-icon {
-    box-shadow: 0 0 30px rgba(129, 140, 248, .2);
-  }
-
-  .contact-card-phone:hover .contact-icon {
-    box-shadow: 0 0 30px rgba(167, 139, 250, .2);
-  }
-
-  .contact-main-icon {
-    animation: contactIconFloat 4s ease-in-out infinite;
+    from { transform: scale(0.92); }
+    to { transform: translate3d(20px, -20px, 0) scale(1.12); }
   }
 
   @keyframes contactIconFloat {
@@ -325,161 +337,230 @@ import { site } from '../data/site';
     50% { transform: translateY(-6px); }
   }
 
-  /* Animaciones reversibles al entrar y salir del viewport */
-  .contact-section.contact-motion-ready .contact-reveal,
-  .contact-section.contact-motion-ready .contact-card {
+  /* Pausa cuando la sección no se ve */
+  .contact-section:not(.is-live) .contact-ping,
+  .contact-section:not(.is-live) .contact-orb,
+  .contact-section:not(.is-live) .contact-main-icon {
+    animation-play-state: paused;
+  }
+
+  /* =========================================
+     ENTRADA AL HACER SCROLL
+     lite = fundido + subida corta, una sola vez
+     full = desenfoque, se repite, tarjetas escalonadas
+  ========================================= */
+
+  /* lite: solo encabezado, panel y firma (las tarjetas viajan dentro del panel) */
+  .contact-section[data-motion="lite"].contact-motion-ready .contact-reveal:not(.is-visible) {
     opacity: 0;
-    visibility: hidden;
-    transform: translate3d(0, 38px, 0) scale(.985);
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .contact-section[data-motion="lite"].contact-motion-ready .contact-reveal {
+    transition: opacity 0.5s ease, transform 0.55s ease-out;
+  }
+
+  /* full */
+  .contact-section[data-motion="full"].contact-motion-ready .contact-reveal:not(.is-visible),
+  .contact-section[data-motion="full"].contact-motion-ready .contact-card-wrap:not(.is-visible) {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0) scale(0.985);
     filter: blur(6px);
-    transition:
-      opacity .75s ease,
-      transform .95s cubic-bezier(.16,1,.3,1),
-      filter .75s ease,
-      visibility .75s ease;
     will-change: opacity, transform, filter;
   }
 
+  .contact-section[data-motion="full"].contact-motion-ready .contact-reveal,
+  .contact-section[data-motion="full"].contact-motion-ready .contact-card-wrap {
+    transition:
+      opacity 0.75s ease,
+      transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.75s ease;
+  }
+
+  .contact-section[data-motion="full"].contact-motion-ready .contact-card-wrap {
+    transition-delay: var(--card-delay, 0ms);
+  }
+
   .contact-section.contact-motion-ready .contact-reveal.is-visible,
-  .contact-section.contact-motion-ready .contact-card.is-visible {
+  .contact-section.contact-motion-ready .contact-card-wrap.is-visible {
     opacity: 1;
-    visibility: visible;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
+    transform: none;
+    filter: none;
   }
 
-  /* Entrada escalonada */
-  .contact-section.contact-motion-ready .contact-card:nth-child(1) {
-    transition-delay: 80ms;
-  }
+  /* =========================================
+     MÓVILES
+  ========================================= */
 
-  .contact-section.contact-motion-ready .contact-card:nth-child(2) {
-    transition-delay: 190ms;
-  }
-
-  .contact-section.contact-motion-ready .contact-card:nth-child(3) {
-    transition-delay: 300ms;
-  }
-
-  /* Móviles */
   @media (max-width: 640px) {
-    .contact-card {
-      min-height: 195px;
-    }
-
-    .contact-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .contact-orb {
-      opacity: .65;
-    }
-
-    .contact-section.contact-motion-ready .contact-reveal,
-    .contact-section.contact-motion-ready .contact-card {
-      transform: translate3d(0, 25px, 0);
-    }
-
-    .contact-section.contact-motion-ready .contact-reveal.is-visible,
-    .contact-section.contact-motion-ready .contact-card.is-visible {
-      transform: translate3d(0, 0, 0);
-    }
+    .contact-card { min-height: 195px; }
+    .contact-orb { opacity: 0.65; }
   }
 
-  /* Accesibilidad */
+  /* =========================================
+     SIN MOVIMIENTO
+  ========================================= */
+
+  .contact-section[data-motion="off"] *,
+  .contact-section[data-motion="off"] *::before,
+  .contact-section[data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .contact-section[data-motion="off"] .contact-reveal,
+  .contact-section[data-motion="off"] .contact-card-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .contact-orb,
-    .contact-main-icon,
-    .contact-card,
-    .contact-icon {
+    .contact-section *,
+    .contact-section *::before,
+    .contact-section *::after {
       animation: none !important;
       transition: none !important;
     }
 
-    .contact-section.contact-motion-ready .contact-reveal,
-    .contact-section.contact-motion-ready .contact-card {
-      opacity: 1;
-      visibility: visible;
-      transform: none;
-      filter: none;
+    .contact-reveal,
+    .contact-card-wrap {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
     }
   }
 </style>
 
 <script>
+  type Level = 'full' | 'lite' | 'off';
+
+  /* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+  function detectLevel(): Level {
+    const fromRoot = document.documentElement.dataset.motion as Level | undefined;
+    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = !!nav.connection?.saveData;
+    const small = matchMedia('(max-width: 1024px)').matches;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const cores = navigator.hardwareConcurrency || 4;
+    const mem = nav.deviceMemory || 4;
+
+    if (reduce || saveData) return 'off';
+    if (small || touch || cores <= 4 || mem <= 4) return 'lite';
+    return 'full';
+  }
+
+  /* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
+  function watchPerformance(section: HTMLElement) {
+    if (section.dataset.motion !== 'full') return;
+
+    let frames = 0;
+    let last = 0;
+    let total = 0;
+
+    const tick = (now: number) => {
+      if (last) {
+        total += now - last;
+        frames++;
+      }
+      last = now;
+
+      if (frames < 24) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      if (total / frames > 34) section.dataset.motion = 'lite';
+    };
+
+    requestAnimationFrame(tick);
+  }
+
   const initContactAnimations = () => {
-    const sections = document.querySelectorAll<HTMLElement>(
-      '.contact-section:not([data-contact-initialized])'
-    );
+    const sections = document.querySelectorAll<HTMLElement>('[data-contact-section]');
 
     sections.forEach((section) => {
+      if (section.dataset.contactInitialized === 'true') return;
       section.dataset.contactInitialized = 'true';
 
+      const level = detectLevel();
+      section.dataset.motion = level;
+
       const elements = Array.from(
-        section.querySelectorAll<HTMLElement>(
-          '.contact-reveal, .contact-card'
-        )
+        section.querySelectorAll<HTMLElement>('.contact-reveal, .contact-card-wrap')
       );
 
-      const motionPreference = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      );
-
-      if (
-        !('IntersectionObserver' in window) ||
-        motionPreference.matches
-      ) {
-        elements.forEach((element) => {
-          element.classList.add('is-visible');
-        });
+      if (level === 'off' || !('IntersectionObserver' in window)) {
+        elements.forEach((e) => e.classList.add('is-visible'));
+        section.classList.add('is-live');
         return;
       }
 
       section.classList.add('contact-motion-ready');
+
+      const repeat = level === 'full';
+      let perfChecked = false;
+
+      /* ---------- Entrada al hacer scroll ---------- */
 
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             const element = entry.target as HTMLElement;
 
-            element.classList.toggle(
-              'is-visible',
-              entry.isIntersecting
-            );
+            if (entry.isIntersecting) {
+              element.classList.add('is-visible');
+              if (!repeat) observer.unobserve(element);
+            } else if (repeat) {
+              element.classList.remove('is-visible');
+            }
           });
         },
-        {
-          threshold: 0.12,
-          rootMargin: '0px 0px -45px 0px'
-        }
+        { threshold: 0.12, rootMargin: '0px 0px -45px 0px' }
       );
 
-      elements.forEach((element) => {
-        observer.observe(element);
-      });
+      elements.forEach((e) => observer.observe(e));
 
-      motionPreference.addEventListener('change', (event) => {
-        if (event.matches) {
-          observer.disconnect();
-          section.classList.remove('contact-motion-ready');
+      /* ---------- Pausa de animaciones fuera de pantalla ---------- */
 
-          elements.forEach((element) => {
-            element.classList.add('is-visible');
-          });
-        } else {
-          section.classList.add('contact-motion-ready');
+      const liveObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((e) => e.isIntersecting);
+          section.classList.toggle('is-live', visible);
 
-          elements.forEach((element) => {
-            element.classList.remove('is-visible');
-            observer.observe(element);
-          });
-        }
+          if (visible && !perfChecked) {
+            perfChecked = true;
+            watchPerformance(section);
+          }
+        },
+        { threshold: 0 }
+      );
+      liveObserver.observe(section);
+
+
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+        if (!event.matches) return;
+
+        observer.disconnect();
+        liveObserver.disconnect();
+
+        section.dataset.motion = 'off';
+        section.classList.remove('contact-motion-ready');
+        elements.forEach((e) => e.classList.add('is-visible'));
       });
     });
   };
 
-  document.addEventListener('DOMContentLoaded', initContactAnimations);
   document.addEventListener('astro:page-load', initContactAnimations);
 
-  initContactAnimations();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initContactAnimations, { once: true });
+  } else {
+    initContactAnimations();
+  }
 </script>
