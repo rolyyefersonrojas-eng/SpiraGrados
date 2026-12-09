@@ -1,764 +1,1153 @@
 ---
-interface Props {
-  label: string;
-  class?: string;
-}
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
 
-const { label, class: className } = Astro.props;
+const beforeAfter = site.beforeAfter;
 
-const cols = 5;
-const rows = 6;
-const cellW = 34;
-const cellH = 16;
-
-const errorCells = new Set(['1-2', '3-4', '4-1']);
-
-const cells: { x: number; y: number; error: boolean; delay: number }[] = [];
-
-for (let r = 0; r < rows; r++) {
-  for (let c = 0; c < cols; c++) {
-    cells.push({
-      x: c * cellW,
-      y: r * cellH,
-      error: errorCells.has(`${r}-${c}`),
-      delay: (r + c) * 0.18
-    });
+const visualConfig = [
+  {
+    icon: "lucide:folder-tree",
+    beforeIcon: "lucide:folder-open",
+    number: "01",
+    category: "GESTIÓN DE EXPEDIENTES"
+  },
+  {
+    icon: "lucide:files",
+    beforeIcon: "lucide:file-text",
+    number: "02",
+    category: "DOCUMENTACIÓN"
+  },
+  {
+    icon: "lucide:bar-chart-3",
+    beforeIcon: "lucide:clipboard-list",
+    number: "03",
+    category: "REPORTES Y CONTROL"
+  },
+  {
+    icon: "lucide:pen-tool",
+    beforeIcon: "lucide:pen-line",
+    number: "04",
+    category: "FIRMAS Y APROBACIONES"
   }
-}
+];
 
-const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
+const comparison = beforeAfter.rows.map((row, i) => ({
+  ...row,
+  ...(visualConfig[i] || visualConfig[0])
+}));
 ---
 
 <!--
   NIVELES DE MOVIMIENTO (data-motion):
-  full = PC con buen hardware: escena completa
-  lite = celulares, tablets y equipos modestos: misma escena, sin efectos caros
-  off  = "reducir movimiento" o ahorro de datos: escena estática
-  Arranca en "lite" para no cargar pesado antes de conocer el dispositivo.
-  "is-inview" arranca puesto: las animaciones solo se pausan cuando la escena sale de pantalla.
+  full = PC con buen hardware: entrada con desenfoque, se repite al volver a pasar, flecha con anillo
+  lite = celulares, tablets y equipos modestos: entrada suave sin desenfoque, una sola vez
+  off  = "reducir movimiento" o ahorro de datos: todo estático
+  Arranca en "lite"; "is-inview" arranca puesto y solo se quita cuando la sección sale de pantalla.
 -->
-<div
+<section
+  id={beforeAfter.id}
+  class="comparison-section is-inview"
+  aria-labelledby="comparison-title"
+  data-comparison
   data-motion="lite"
-  class:list={['diploma-scene is-inview relative w-full', className]}
 >
-  <div class="di-aura di-aura-one" aria-hidden="true"></div>
-  <div class="di-aura di-aura-two" aria-hidden="true"></div>
+  <!-- FONDO DECORATIVO -->
+  <div class="comparison-bg" aria-hidden="true">
+    <div class="bg-circle bg-circle-one"></div>
+    <div class="bg-circle bg-circle-two"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-wave bg-wave-one"></div>
+    <div class="bg-wave bg-wave-two"></div>
+  </div>
 
-  <svg
-    viewBox="0 0 560 490"
-    role="img"
-    aria-label={label}
-    class="relative z-10 h-auto w-full overflow-visible"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <linearGradient id="di-orbit" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#38BDF8" />
-        <stop offset="50%" stop-color="#6366F1" />
-        <stop offset="100%" stop-color="#A78BFA" />
-      </linearGradient>
+  <div class="comparison-container">
 
-      <linearGradient id="di-document" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FFFFFF" />
-        <stop offset="100%" stop-color="#DBEAFE" />
-      </linearGradient>
+    <!-- ENCABEZADO -->
+    <header class="comparison-header" data-reveal style="--delay: 0ms">
+      <div class="section-eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        NUESTRO IMPACTO
+      </div>
 
-      <linearGradient id="di-panel" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#1E4380" />
-        <stop offset="100%" stop-color="#101A43" />
-      </linearGradient>
+      <h2 id="comparison-title" class="comparison-title">
+        De lo manual a lo
+        <span>inteligente.</span>
+      </h2>
 
-      <linearGradient id="di-accent" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#38BDF8" />
-        <stop offset="55%" stop-color="#6366F1" />
-        <stop offset="100%" stop-color="#A78BFA" />
-      </linearGradient>
+      <p class="comparison-description">
+        Optimice sus procesos con SpiraGrados y experimente
+        una gestión más organizada, ágil y confiable.
+      </p>
 
-      <linearGradient id="di-gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FDE68A" />
-        <stop offset="100%" stop-color="#D97706" />
-      </linearGradient>
+      <div class="comparison-legend" aria-hidden="true">
+        <div class="legend-item">
+          <span class="legend-dot legend-before"></span>
+          <span>Gestión tradicional</span>
+        </div>
 
-      <radialGradient id="di-glow">
-        <stop offset="0%" stop-color="#38BDF8" stop-opacity=".27" />
-        <stop offset="65%" stop-color="#6366F1" stop-opacity=".09" />
-        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-      </radialGradient>
+        <div class="legend-arrow">
+          <Icon name="lucide:arrow-left-right" aria-hidden="true" />
+        </div>
 
-      <filter id="di-shadow" x="-40%" y="-40%" width="180%" height="180%">
-        <feDropShadow dx="0" dy="18" stdDeviation="17" flood-color="#020617" flood-opacity=".38" />
-      </filter>
+        <div class="legend-item">
+          <span class="legend-dot legend-after"></span>
+          <span>Con SpiraGrados</span>
+        </div>
+      </div>
+    </header>
 
-      <filter id="di-soft-shadow" x="-50%" y="-50%" width="200%" height="200%">
-        <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#020617" flood-opacity=".28" />
-      </filter>
+    <!-- COMPARACIONES -->
+    <div class="comparison-list">
 
-      <filter id="di-gold-glow" x="-100%" y="-100%" width="300%" height="300%">
-        <feGaussianBlur stdDeviation="3" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
+      {comparison.map((item, i) => (
+        <article
+          class="comparison-row"
+          style={`--delay:${120 + i * 130}ms`}
+          aria-label={`Comparación ${item.number}: ${item.category}`}
+          data-reveal
+        >
 
-      <clipPath id="di-dashboard-clip">
-        <rect x="258" y="185" width="224" height="160" rx="17" />
-      </clipPath>
-    </defs>
+          <!-- ANTES -->
+          <div class="comparison-panel before-panel">
 
-    <!-- RESPLANDOR CENTRAL -->
-    <ellipse cx="280" cy="240" rx="245" ry="220" fill="url(#di-glow)" />
+            <div class="panel-number" aria-hidden="true">
+              {item.number}
+            </div>
 
-    <circle cx="280" cy="238" r="194" fill="none" stroke="#38BDF8" stroke-opacity=".09" stroke-width="1" />
-    <circle cx="280" cy="238" r="165" fill="none" stroke="#818CF8" stroke-opacity=".08" stroke-width="1" />
+            <div class="panel-content">
+              <div class="panel-topline">
+                <span class="panel-label">
+                  ANTES
+                </span>
 
-    <!-- ÓRBITAS -->
-    <g class="di-orbit">
-      <circle cx="280" cy="238" r="205" fill="none" stroke="#60A5FA" stroke-opacity=".27" stroke-width="1.2" stroke-dasharray="3 10" />
-      <circle cx="280" cy="238" r="177" fill="none" stroke="#818CF8" stroke-opacity=".19" stroke-width="1" stroke-dasharray="2 13" />
-      <circle cx="280" cy="238" r="216" fill="none" stroke="#38BDF8" stroke-opacity=".11" stroke-width="1" stroke-dasharray="1 18" />
-    </g>
+                <span class="panel-category">
+                  {item.category}
+                </span>
+              </div>
 
-    <!-- PUNTOS DE LUZ -->
-    <g class="di-particles">
-      <circle cx="92" cy="128" r="3" fill="#38BDF8" />
-      <circle cx="460" cy="125" r="3" fill="#A78BFA" />
-      <circle cx="470" cy="335" r="2.5" fill="#38BDF8" />
-      <circle cx="110" cy="350" r="2.5" fill="#818CF8" />
-      <circle cx="280" cy="35" r="2.5" fill="#7DD3FC" />
-      <circle cx="160" cy="55" r="2" fill="#A5B4FC" />
-      <circle cx="510" cy="245" r="2" fill="#38BDF8" />
-      <circle cx="55" cy="275" r="2" fill="#A78BFA" />
-    </g>
+              <p class="panel-text">
+                {item.before}
+              </p>
+            </div>
 
-    <!-- LÍNEAS DE CONEXIÓN -->
-    <g class="di-network" fill="none" stroke="#60A5FA" stroke-opacity=".25" stroke-width="1">
-      <path d="M92 128 L160 55 L280 35 L405 106" stroke-dasharray="3 7" />
-      <path d="M110 350 L48 419 L280 412 L483 419 L470 335" stroke-dasharray="3 8" />
-      <path d="M460 125 L510 245 L470 335" stroke-dasharray="3 8" />
-    </g>
+            <div class="panel-icon before-icon" aria-hidden="true">
+              <Icon name={item.beforeIcon} aria-hidden="true" />
+            </div>
 
-    <!-- DOCUMENTOS -->
-    <g class="di-document di-fx" filter="url(#di-shadow)">
-      <g transform="translate(65 105)">
-        <!-- Hoja posterior -->
-        <rect
-          width="178"
-          height="230"
-          rx="14"
-          fill="#93C5FD"
-          opacity=".38"
-          transform="rotate(-13 89 115)"
-        />
+          </div>
 
-        <!-- Hoja intermedia -->
-        <rect
-          width="178"
-          height="230"
-          rx="14"
-          fill="#DCEBFF"
-          stroke="#BFDBFE"
-          stroke-width="1"
-          transform="rotate(-6 89 115)"
-        />
+          <!-- FLECHA (decorativa) -->
+          <div class="comparison-transition" aria-hidden="true">
+            <span class="transition-line"></span>
 
-        <!-- Documento principal -->
-        <g transform="rotate(3 89 115)">
-          <rect
-            width="178"
-            height="230"
-            rx="13"
-            fill="url(#di-document)"
-            stroke="#FFFFFF"
-            stroke-width="2"
-          />
+            <div class="transition-circle">
+              <Icon name="lucide:arrow-left-right" aria-hidden="true" />
+            </div>
 
-          <path d="M145 0 H165 Q178 0 178 13 V34 Z" fill="#DBEAFE" />
+            <span class="transition-line"></span>
+          </div>
 
-          <!-- Cabecera -->
-          <rect x="21" y="23" width="136" height="7" rx="3.5" fill="#1E3A8A" opacity=".9" />
-          <rect x="21" y="43" width="90" height="4" rx="2" fill="#60A5FA" opacity=".7" />
+          <!-- DESPUÉS -->
+          <div class="comparison-panel after-panel">
 
-          <!-- Contenido -->
-          <rect x="21" y="69" width="135" height="6" rx="3" fill="#94A3B8" opacity=".7" />
-          <rect x="21" y="84" width="121" height="6" rx="3" fill="#CBD5E1" />
-          <rect x="21" y="99" width="130" height="6" rx="3" fill="#CBD5E1" />
+            <div class="success-check" aria-hidden="true">
+              <Icon name="lucide:check" aria-hidden="true" />
+            </div>
 
-          <rect x="21" y="125" width="135" height="6" rx="3" fill="#CBD5E1" />
-          <rect x="21" y="140" width="108" height="6" rx="3" fill="#CBD5E1" />
-          <rect x="21" y="155" width="126" height="6" rx="3" fill="#CBD5E1" />
+            <div class="panel-content">
+              <div class="panel-topline">
+                <span class="panel-label">
+                  CON SPIRAGRADOS
+                </span>
 
-          <!-- Sello de validación -->
-          <circle cx="135" cy="188" r="21" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.5" />
-          <circle cx="135" cy="188" r="16" fill="none" stroke="#93C5FD" stroke-width="1" stroke-dasharray="2 3" />
+                <span class="panel-category after-category">
+                  <Icon name="lucide:check-circle-2" aria-hidden="true" />
+                  GESTIÓN DIGITAL
+                </span>
+              </div>
 
-          <path
-            d="M125 188 L132 195 L146 180"
-            fill="none"
-            stroke="#2563EB"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
+              <p class="panel-text">
+                {item.after}
+              </p>
+            </div>
 
-          <!-- Firma -->
-          <path
-            d="M21 196 Q35 178 49 192 T77 190"
-            fill="none"
-            stroke="#64748B"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            opacity=".6"
-          />
+            <div class="panel-icon after-icon" aria-hidden="true">
+              <Icon name={item.icon} aria-hidden="true" />
+            </div>
 
-          <line x1="21" y1="210" x2="93" y2="210" stroke="#CBD5E1" stroke-width="1.5" />
-        </g>
-      </g>
-    </g>
+            <div class="after-glow" aria-hidden="true"></div>
+          </div>
 
-    <!-- PANEL DEL SISTEMA -->
-    <g class="di-dashboard di-fx" filter="url(#di-shadow)">
-      <g transform="translate(258 185)">
-        <rect width="224" height="160" rx="17" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
-
-        <g clip-path="url(#di-dashboard-clip)">
-          <!-- Barra superior -->
-          <rect width="224" height="35" fill="url(#di-panel)" />
-
-          <circle cx="19" cy="17" r="4" fill="#FB7185" />
-          <circle cx="34" cy="17" r="4" fill="#FBBF24" />
-          <circle cx="49" cy="17" r="4" fill="#38BDF8" />
-
-          <rect x="72" y="12" width="86" height="9" rx="4.5" fill="#FFFFFF" opacity=".18" />
-          <rect x="176" y="11" width="29" height="11" rx="5.5" fill="#38BDF8" opacity=".25" />
-
-          <!-- Resumen -->
-          <rect x="16" y="49" width="192" height="19" rx="6" fill="#EFF6FF" />
-          <rect x="24" y="56" width="57" height="5" rx="2.5" fill="#64748B" opacity=".55" />
-          <rect x="174" y="54" width="25" height="8" rx="4" fill="#DBEAFE" />
-
-          <!-- Tabla -->
-          <g transform="translate(18 79)">
-            {cells.map((c) => (
-              c.error ? (
-                <rect
-                  class="di-cell-error"
-                  style={`--cell-delay:${c.delay}s`}
-                  x={c.x}
-                  y={c.y}
-                  width={cellW - 5}
-                  height={cellH - 4}
-                  rx="3"
-                  fill="#FFE4E6"
-                  stroke="#FB7185"
-                  stroke-width="1"
-                />
-              ) : (
-                <rect
-                  x={c.x}
-                  y={c.y}
-                  width={cellW - 5}
-                  height={cellH - 4}
-                  rx="3"
-                  fill="#DBEAFE"
-                />
-              )
-            ))}
-          </g>
-
-          <!-- Barra de progreso -->
-          <rect x="18" y="139" width="188" height="7" rx="3.5" fill="#E2E8F0" />
-          <rect class="di-progress" x="18" y="139" width="128" height="7" rx="3.5" fill="url(#di-accent)" />
-        </g>
-
-        <!-- Borde luminoso -->
-        <rect width="224" height="160" rx="17" fill="none" stroke="#BFDBFE" stroke-opacity=".8" />
-      </g>
-    </g>
-
-    <!-- RELOJ -->
-    <g class="di-clock di-fx" filter="url(#di-soft-shadow)">
-      <circle cx="405" cy="106" r="53" fill="#FFFFFF" />
-      <circle cx="405" cy="106" r="49" fill="none" stroke="#DBEAFE" stroke-width="2" />
-
-      <circle
-        cx="405"
-        cy="106"
-        r="45"
-        fill="none"
-        stroke="url(#di-accent)"
-        stroke-width="5"
-        stroke-dasharray="220 65"
-        stroke-linecap="round"
-        transform="rotate(-90 405 106)"
-      />
-
-      {ticks.map((deg) => (
-        <line
-          x1="405"
-          y1="63"
-          x2="405"
-          y2={deg % 90 === 0 ? 70 : 67}
-          stroke="#64748B"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          transform={`rotate(${deg} 405 106)`}
-        />
+        </article>
       ))}
 
-      <line
-        x1="405"
-        y1="106"
-        x2="405"
-        y2="76"
-        stroke="#2563EB"
-        stroke-width="3.5"
-        stroke-linecap="round"
-        class="di-clock-hand"
-      />
-
-      <line
-        x1="405"
-        y1="106"
-        x2="424"
-        y2="117"
-        stroke="#1E3A8A"
-        stroke-width="4"
-        stroke-linecap="round"
-      />
-
-      <circle cx="405" cy="106" r="5" fill="#1E3A8A" />
-
-      <rect x="373" y="160" width="64" height="21" rx="10.5" fill="#DBEAFE" />
-      <text
-        x="405"
-        y="174"
-        text-anchor="middle"
-        font-size="9"
-        font-weight="700"
-        fill="#1D4ED8"
-        letter-spacing="1"
-      >TIEMPO</text>
-    </g>
-
-    <!-- ALERTA -->
-    <g class="di-alert" transform="translate(487 188)">
-      <circle r="22" fill="#FB7185" opacity=".17" class="di-alert-ring" />
-      <circle r="16" fill="#F43F5E" stroke="#FFFFFF" stroke-width="3" />
-      <path d="M0 -8 V2" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" />
-      <circle cy="7" r="1.7" fill="#FFFFFF" />
-    </g>
-
-    <!-- CONEXIONES ENTRE UNIVERSIDADES -->
-    <path
-      d="M77 415 C145 365 202 450 280 410 S415 363 490 415"
-      fill="none"
-      stroke="url(#di-orbit)"
-      stroke-width="2.5"
-      stroke-dasharray="5 8"
-      class="di-connection"
-    />
-
-    <circle class="di-connection-point" cx="175" cy="411" r="4" fill="#7DD3FC" />
-    <circle class="di-connection-point di-connection-point-two" cx="375" cy="402" r="4" fill="#A78BFA" />
-
-    <!-- NODO UNIVERSITARIO 1 -->
-    <g class="di-node di-node-one di-fx" transform="translate(48 390)" filter="url(#di-soft-shadow)">
-      <rect width="58" height="58" rx="16" fill="#123B78" stroke="#38BDF8" stroke-width="1.5" />
-      <path d="M12 25 L29 14 L46 25" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M16 25 V42 H42 V25" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
-      <path d="M24 42 V31 H34 V42" fill="none" stroke="#7DD3FC" stroke-width="2" />
-    </g>
-
-    <!-- NODO UNIVERSITARIO 2 -->
-    <g class="di-node di-node-two di-fx" transform="translate(251 383)" filter="url(#di-soft-shadow)">
-      <rect width="58" height="58" rx="16" fill="#4338A5" stroke="#A78BFA" stroke-width="1.5" />
-      <path d="M12 25 L29 14 L46 25" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M16 25 V42 H42 V25" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
-      <path d="M24 42 V31 H34 V42" fill="none" stroke="#C4B5FD" stroke-width="2" />
-    </g>
-
-    <!-- NODO UNIVERSITARIO 3 -->
-    <g class="di-node di-node-three di-fx" transform="translate(454 390)" filter="url(#di-soft-shadow)">
-      <rect width="58" height="58" rx="16" fill="#123B78" stroke="#38BDF8" stroke-width="1.5" />
-      <path d="M12 25 L29 14 L46 25" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M16 25 V42 H42 V25" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
-      <path d="M24 42 V31 H34 V42" fill="none" stroke="#7DD3FC" stroke-width="2" />
-    </g>
-
-    <!-- DESTELLOS -->
-    <g class="di-sparkle" fill="#BAE6FD">
-      <path d="M210 65 L214 76 L225 80 L214 84 L210 95 L206 84 L195 80 L206 76Z" />
-      <path d="M495 290 L498 298 L506 301 L498 304 L495 312 L492 304 L484 301 L492 298Z" />
-      <path d="M120 300 L123 307 L130 310 L123 313 L120 320 L117 313 L110 310 L117 307Z" />
-    </g>
-
-    <!-- PEQUEÑOS DESTELLOS DORADOS -->
-    <g class="di-gold-particles di-fx" filter="url(#di-gold-glow)">
-      <circle cx="235" cy="112" r="2" fill="#FDE68A" />
-      <circle cx="345" cy="55" r="2" fill="#FDE68A" />
-      <circle cx="520" cy="365" r="2" fill="#FDE68A" />
-    </g>
-  </svg>
-
-  <!-- ETIQUETA FLOTANTE INFERIOR
-       El centrado va en el contenedor y la flotación en el interior,
-       para que no se pisen entre sí y no se anime el layout. -->
-  <div class="absolute bottom-[3%] left-1/2 z-20 -translate-x-1/2">
-    <div class="di-status-pill flex items-center gap-2.5 rounded-full border border-sky-300/20 bg-[#10264B] px-4 py-2.5 shadow-[0_12px_35px_rgba(0,0,0,.35)]">
-      <span class="relative flex size-2" aria-hidden="true">
-        <span class="di-ping absolute inline-flex size-full rounded-full bg-emerald-400 opacity-60"></span>
-        <span class="relative size-2 rounded-full bg-emerald-400"></span>
-      </span>
-      <span class="whitespace-nowrap text-[10px] font-extrabold tracking-[0.13em] text-sky-100 uppercase">
-        Vista ilustrativa
-      </span>
     </div>
+
+    <!-- CIERRE -->
+    <div class="comparison-ending" data-reveal style="--delay: 180ms">
+
+      <div class="ending-symbol" aria-hidden="true">
+        <Icon name="lucide:sparkles" aria-hidden="true" />
+      </div>
+
+      <div class="ending-text">
+        <span>SPIRA TECH</span>
+        <h3>
+          Innovación para una
+          <strong>gestión académica más eficiente.</strong>
+        </h3>
+      </div>
+
+      <div class="ending-decoration" aria-hidden="true">
+        <Icon name="lucide:graduation-cap" aria-hidden="true" />
+      </div>
+
+    </div>
+
   </div>
-</div>
+</section>
 
 <style>
-  .diploma-scene {
-    isolation: isolate;
-    contain: layout style;
+/* ==========================================
+   1. SECCIÓN GENERAL
+========================================== */
+
+.comparison-section {
+  /* Paleta (ajustada para mejor contraste) */
+  --navy: #0E1E3D;
+  --blue: #0B6EDA;
+  --blue-text: #0A5FC2;      /* azul para texto pequeño sobre fondo claro (≈6:1) */
+  --blue-light: #4F9DD6;
+  --cyan: #22C7D9;
+  --ink: #475569;            /* texto de párrafo sobre fondo claro (≈7.5:1) */
+  --ink-soft: #5B6B82;       /* etiquetas pequeñas sobre blanco (≈5.3:1) */
+  --comparison-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Variables de entrada (cambian según el nivel) */
+  --rv-y: -35px;
+  --rv-filter: blur(4px);
+  --rv-d1: 850ms;
+  --rv-d2: 1000ms;
+  --rv-mul: 1;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 24px 105px;
+  background:
+    radial-gradient(ellipse at 5% 15%, rgba(79,157,214,.13), transparent 35%),
+    radial-gradient(ellipse at 95% 85%, rgba(11,110,218,.10), transparent 35%),
+    linear-gradient(180deg, #F5F9FF 0%, #EDF4FF 55%, #F7FAFF 100%);
+  color: var(--navy);
+}
+
+/* ==========================================
+   2. FONDO DECORATIVO (estático y barato)
+========================================== */
+
+.comparison-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(11,110,218,.12);
+}
+
+.bg-circle-one {
+  width: 420px;
+  height: 420px;
+  top: -240px;
+  left: -190px;
+  box-shadow:
+    0 0 0 35px rgba(11,110,218,.025),
+    0 0 0 75px rgba(11,110,218,.018);
+}
+
+.bg-circle-two {
+  width: 500px;
+  height: 500px;
+  right: -280px;
+  bottom: -260px;
+  box-shadow:
+    0 0 0 35px rgba(11,110,218,.025),
+    0 0 0 75px rgba(11,110,218,.018);
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .22;
+  background-image: radial-gradient(#8DB8E9 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+.bg-wave {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border: 1px solid rgba(79,157,214,.12);
+  border-radius: 42%;
+  transform: rotate(35deg);
+}
+
+.bg-wave-one {
+  top: -460px;
+  right: 8%;
+}
+
+.bg-wave-two {
+  bottom: -490px;
+  left: 5%;
+  transform: rotate(-30deg);
+}
+
+/* ==========================================
+   3. CONTENEDOR
+========================================== */
+
+.comparison-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   4. ENCABEZADO
+========================================== */
+
+.comparison-header {
+  max-width: 850px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 19px;
+  border: 1px solid rgba(11,110,218,.28);
+  border-radius: 50px;
+  background: rgba(255,255,255,.9);
+  color: var(--blue-text);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .13em;
+  box-shadow: 0 5px 20px rgba(14,30,61,.05);
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px rgba(11,110,218,.14);
+}
+
+.comparison-title {
+  margin: 24px 0 16px;
+  color: var(--navy);
+  font-size: clamp(36px, 5vw, 57px);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  font-weight: 900;
+  text-wrap: balance;
+}
+
+.comparison-title span {
+  color: var(--blue);
+}
+
+.comparison-description {
+  max-width: 670px;
+  margin: 0 auto;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 450;
+  text-wrap: balance;
+}
+
+.comparison-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-before {
+  background: #94A3B8;
+  box-shadow: 0 0 0 3px rgba(100,116,139,.16);
+}
+
+.legend-after {
+  background: #0B6EDA;
+  box-shadow: 0 0 0 4px rgba(11,110,218,.16);
+}
+
+.legend-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  font-size: 17px;
+}
+
+/* ==========================================
+   5. LISTA DE COMPARACIONES
+========================================== */
+
+.comparison-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+
+/* ==========================================
+   6. PANELES
+========================================== */
+
+.comparison-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  min-width: 0;
+  min-height: 142px;
+  padding: 25px 27px;
+  border-radius: 23px;
+  overflow: hidden;
+}
+
+/* ANTES: gris pizarra, claramente "apagado" frente al azul del después */
+.before-panel {
+  border: 1px solid rgba(100,116,139,.32);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F6F8FC 100%);
+  box-shadow:
+    0 10px 30px rgba(14,30,61,.07),
+    inset 0 1px 0 #FFFFFF;
+}
+
+.before-panel::before,
+.after-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+}
+
+.before-panel::before {
+  background: #94A3B8;
+}
+
+/* DESPUÉS: azul más profundo en el extremo claro para que el texto blanco se lea bien */
+.after-panel {
+  border: 1px solid rgba(79,157,214,.55);
+  background: linear-gradient(
+    115deg,
+    #0E1E3D 0%,
+    #14509A 46%,
+    #1A6FC4 100%
+  );
+  box-shadow:
+    0 12px 32px rgba(11,110,218,.22),
+    inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+.after-panel::before {
+  background: var(--cyan);
+}
+
+.after-glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  right: -85px;
+  top: -90px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgba(255,255,255,.025),
+    0 0 0 40px rgba(255,255,255,.018);
+  pointer-events: none;
+}
+
+/* ==========================================
+   7. NÚMEROS
+========================================== */
+
+.panel-number {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 65px;
+  width: 65px;
+  height: 65px;
+  border-radius: 19px;
+  background: #DFEAFA;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+
+.success-check {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 47px;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: #2DE0CE;
+  color: #053A60;
+  font-size: 23px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px rgba(32,211,194,.30);
+}
+
+/* ==========================================
+   8. CONTENIDO
+========================================== */
+
+.panel-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.panel-topline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.panel-label {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -.01em;
+}
+
+.panel-category {
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+
+.after-panel .panel-label {
+  color: #FFFFFF;
+}
+
+.after-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #BFE3FF;
+}
+
+.after-category :global(svg) {
+  width: 13px;
+  height: 13px;
+}
+
+.panel-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.after-panel .panel-text {
+  color: #FFFFFF;
+}
+
+/* ==========================================
+   9. ICONOS GRANDES
+========================================== */
+
+.panel-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  border-radius: 19px;
+  font-size: 30px;
+}
+
+.before-icon {
+  background: #DFEAFA;
+  color: #2A5486;
+}
+
+.after-icon {
+  background: rgba(255,255,255,.15);
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,.28);
+}
+
+/* ==========================================
+   10. FLECHAS DE TRANSICIÓN
+========================================== */
+
+.comparison-transition {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.transition-line {
+  width: 1px;
+  height: 13px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(11,110,218,.40),
+    transparent
+  );
+}
+
+.transition-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(11,110,218,.25);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--blue);
+  font-size: 19px;
+  box-shadow:
+    0 5px 18px rgba(14,30,61,.12),
+    0 0 0 5px rgba(255,255,255,.55);
+}
+
+/* Anillo que pulsa (solo PC): se anima con transform y opacity, no con box-shadow */
+.transition-circle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(11,110,218,.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================
+   11. CIERRE
+========================================== */
+
+.comparison-ending {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+  max-width: 850px;
+  margin: 65px auto 0;
+  padding: 27px 35px;
+  overflow: hidden;
+  border: 1px solid rgba(79,157,214,.40);
+  border-radius: 23px;
+  background: linear-gradient(110deg, #0E1E3D, #14509A 55%, #0B6EDA);
+  box-shadow: 0 15px 35px rgba(11,110,218,.20);
+  color: #FFFFFF;
+}
+
+.ending-symbol {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 16px;
+  background: rgba(255,255,255,.14);
+  color: #8FE0FF;
+  font-size: 24px;
+}
+
+.ending-text {
+  position: relative;
+  z-index: 1;
+}
+
+.ending-text > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #BDE9FF;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .2em;
+}
+
+.ending-text h3 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.ending-text strong {
+  color: #A8EEFF;
+  font-weight: 900;
+}
+
+.ending-decoration {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: rgba(255,255,255,.40);
+  font-size: 38px;
+}
+
+.ending-decoration :global(svg) {
+  width: 42px;
+  height: 42px;
+}
+
+/* ==========================================
+   12. ENTRADA AL HACER SCROLL
+   (el nivel define distancia, desenfoque, duración y repetición)
+========================================== */
+
+/* Estado oculto: solo cuando JS ya conoce el nivel */
+.comparison-section.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--rv-y), 0);
+  filter: var(--rv-filter);
+  transition:
+    opacity var(--rv-d1) var(--comparison-ease),
+    transform var(--rv-d2) var(--comparison-ease),
+    filter var(--rv-d1) var(--comparison-ease);
+  transition-delay: calc(var(--delay, 0ms) * var(--rv-mul));
+  will-change: opacity, transform;
+}
+
+.comparison-section.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
+
+/* ───────── NIVEL FULL (PC) ───────── */
+.comparison-section[data-motion="full"] .transition-circle {
+  animation: arrowPulse 2.6s ease-in-out infinite;
+}
+.comparison-section[data-motion="full"] .transition-circle::after {
+  animation: arrowRing 2.6s ease-out infinite;
+}
+
+/* ───────── NIVEL LITE (celulares, tablets, gama media y baja) ─────────
+   Entrada con fundido y deslizamiento corto, sin desenfoque, una sola vez. */
+.comparison-section[data-motion="lite"] {
+  --rv-y: -18px;
+  --rv-filter: none;
+  --rv-d1: 550ms;
+  --rv-d2: 650ms;
+  --rv-mul: 0.5;
+}
+.comparison-section[data-motion="lite"] .transition-circle {
+  animation: arrowPulse 3s ease-in-out infinite;
+}
+
+/* ───────── NIVEL OFF ───────── */
+.comparison-section[data-motion="off"] *,
+.comparison-section[data-motion="off"] *::before,
+.comparison-section[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.comparison-section[data-motion="off"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Las animaciones infinitas se pausan cuando la sección no está en pantalla */
+.comparison-section:not(.is-inview) * {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================
+   13. HOVER (solo con mouse)
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .comparison-panel {
+    transition:
+      transform .35s ease,
+      box-shadow .35s ease,
+      border-color .35s ease;
   }
 
-  /* ───────── BASE (todos los niveles) ───────── */
-
-  /* Resplandores con degradado radial: se ven igual que el blur y casi no cuestan */
-  .di-aura {
-    position: absolute;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: 9999px;
-  }
-  .di-aura-one {
-    width: 75%;
-    height: 70%;
-    left: 3%;
-    top: 13%;
-    background: radial-gradient(circle, rgba(14, 165, 233, 0.26) 0%, transparent 68%);
-  }
-  .di-aura-two {
-    width: 58%;
-    height: 58%;
-    right: -2%;
-    bottom: 3%;
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.26) 0%, transparent 68%);
+  .before-panel:hover {
+    transform: translateY(-4px);
+    border-color: rgba(100,116,139,.5);
+    box-shadow: 0 18px 40px rgba(14,30,61,.11);
   }
 
-  /* Hay animaciones de entrada: el cuerpo de cada elemento ya es visible sin ellas */
-  .di-alert-ring,
-  .di-connection-point,
-  .di-particles circle {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .di-progress {
-    transform-box: fill-box;
-    transform-origin: left center;
-  }
-  .di-document { transform-origin: center; }
-  .di-dashboard { transform-origin: 70% 60%; }
-  .di-clock { transform-origin: 405px 106px; }
-  .di-alert { transform-box: fill-box; transform-origin: center; }
-  .di-orbit { transform-origin: 280px 238px; }
-  .di-clock-hand { transform-origin: 405px 106px; }
-
-  /* ───────── NIVEL FULL (PC): escena completa ───────── */
-
-  .diploma-scene[data-motion="full"] {
-    perspective: 1100px;
+  .after-panel:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 45px rgba(11,110,218,.28),
+      inset 0 1px 0 rgba(255,255,255,.35);
   }
 
-  .diploma-scene[data-motion="full"] .di-aura {
-    will-change: transform, opacity;
-  }
-  .diploma-scene[data-motion="full"] .di-aura-one {
-    animation: di-aura-breathe 7s ease-in-out infinite alternate;
-  }
-  .diploma-scene[data-motion="full"] .di-aura-two {
-    animation: di-aura-breathe 9s ease-in-out infinite alternate-reverse;
+  .panel-icon {
+    transition: transform .4s ease;
   }
 
-  .diploma-scene[data-motion="full"] .di-document {
-    animation:
-      di-enter-document 1.1s cubic-bezier(.16, 1, .3, 1) both,
-      di-float-document 6s 1.1s ease-in-out infinite;
+  .comparison-panel:hover .panel-icon {
+    transform: scale(1.08) rotate(-4deg);
   }
-  .diploma-scene[data-motion="full"] .di-dashboard {
-    animation:
-      di-enter-dashboard 1.2s .15s cubic-bezier(.16, 1, .3, 1) both,
-      di-float-dashboard 5s 1.35s ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-clock {
-    animation:
-      di-enter-clock 1s .35s cubic-bezier(.16, 1, .3, 1) both,
-      di-float-clock 5.5s 1.35s ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-alert {
-    animation: di-enter-alert .7s .8s cubic-bezier(.16, 1, .3, 1) both;
-  }
-  .diploma-scene[data-motion="full"] .di-alert-ring {
-    animation: di-ring 2.4s 1.5s ease-out infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-orbit {
-    animation: di-rotate 65s linear infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-network {
-    animation: di-network-glow 5s ease-in-out infinite alternate;
-  }
-  .diploma-scene[data-motion="full"] .di-particles circle {
-    animation: di-particle 3s ease-in-out infinite alternate;
-  }
-  .diploma-scene[data-motion="full"] .di-particles circle:nth-child(even) {
-    animation-delay: -1.5s;
-  }
-  .diploma-scene[data-motion="full"] .di-gold-particles {
-    animation: di-gold-twinkle 3.5s ease-in-out infinite alternate;
-  }
-  .diploma-scene[data-motion="full"] .di-cell-error {
-    animation: di-cell-blink 2.5s var(--cell-delay) ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-progress {
-    animation: di-progress 2.5s 1s ease-in-out infinite alternate;
-  }
-  .diploma-scene[data-motion="full"] .di-clock-hand {
-    animation: di-clock-turn 12s linear infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-connection {
-    animation: di-flow 3s linear infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-connection-point {
-    animation: di-point-pulse 2.5s ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-connection-point-two {
-    animation-delay: -1.2s;
-  }
-  .diploma-scene[data-motion="full"] .di-node {
-    animation:
-      di-node-enter .8s cubic-bezier(.16, 1, .3, 1) both,
-      di-node-float 4s ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-node-one   { animation-delay: .1s, 1s; }
-  .diploma-scene[data-motion="full"] .di-node-two   { animation-delay: .2s, 1.2s; }
-  .diploma-scene[data-motion="full"] .di-node-three { animation-delay: .4s, 1.4s; }
-  .diploma-scene[data-motion="full"] .di-sparkle {
-    animation: di-sparkle 3s ease-in-out infinite alternate;
+}
+
+/* ==========================================
+   14. KEYFRAMES (solo transform y opacity)
+========================================== */
+
+@keyframes arrowPulse {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 4px 0; }
+}
+
+@keyframes arrowPulseDown {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 3px; }
+}
+
+@keyframes arrowRing {
+  0%   { opacity: .7; transform: scale(.9); }
+  70%, 100% { opacity: 0; transform: scale(1.45); }
+}
+
+/* ==========================================
+   15. TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+  .comparison-section {
+    padding: 90px 22px;
   }
 
-  .diploma-scene[data-motion="full"] .di-status-pill {
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    animation: di-status-float 4.5s ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="full"] .di-ping {
-    animation: di-ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+  .comparison-row {
+    grid-template-columns: minmax(0, 1fr) 45px minmax(0, 1fr);
   }
 
-  /* ───────── NIVEL LITE (celulares, tablets, gama media y baja) ─────────
-     Se conserva toda la escena y su entrada. Se quita lo caro:
-     sombras y brillos SVG, blur, órbita, partículas individuales, camino animado. */
-
-  .diploma-scene[data-motion="lite"] .di-document {
-    animation:
-      di-enter-document .7s cubic-bezier(.16, 1, .3, 1) both,
-      di-float-document 7s .7s ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="lite"] .di-dashboard {
-    animation:
-      di-enter-dashboard .8s .1s cubic-bezier(.16, 1, .3, 1) both,
-      di-float-dashboard 6s .9s ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="lite"] .di-clock {
-    animation:
-      di-enter-clock .7s .2s cubic-bezier(.16, 1, .3, 1) both,
-      di-float-clock 6.5s .9s ease-in-out infinite;
-  }
-  .diploma-scene[data-motion="lite"] .di-alert {
-    animation: di-enter-alert .6s .5s cubic-bezier(.16, 1, .3, 1) both;
-  }
-  .diploma-scene[data-motion="lite"] .di-alert-ring {
-    animation: di-ring 2.6s 1.1s ease-out infinite;
-  }
-  .diploma-scene[data-motion="lite"] .di-clock-hand {
-    animation: di-clock-turn 12s linear infinite;
-  }
-  .diploma-scene[data-motion="lite"] .di-progress {
-    animation: di-progress 2.5s 1s ease-in-out infinite alternate;
-  }
-  /* Un solo parpadeo por grupo en lugar de uno por elemento */
-  .diploma-scene[data-motion="lite"] .di-particles {
-    animation: di-sparkle 4s ease-in-out infinite alternate;
-  }
-  .diploma-scene[data-motion="lite"] .di-sparkle {
-    animation: di-sparkle 3.5s ease-in-out infinite alternate;
-  }
-  .diploma-scene[data-motion="lite"] .di-node {
-    animation: di-node-enter .6s cubic-bezier(.16, 1, .3, 1) both;
-  }
-  .diploma-scene[data-motion="lite"] .di-node-one   { animation-delay: .1s; }
-  .diploma-scene[data-motion="lite"] .di-node-two   { animation-delay: .2s; }
-  .diploma-scene[data-motion="lite"] .di-node-three { animation-delay: .3s; }
-  .diploma-scene[data-motion="lite"] .di-status-pill {
-    animation: di-status-float 5s ease-in-out infinite;
+  .comparison-panel {
+    gap: 13px;
+    padding: 22px 17px;
   }
 
-  /* Lo caro desaparece fuera de PC */
-  .diploma-scene:not([data-motion="full"]) .di-fx { filter: none; }
-  .diploma-scene:not([data-motion="full"]) .di-ping { display: none; }
+  .panel-number {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    font-size: 17px;
+  }
 
-  /* ───────── NIVEL OFF ───────── */
-  .diploma-scene[data-motion="off"] *,
-  .diploma-scene[data-motion="off"] *::before,
-  .diploma-scene[data-motion="off"] *::after {
+  .success-check {
+    flex-basis: 39px;
+    width: 39px;
+    height: 39px;
+  }
+
+  .panel-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
+  .panel-category {
+    font-size: 10px;
+  }
+
+  .panel-text {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   16. MÓVILES
+========================================== */
+
+@media (max-width: 650px) {
+  .comparison-section {
+    padding: 75px 17px;
+  }
+
+  .comparison-header {
+    margin-bottom: 38px;
+  }
+
+  .comparison-title {
+    font-size: clamp(34px, 9vw, 43px);
+    margin-top: 21px;
+  }
+
+  .comparison-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .comparison-legend {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .legend-item {
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .comparison-list {
+    gap: 24px;
+  }
+
+  .comparison-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .comparison-panel {
+    min-height: 125px;
+    padding: 20px 17px;
+    gap: 12px;
+    border-radius: 19px;
+  }
+
+  .panel-number {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  .success-check {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .panel-icon {
+    flex-basis: 43px;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    font-size: 22px;
+  }
+
+  .panel-topline {
+    gap: 5px 10px;
+    margin-bottom: 7px;
+  }
+
+  .panel-label {
+    font-size: 12px;
+  }
+
+  .panel-category {
+    font-size: 10px;
+  }
+
+  .panel-text {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .comparison-transition {
+    flex-direction: row;
+    height: 45px;
+    gap: 7px;
+  }
+
+  .transition-line {
+    width: 18px;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(11,110,218,.45),
+      transparent
+    );
+  }
+
+  .transition-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    rotate: 90deg;
+  }
+
+  /* En móvil la flecha apunta hacia abajo y empuja hacia el "después" */
+  .comparison-section:not([data-motion="off"]) .transition-circle {
+    animation: arrowPulseDown 3s ease-in-out infinite;
+  }
+  .comparison-section[data-motion="full"] .transition-circle::after {
+    animation: none;
+  }
+
+  .comparison-ending {
+    margin-top: 45px;
+    padding: 23px 18px;
+    gap: 14px;
+    border-radius: 19px;
+  }
+
+  .ending-symbol {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .ending-text > span {
+    font-size: 10px;
+  }
+
+  .ending-text h3 {
+    font-size: 15px;
+  }
+
+  .ending-decoration {
+    display: none;
+  }
+}
+
+/* ==========================================
+   17. MÓVILES PEQUEÑOS
+========================================== */
+
+@media (max-width: 380px) {
+  .comparison-section {
+    padding-inline: 12px;
+  }
+
+  .comparison-panel {
+    gap: 9px;
+    padding: 17px 12px;
+  }
+
+  .panel-number {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .success-check {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .panel-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .panel-label {
+    font-size: 11px;
+  }
+
+  .panel-text {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   18. ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-section *,
+  .comparison-section *::before,
+  .comparison-section *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 
-  /* ───────── PAUSA FUERA DE PANTALLA ───────── */
-  .diploma-scene:not(.is-inview) * {
-    animation-play-state: paused !important;
+  .comparison-section.motion-ready [data-reveal],
+  .comparison-section.motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    will-change: auto;
   }
-
-  /* ───────── KEYFRAMES (solo transform, translate, scale y opacity) ───────── */
-
-  /* Entradas */
-  @keyframes di-enter-document {
-    from {
-      opacity: 0;
-      transform: translate3d(-35px, 30px, 0) rotate(-9deg) scale(.88);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) rotate(0) scale(1);
-    }
-  }
-
-  @keyframes di-enter-dashboard {
-    from {
-      opacity: 0;
-      transform: translate3d(45px, 25px, 0) rotateY(-16deg) scale(.85);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) rotateY(0) scale(1);
-    }
-  }
-
-  @keyframes di-enter-clock {
-    from {
-      opacity: 0;
-      transform: translateY(-30px) scale(.65) rotate(-25deg);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1) rotate(0);
-    }
-  }
-
-  @keyframes di-enter-alert {
-    from { opacity: 0; transform: scale(.2); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-
-  @keyframes di-node-enter {
-    from { opacity: 0; transform: translateY(18px) scale(.75); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  /* Flotación: usa "translate" para no interferir con las entradas */
-  @keyframes di-float-document {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -9px; }
-  }
-  @keyframes di-float-dashboard {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -11px; }
-  }
-  @keyframes di-float-clock {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -7px; }
-  }
-  @keyframes di-node-float {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -6px; }
-  }
-
-  /* Antes animaba margin-bottom (provoca recálculo de layout); ahora solo transform */
-  @keyframes di-status-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-  }
-
-  /* Efectos */
-  @keyframes di-ring {
-    0%   { opacity: .7; transform: scale(.8); }
-    100% { opacity: 0;  transform: scale(2.2); }
-  }
-  @keyframes di-rotate {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes di-particle {
-    from { opacity: .3; translate: 0 0; }
-    to   { opacity: 1;  translate: 0 -9px; }
-  }
-  @keyframes di-cell-blink {
-    0%, 100% { opacity: .55; }
-    50% { opacity: 1; }
-  }
-  @keyframes di-progress {
-    from { transform: scaleX(.7); }
-    to   { transform: scaleX(1); }
-  }
-  @keyframes di-clock-turn {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes di-flow {
-    to { stroke-dashoffset: -52; }
-  }
-  /* Antes animaba el radio "r" (repinta geometría); ahora usa scale */
-  @keyframes di-point-pulse {
-    0%, 100% { opacity: .4; transform: scale(.75); }
-    50%      { opacity: 1;  transform: scale(1.25); }
-  }
-  @keyframes di-sparkle {
-    from { opacity: .25; }
-    to   { opacity: .95; }
-  }
-  @keyframes di-aura-breathe {
-    from { opacity: .55; scale: .92; }
-    to   { opacity: 1;   scale: 1.08; }
-  }
-  @keyframes di-network-glow {
-    from { opacity: .4; }
-    to   { opacity: .9; }
-  }
-  @keyframes di-gold-twinkle {
-    from { opacity: .25; }
-    to   { opacity: .95; }
-  }
-  @keyframes di-ping {
-    75%, 100% { transform: scale(2); opacity: 0; }
-  }
-
-  /* ───────── ACCESIBILIDAD ───────── */
-  @media (prefers-reduced-motion: reduce) {
-    .diploma-scene *,
-    .diploma-scene *::before,
-    .diploma-scene *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-    .di-ping { display: none; }
-  }
-
-  /* ───────── MÓVILES ───────── */
-  @media (max-width: 640px) {
-    .di-status-pill {
-      padding: 8px 12px;
-    }
-  }
+}
 </style>
 
 <script>
@@ -805,31 +1194,57 @@ const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
     requestAnimationFrame(tick);
   }
 
-  function initDiplomaScene() {
-    const scenes = document.querySelectorAll<HTMLElement>('.diploma-scene');
+  function initComparisonAnimations() {
+    const sections = document.querySelectorAll<HTMLElement>('[data-comparison]');
 
-    scenes.forEach((scene) => {
-      if (scene.dataset.motionInitialized === 'true') return;
-      scene.dataset.motionInitialized = 'true';
+    sections.forEach((section) => {
+      if (section.dataset.initialized === 'true') return;
+      section.dataset.initialized = 'true';
 
       const level = resolveLevel();
-      scene.dataset.motion = level;
-      if (level === 'off') return;
+      section.dataset.motion = level;
 
-      // Las animaciones solo corren mientras la escena está visible
-      if ('IntersectionObserver' in window) {
-        const presence = new IntersectionObserver(
-          ([entry]) => scene.classList.toggle('is-inview', entry.isIntersecting),
-          { rootMargin: '100px 0px' }
-        );
-        presence.observe(scene);
+      const items = section.querySelectorAll<HTMLElement>('[data-reveal]');
+
+      // Sin movimiento o navegador antiguo: todo visible y estático
+      if (level === 'off' || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
       }
+
+      section.classList.add('motion-ready');
+
+      // Las animaciones infinitas solo corren mientras la sección es visible
+      const presence = new IntersectionObserver(
+        ([entry]) => section.classList.toggle('is-inview', entry.isIntersecting),
+        { rootMargin: '200px 0px' }
+      );
+      presence.observe(section);
+
+      // En PC la entrada se repite al volver a pasar; en lite ocurre una sola vez
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement;
+            const replay = section.dataset.motion === 'full';
+
+            if (entry.isIntersecting) {
+              el.classList.add('is-visible');
+              if (!replay) reveal.unobserve(el);
+            } else if (replay) {
+              el.classList.remove('is-visible');
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -35px 0px' }
+      );
+      items.forEach((el) => reveal.observe(el));
 
       // Red de seguridad: si un "PC" va lento, baja a lite automáticamente
       if (level === 'full') {
         const probe = () =>
           measureFrames((avg) => {
-            if (avg > 30) scene.dataset.motion = 'lite';
+            if (avg > 30) section.dataset.motion = 'lite';
           });
 
         if (document.readyState === 'complete') probe();
@@ -838,6 +1253,6 @@ const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
     });
   }
 
-  initDiplomaScene();
-  document.addEventListener('astro:page-load', initDiplomaScene);
+  initComparisonAnimations();
+  document.addEventListener('astro:page-load', initComparisonAnimations);
 </script>
