@@ -4,30 +4,34 @@ import { site } from '../data/site';
 
 const howWeWork = site.howWeWork;
 
-// Mantenemos tus iconos e imágenes intactos
+// Ruta base para GitHub Pages (siempre termina en "/")
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const img = (file: string) => `${base}images/${file}`;
+
+// Mantenemos tus iconos e imágenes
 const visualConfig = [
   {
     icon: "lucide:monitor-play",
     accent: "blue",
-    image: "/images/01-gestion-academica.png",
+    image: img("01-gestion-academica.png"),
     imageAlt: "Gestión académica universitaria con SpiraGrados"
   },
   {
     icon: "lucide:file-check-2",
     accent: "indigo",
-    image: "/images/02-diploma-y-graduacion.png",
+    image: img("02-diploma-y-graduacion.png"),
     imageAlt: "Diplomas y graduación universitaria"
   },
   {
     icon: "lucide:graduation-cap",
     accent: "sky",
-    image: "/images/03-verificacion-digital.png",
+    image: img("03-verificacion-digital.png"),
     imageAlt: "Verificación digital de documentos académicos"
   },
   {
     icon: "lucide:headset",
     accent: "violet",
-    image: "/images/04-soporte-universitario.png",
+    image: img("04-soporte-universitario.png"),
     imageAlt: "Acompañamiento y soporte universitario"
   }
 ];
@@ -39,7 +43,12 @@ const steps = howWeWork.steps.map((step, index) => ({
 }));
 ---
 
-<section id={howWeWork.id} class="how-section" data-how-section>
+<section
+  id={howWeWork.id}
+  class="how-section"
+  data-how-section
+  aria-labelledby="how-titulo"
+>
 
   <div class="how-background" aria-hidden="true">
     <div class="ambient-grid"></div>
@@ -54,22 +63,22 @@ const steps = howWeWork.steps.map((step, index) => ({
     <header class="how-header" data-reveal>
 
       <div class="section-eyebrow">
-        <span class="eyebrow-indicator">
+        <span class="eyebrow-indicator" aria-hidden="true">
           <span></span>
         </span>
         CÓMO TRABAJAMOS CON SU UNIVERSIDAD
       </div>
 
-      <h2 class="how-title">
+      <h2 id="how-titulo" class="how-title">
         Estamos a su lado
         <span class="heading-gradient">
           en cada etapa del proceso
         </span>
       </h2>
 
-      <div class="heading-decoration">
+      <div class="heading-decoration" aria-hidden="true">
         <span></span>
-        <Icon name="lucide:landmark" />
+        <Icon name="lucide:landmark" aria-hidden="true" />
         <span></span>
       </div>
 
@@ -89,12 +98,13 @@ const steps = howWeWork.steps.map((step, index) => ({
           <article
             class={`process-card process-${step.accent}`}
             style={`--card-delay: ${index * 140}ms`}
+            aria-labelledby={`how-step-${index + 1}`}
             data-reveal
           >
 
             <div class="step-header">
 
-              <div class="step-number">
+              <div class="step-number" aria-hidden="true">
                 <span>{step.number}</span>
                 <div class="number-ring"></div>
               </div>
@@ -107,28 +117,27 @@ const steps = howWeWork.steps.map((step, index) => ({
 
             <div class="card-inner">
 
-              <div class="card-glow"></div>
+              <div class="card-glow" aria-hidden="true"></div>
 
               <div class="process-image">
 
                 <img
                   src={step.image}
                   alt={step.imageAlt}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchpriority={index === 0 ? "high" : "auto"}
+                  loading="lazy"
                   decoding="async"
                   width="800"
                   height="500"
                 />
 
-                <div class="image-overlay"></div>
+                <div class="image-overlay" aria-hidden="true"></div>
 
-                <div class="image-tag">
+                <div class="image-tag" aria-hidden="true">
                   <span class="image-tag-dot"></span>
                   SPIRAGRADOS
                 </div>
 
-                <div class="image-counter">
+                <div class="image-counter" aria-hidden="true">
                   {step.number} / 04
                 </div>
 
@@ -136,12 +145,12 @@ const steps = howWeWork.steps.map((step, index) => ({
 
               <div class="card-content">
 
-                <div class="icon-container">
-                  <Icon name={step.icon} />
+                <div class="icon-container" aria-hidden="true">
+                  <Icon name={step.icon} aria-hidden="true" />
                   <div class="icon-halo"></div>
                 </div>
 
-                <h3 class="step-title">
+                <h3 id={`how-step-${index + 1}`} class="step-title">
                   {step.title}
                 </h3>
 
@@ -149,7 +158,7 @@ const steps = howWeWork.steps.map((step, index) => ({
                   {step.text}
                 </p>
 
-                <div class="card-footer">
+                <div class="card-footer" aria-hidden="true">
 
                   <div class="card-divider"></div>
 
@@ -159,7 +168,7 @@ const steps = howWeWork.steps.map((step, index) => ({
                     </span>
 
                     <div class="card-arrow">
-                      <Icon name="lucide:arrow-up-right" />
+                      <Icon name="lucide:arrow-up-right" aria-hidden="true" />
                     </div>
                   </div>
 
@@ -167,7 +176,7 @@ const steps = howWeWork.steps.map((step, index) => ({
 
               </div>
 
-              <div class="card-top-line"></div>
+              <div class="card-top-line" aria-hidden="true"></div>
 
             </div>
 
@@ -180,13 +189,13 @@ const steps = howWeWork.steps.map((step, index) => ({
 
     <div class="trust-panel" data-reveal>
 
-      <div class="trust-background"></div>
-      <div class="trust-orb"></div>
+      <div class="trust-background" aria-hidden="true"></div>
+      <div class="trust-orb" aria-hidden="true"></div>
 
       <div class="trust-content">
 
-        <div class="trust-icon">
-          <Icon name="lucide:handshake" />
+        <div class="trust-icon" aria-hidden="true">
+          <Icon name="lucide:handshake" aria-hidden="true" />
         </div>
 
         <div class="trust-text">
@@ -210,7 +219,7 @@ const steps = howWeWork.steps.map((step, index) => ({
           class="trust-button"
         >
           Solicitar demostración gratuita
-          <Icon name="lucide:arrow-right" />
+          <Icon name="lucide:arrow-right" aria-hidden="true" />
         </a>
 
       </div>
@@ -220,17 +229,17 @@ const steps = howWeWork.steps.map((step, index) => ({
     <div class="bottom-message" data-reveal>
 
       <div class="bottom-item">
-        <Icon name="lucide:shield-check" />
+        <Icon name="lucide:shield-check" aria-hidden="true" />
         <span>Gestión segura</span>
       </div>
 
       <div class="bottom-item">
-        <Icon name="lucide:users" />
+        <Icon name="lucide:users" aria-hidden="true" />
         <span>Acompañamiento cercano</span>
       </div>
 
       <div class="bottom-item">
-        <Icon name="lucide:graduation-cap" />
+        <Icon name="lucide:graduation-cap" aria-hidden="true" />
         <span>Experiencia académica</span>
       </div>
 
@@ -280,39 +289,44 @@ const steps = howWeWork.steps.map((step, index) => ({
   mask-image: linear-gradient(to bottom, black, transparent 95%);
 }
 
+/* Luces: degradado radial (sin blur pesado) */
 .ambient-light {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
   pointer-events: none;
-  animation: ambientFloat 17s ease-in-out infinite alternate;
 }
 
 .light-one {
-  width: 480px;
-  height: 480px;
-  top: -180px;
-  left: -150px;
-  background: rgba(37,99,235,.22);
+  width: 560px;
+  height: 560px;
+  top: -220px;
+  left: -190px;
+  background: radial-gradient(circle, rgba(37,99,235,.3), transparent 68%);
 }
 
 .light-two {
-  width: 420px;
-  height: 420px;
+  width: 500px;
+  height: 500px;
   top: 25%;
-  right: -180px;
-  background: rgba(99,72,255,.18);
-  animation-delay: -5s;
+  right: -220px;
+  background: radial-gradient(circle, rgba(99,72,255,.26), transparent 68%);
 }
 
 .light-three {
-  width: 380px;
-  height: 380px;
-  bottom: -170px;
+  width: 460px;
+  height: 460px;
+  bottom: -210px;
   left: 35%;
-  background: rgba(14,165,233,.15);
-  animation-delay: -9s;
+  background: radial-gradient(circle, rgba(14,165,233,.22), transparent 68%);
 }
+
+/* Flotación de luces: solo PC y solo si la sección se ve */
+.how-section[data-motion="full"] .ambient-light {
+  animation: ambientFloat 17s ease-in-out infinite alternate;
+}
+.how-section[data-motion="full"] .light-two { animation-delay: -5s; }
+.how-section[data-motion="full"] .light-three { animation-delay: -9s; }
+.how-section:not(.is-live) .ambient-light { animation-play-state: paused; }
 
 .background-line {
   position: absolute;
@@ -321,13 +335,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   width: 75%;
   height: 1px;
   transform: translateX(-50%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #3185ff,
-    #8065ff,
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, #3185ff, #8065ff, transparent);
 }
 
 @keyframes ambientFloat {
@@ -351,13 +359,16 @@ const steps = howWeWork.steps.map((step, index) => ({
   align-items: center;
   gap: 12px;
   padding: 11px 19px;
-  border: 1px solid rgba(96,165,250,.27);
+  border: 1px solid rgba(96,165,250,.32);
   border-radius: 999px;
-  background: rgba(49,133,255,.09);
-  color: #91c4ff;
-  font-size: 10px;
+  background: rgba(20,45,90,.75);
+  color: #a9d2ff;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: .13em;
+}
+
+.how-section[data-motion="full"] .section-eyebrow {
   backdrop-filter: blur(15px);
 }
 
@@ -367,7 +378,6 @@ const steps = howWeWork.steps.map((step, index) => ({
   height: 8px;
   border-radius: 50%;
   background: #52a5ff;
-  box-shadow: 0 0 12px #3185ff;
 }
 
 .eyebrow-indicator span {
@@ -375,8 +385,13 @@ const steps = howWeWork.steps.map((step, index) => ({
   inset: -5px;
   border: 1px solid rgba(82,165,255,.55);
   border-radius: 50%;
+  opacity: 0;
+}
+
+.how-section[data-motion="full"] .eyebrow-indicator span {
   animation: indicatorPulse 2s ease-out infinite;
 }
+.how-section:not(.is-live) .eyebrow-indicator span { animation-play-state: paused; }
 
 @keyframes indicatorPulse {
   0% { transform: scale(.7); opacity: .9; }
@@ -396,23 +411,10 @@ const steps = howWeWork.steps.map((step, index) => ({
 .heading-gradient {
   display: block;
   margin-top: 9px;
-  background: linear-gradient(
-    100deg,
-    #61b3ff,
-    #80a6ff 48%,
-    #b19aff
-  );
+  background: linear-gradient(100deg, #61b3ff, #80a6ff 48%, #b19aff);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-}
-
-.how-description {
-  max-width: 760px;
-  margin: 23px auto 0;
-  color: #a8b8cf;
-  font-size: 16px;
-  line-height: 1.9;
 }
 
 .heading-decoration {
@@ -424,10 +426,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   color: #86bfff;
 }
 
-.heading-decoration svg {
-  width: 22px;
-  height: 22px;
-}
+.heading-decoration svg { width: 22px; height: 22px; }
 
 .heading-decoration span {
   width: 55px;
@@ -443,9 +442,7 @@ const steps = howWeWork.steps.map((step, index) => ({
    LÍNEA DEL PROCESO
 ========================================== */
 
-.process-wrapper {
-  position: relative;
-}
+.process-wrapper { position: relative; }
 
 .timeline-track {
   position: absolute;
@@ -456,42 +453,46 @@ const steps = howWeWork.steps.map((step, index) => ({
   height: 2px;
   overflow: hidden;
   border-radius: 10px;
-  background: rgba(125,160,207,.16);
+  background: rgba(125,160,207,.2);
 }
 
+/* La barra crece con transform (barato) y no con width */
 .timeline-progress {
-  width: 0;
+  width: 100%;
   height: 100%;
   border-radius: 10px;
   background: linear-gradient(90deg,#3185ff,#52b7ff,#8c75ff);
-  box-shadow: 0 0 14px rgba(49,133,255,.65);
-  transition: width 2s cubic-bezier(.16,1,.3,1);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
-.how-section.is-active .timeline-progress {
-  width: 100%;
-}
+.how-section.is-active .timeline-progress { transform: scaleX(1); }
 
+.how-section[data-motion="lite"] .timeline-progress { transition: transform .9s ease-out; }
+.how-section[data-motion="full"] .timeline-progress { transition: transform 2s cubic-bezier(.16,1,.3,1); }
+
+/* Destello viajero: solo PC */
 .timeline-pulse {
+  display: none;
   position: absolute;
   top: -3px;
-  left: -30px;
-  width: 35px;
+  left: 0;
+  width: 40px;
   height: 8px;
   border-radius: 50%;
-  background: #a8d8ff;
-  filter: blur(5px);
+  background: radial-gradient(ellipse, rgba(168,216,255,.95), transparent 70%);
   opacity: 0;
 }
 
-.how-section.is-active .timeline-pulse {
+.how-section[data-motion="full"] .timeline-pulse { display: block; }
+.how-section[data-motion="full"].is-active .timeline-pulse {
   animation: timelineTravel 2.1s ease-out forwards;
 }
 
 @keyframes timelineTravel {
-  0% { left: 0; opacity: 0; }
+  0% { transform: translateX(0); opacity: 0; }
   10% { opacity: 1; }
-  100% { left: 100%; opacity: 0; }
+  100% { transform: translateX(calc(var(--track-w, 900px))); opacity: 0; }
 }
 
 /* ==========================================
@@ -506,9 +507,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   gap: 23px;
 }
 
-.process-card {
-  min-width: 0;
-}
+.process-card { min-width: 0; }
 
 /* ==========================================
    NÚMEROS
@@ -530,23 +529,19 @@ const steps = howWeWork.steps.map((step, index) => ({
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(96,165,250,.34);
+  border: 1px solid rgba(96,165,250,.4);
   border-radius: 50%;
   background: linear-gradient(145deg,#173965,#102342);
-  color: #b7d8ff;
+  color: #c3e0ff;
   box-shadow:
     0 0 0 7px #071329,
-    0 0 0 8px rgba(96,165,250,.15),
-    0 10px 30px rgba(0,0,0,.24);
+    0 0 0 8px rgba(96,165,250,.15);
   font-size: 20px;
   font-weight: 900;
-  transition: all .45s ease;
+  transition: transform .4s ease, border-color .4s ease;
 }
 
-.step-number span {
-  position: relative;
-  z-index: 2;
-}
+.step-number span { position: relative; z-index: 2; }
 
 .number-ring {
   position: absolute;
@@ -555,12 +550,12 @@ const steps = howWeWork.steps.map((step, index) => ({
   border-radius: 50%;
   opacity: 0;
   transform: scale(.8);
-  transition: all .4s ease;
+  transition: opacity .4s ease, transform .4s ease;
 }
 
 .step-caption {
-  color: #8fa5c2;
-  font-size: 9px;
+  color: #b4c5dc;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: .12em;
 }
@@ -575,16 +570,13 @@ const steps = howWeWork.steps.map((step, index) => ({
   min-height: 575px;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(130,165,211,.19);
+  border: 1px solid rgba(130,165,211,.22);
   border-radius: 25px;
   background: linear-gradient(145deg,#142a49 0%,#0e2039 100%);
-  box-shadow:
-    0 18px 45px rgba(0,0,0,.22),
-    inset 0 1px 0 rgba(255,255,255,.035);
+  box-shadow: 0 18px 45px rgba(0,0,0,.22);
   transition:
     transform .5s cubic-bezier(.16,1,.3,1),
-    border-color .4s ease,
-    box-shadow .5s ease;
+    border-color .4s ease;
 }
 
 /* ==========================================
@@ -606,7 +598,6 @@ const steps = howWeWork.steps.map((step, index) => ({
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 1;
   transition: transform .8s cubic-bezier(.16,1,.3,1);
 }
 
@@ -615,8 +606,8 @@ const steps = howWeWork.steps.map((step, index) => ({
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(5,18,39,.75) 0%,
-    rgba(5,18,39,.12) 48%,
+    rgba(5,18,39,.82) 0%,
+    rgba(5,18,39,.15) 52%,
     transparent 100%
   );
   pointer-events: none;
@@ -630,7 +621,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   align-items: center;
   gap: 8px;
   color: #fff;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: .14em;
 }
@@ -640,7 +631,6 @@ const steps = howWeWork.steps.map((step, index) => ({
   height: 7px;
   border-radius: 50%;
   background: #65b6ff;
-  box-shadow: 0 0 10px #65b6ff;
 }
 
 .image-counter {
@@ -648,14 +638,15 @@ const steps = howWeWork.steps.map((step, index) => ({
   right: 14px;
   bottom: 13px;
   padding: 6px 9px;
-  border: 1px solid rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.25);
   border-radius: 7px;
-  background: rgba(8,25,50,.48);
+  background: rgba(8,25,50,.75);
   color: white;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  backdrop-filter: blur(8px);
 }
+
+.how-section[data-motion="full"] .image-counter { backdrop-filter: blur(8px); }
 
 /* ==========================================
    DETALLES DECORATIVOS
@@ -663,15 +654,14 @@ const steps = howWeWork.steps.map((step, index) => ({
 
 .card-glow {
   position: absolute;
-  top: 120px;
-  right: -100px;
-  width: 220px;
-  height: 220px;
+  top: 100px;
+  right: -110px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
-  background: rgba(49,133,255,.15);
-  filter: blur(65px);
+  background: radial-gradient(circle, rgba(49,133,255,.3), transparent 68%);
   opacity: .55;
-  transition: all .6s ease;
+  transition: opacity .6s ease, transform .6s ease;
   pointer-events: none;
 }
 
@@ -681,12 +671,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   left: 12%;
   width: 76%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(91,166,255,.6),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(91,166,255,.6), transparent);
   pointer-events: none;
 }
 
@@ -712,16 +697,11 @@ const steps = howWeWork.steps.map((step, index) => ({
   align-items: center;
   justify-content: center;
   margin-bottom: 23px;
-  border: 1px solid rgba(96,165,250,.28);
+  border: 1px solid rgba(96,165,250,.32);
   border-radius: 17px;
-  background: linear-gradient(
-    145deg,
-    rgba(37,99,235,.29),
-    rgba(30,64,175,.14)
-  );
-  color: #8dc6ff;
-  box-shadow: 0 8px 24px rgba(0,0,0,.16);
-  transition: transform .45s ease, box-shadow .45s ease;
+  background: linear-gradient(145deg, rgba(37,99,235,.32), rgba(30,64,175,.18));
+  color: #9bd0ff;
+  transition: transform .45s ease;
 }
 
 .icon-container svg {
@@ -737,79 +717,40 @@ const steps = howWeWork.steps.map((step, index) => ({
   border: 1px solid rgba(96,165,250,.16);
   border-radius: 22px;
   opacity: .7;
-  transition: all .5s ease;
+  transition: opacity .5s ease, transform .5s ease;
 }
 
 /* COLORES DE CADA ETAPA */
 
-.process-indigo .step-number {
-  border-color: rgba(129,140,248,.38);
-  color: #c2c5ff;
-}
+.process-indigo .step-number { border-color: rgba(129,140,248,.45); color: #cdd0ff; }
+.process-sky .step-number { border-color: rgba(56,189,248,.45); color: #b5e8ff; }
+.process-violet .step-number { border-color: rgba(167,139,250,.45); color: #ddd0ff; }
 
-.process-sky .step-number {
-  border-color: rgba(56,189,248,.38);
-  color: #a5e3ff;
-}
-
-.process-violet .step-number {
-  border-color: rgba(167,139,250,.38);
-  color: #d5c3ff;
-}
-
-.process-indigo .card-glow {
-  background: rgba(99,102,241,.20);
-}
-
-.process-sky .card-glow {
-  background: rgba(14,165,233,.19);
-}
-
-.process-violet .card-glow {
-  background: rgba(139,92,246,.20);
-}
+.process-indigo .card-glow { background: radial-gradient(circle, rgba(99,102,241,.32), transparent 68%); }
+.process-sky .card-glow { background: radial-gradient(circle, rgba(14,165,233,.3), transparent 68%); }
+.process-violet .card-glow { background: radial-gradient(circle, rgba(139,92,246,.32), transparent 68%); }
 
 .process-indigo .icon-container {
-  color: #a9b3ff;
-  border-color: rgba(129,140,248,.34);
-  background: linear-gradient(145deg,rgba(79,70,229,.3),rgba(67,56,202,.13));
+  color: #b8c0ff;
+  border-color: rgba(129,140,248,.38);
+  background: linear-gradient(145deg,rgba(79,70,229,.32),rgba(67,56,202,.16));
 }
 
 .process-sky .icon-container {
-  color: #8de0ff;
-  border-color: rgba(56,189,248,.32);
-  background: linear-gradient(145deg,rgba(14,165,233,.26),rgba(3,105,161,.12));
+  color: #9be5ff;
+  border-color: rgba(56,189,248,.36);
+  background: linear-gradient(145deg,rgba(14,165,233,.28),rgba(3,105,161,.15));
 }
 
 .process-violet .icon-container {
-  color: #c4a7ff;
-  border-color: rgba(167,139,250,.34);
-  background: linear-gradient(145deg,rgba(139,92,246,.29),rgba(109,40,217,.12));
+  color: #d0b8ff;
+  border-color: rgba(167,139,250,.38);
+  background: linear-gradient(145deg,rgba(139,92,246,.32),rgba(109,40,217,.15));
 }
 
 /* ==========================================
    TEXTOS
 ========================================== */
-
-.step-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: #8cc5ff;
-  font-size: 9px;
-  font-weight: 900;
-  line-height: 1.6;
-  letter-spacing: .11em;
-}
-
-.label-line {
-  width: 17px;
-  height: 2px;
-  flex-shrink: 0;
-  border-radius: 5px;
-  background: linear-gradient(90deg,#3185ff,#8065ff);
-}
 
 .step-title {
   color: #f8faff;
@@ -821,9 +762,9 @@ const steps = howWeWork.steps.map((step, index) => ({
 
 .step-description {
   margin-top: 15px;
-  color: #b1c0d4;
-  font-size: 13px;
-  line-height: 1.9;
+  color: #cbd7e6;
+  font-size: 14px;
+  line-height: 1.85;
 }
 
 /* ==========================================
@@ -838,12 +779,7 @@ const steps = howWeWork.steps.map((step, index) => ({
 .card-divider {
   width: 100%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(96,165,250,.36),
-    rgba(255,255,255,.07),
-    transparent
-  );
+  background: linear-gradient(90deg, rgba(96,165,250,.36), rgba(255,255,255,.07), transparent);
 }
 
 .footer-content {
@@ -854,7 +790,7 @@ const steps = howWeWork.steps.map((step, index) => ({
 }
 
 .brand-label {
-  color: #7288a7;
+  color: #9fb3cd;
   font-size: 10px;
   font-weight: 900;
   letter-spacing: .17em;
@@ -866,75 +802,45 @@ const steps = howWeWork.steps.map((step, index) => ({
   height: 40px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(96,165,250,.24);
+  border: 1px solid rgba(96,165,250,.28);
   border-radius: 50%;
-  background: rgba(49,133,255,.11);
-  color: #91c6ff;
-  transition: all .4s ease;
+  background: rgba(49,133,255,.14);
+  color: #a4d1ff;
+  transition: transform .4s ease, background-color .4s ease, color .4s ease;
 }
 
-.card-arrow svg {
-  width: 18px;
-  height: 18px;
-}
+.card-arrow svg { width: 18px; height: 18px; }
 
 /* ==========================================
-   EFECTOS HOVER
+   HOVER: SOLO CON MOUSE
 ========================================== */
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 
   .process-card:hover .card-inner {
     transform: translateY(-9px);
-    border-color: rgba(96,165,250,.48);
-    box-shadow:
-      0 28px 65px rgba(0,0,0,.33),
-      0 0 30px rgba(49,133,255,.09);
+    border-color: rgba(96,165,250,.5);
   }
 
-  .process-card:hover .process-image img {
-    transform: scale(1.065);
-  }
+  .process-card:hover .process-image img { transform: scale(1.065); }
 
   .process-card:hover .step-number {
     transform: scale(1.07);
     border-color: #64adff;
-    box-shadow:
-      0 0 0 7px #071329,
-      0 0 0 8px rgba(96,165,250,.27),
-      0 0 35px rgba(49,133,255,.32);
   }
 
-  .process-card:hover .number-ring {
-    opacity: 1;
-    transform: scale(1);
-  }
+  .process-card:hover .number-ring { opacity: 1; transform: scale(1); }
 
-  .process-card:hover .icon-container {
-    transform: translateY(-4px) scale(1.06);
-    box-shadow: 0 12px 32px rgba(49,133,255,.19);
-  }
-
-  .process-card:hover .icon-halo {
-    transform: scale(1.12);
-    opacity: 1;
-  }
-
-  .process-card:hover .card-glow {
-    opacity: 1;
-    transform: scale(1.25);
-  }
-
-  .process-card:hover .step-title {
-    color: #9acbff;
-  }
+  .process-card:hover .icon-container { transform: translateY(-4px) scale(1.06); }
+  .process-card:hover .icon-halo { transform: scale(1.12); opacity: 1; }
+  .process-card:hover .card-glow { opacity: 1; transform: scale(1.2); }
+  .process-card:hover .step-title { color: #9acbff; }
 
   .process-card:hover .card-arrow {
     transform: translate(3px,-3px);
     background: linear-gradient(135deg,#3185ff,#6559e8);
     border-color: rgba(145,198,255,.5);
     color: white;
-    box-shadow: 0 6px 20px rgba(49,133,255,.28);
   }
 
 }
@@ -949,38 +855,28 @@ const steps = howWeWork.steps.map((step, index) => ({
   max-width: 1050px;
   overflow: hidden;
   padding: 35px;
-  border: 1px solid rgba(96,165,250,.25);
+  border: 1px solid rgba(96,165,250,.28);
   border-radius: 26px;
-  background: linear-gradient(
-    110deg,
-    #102b4f 0%,
-    #14264a 55%,
-    #20254d 100%
-  );
+  background: linear-gradient(110deg, #102b4f 0%, #14264a 55%, #20254d 100%);
   box-shadow: 0 20px 50px rgba(0,0,0,.22);
 }
 
 .trust-background {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    110deg,
-    rgba(49,133,255,.08),
-    transparent 55%,
-    rgba(128,101,255,.12)
-  );
+  background: linear-gradient(110deg, rgba(49,133,255,.08), transparent 55%, rgba(128,101,255,.12));
   pointer-events: none;
 }
 
 .trust-orb {
   position: absolute;
-  top: -110px;
-  right: -50px;
-  width: 230px;
-  height: 230px;
+  top: -150px;
+  right: -90px;
+  width: 320px;
+  height: 320px;
   border-radius: 50%;
-  background: rgba(49,133,255,.18);
-  filter: blur(75px);
+  background: radial-gradient(circle, rgba(49,133,255,.28), transparent 68%);
+  pointer-events: none;
 }
 
 .trust-content {
@@ -998,28 +894,19 @@ const steps = howWeWork.steps.map((step, index) => ({
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(96,165,250,.31);
+  border: 1px solid rgba(96,165,250,.35);
   border-radius: 18px;
-  background: linear-gradient(
-    145deg,
-    rgba(49,133,255,.23),
-    rgba(79,70,229,.18)
-  );
-  color: #a4d0ff;
+  background: linear-gradient(145deg, rgba(49,133,255,.25), rgba(79,70,229,.2));
+  color: #b3d8ff;
 }
 
-.trust-icon svg {
-  width: 32px;
-  height: 32px;
-}
+.trust-icon svg { width: 32px; height: 32px; }
 
-.trust-text {
-  flex: 1;
-}
+.trust-text { flex: 1; }
 
 .trust-label {
-  color: #8ec5ff;
-  font-size: 9px;
+  color: #a4d0ff;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: .16em;
 }
@@ -1033,8 +920,8 @@ const steps = howWeWork.steps.map((step, index) => ({
 
 .trust-text p {
   margin-top: 9px;
-  color: #b7c5d8;
-  font-size: 13px;
+  color: #cbd7e6;
+  font-size: 14px;
   line-height: 1.8;
 }
 
@@ -1045,25 +932,29 @@ const steps = howWeWork.steps.map((step, index) => ({
   justify-content: center;
   gap: 12px;
   padding: 16px 22px;
-  border: 1px solid rgba(160,190,255,.35);
+  border: 1px solid rgba(160,190,255,.4);
   border-radius: 12px;
-  background: linear-gradient(110deg,#2679ea,#5147d8);
+  background: linear-gradient(110deg,#1e6fe0,#4338ca);
   color: white;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   box-shadow: 0 8px 25px rgba(37,99,235,.25);
   transition: transform .35s ease, box-shadow .35s ease;
   text-decoration: none;
 }
 
-.trust-button svg {
-  width: 17px;
-  height: 17px;
+.trust-button svg { width: 17px; height: 17px; }
+
+.trust-button:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 4px;
 }
 
-.trust-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 13px 30px rgba(49,133,255,.38);
+@media (hover: hover) and (pointer: fine) {
+  .trust-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 30px rgba(49,133,255,.38);
+  }
 }
 
 /* ==========================================
@@ -1077,94 +968,79 @@ const steps = howWeWork.steps.map((step, index) => ({
   justify-content: center;
   gap: 35px;
   margin-top: 48px;
-  color: #8096b5;
+  color: #b4c5dc;
 }
 
 .bottom-item {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
-.bottom-item svg {
-  width: 17px;
-  height: 17px;
-  color: #69b5ff;
-}
+.bottom-item svg { width: 17px; height: 17px; color: #7cc0ff; }
 
 /* ==========================================
-   ANIMACIONES DE ENTRADA Y SALIDA
-   DIRECCIÓN: DE ARRIBA HACIA ABAJO
+   ENTRADA AL HACER SCROLL
+   lite = fundido + subida corta, una sola vez
+   full = desenfoque, de arriba hacia abajo, se repite
 ========================================== */
 
-/* Estado inicial */
-
-.how-section.motion-ready [data-reveal] {
+/* lite */
+.how-section[data-motion="lite"].motion-ready [data-reveal] {
   opacity: 0;
-  visibility: hidden;
-  filter: blur(7px);
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity .5s ease,
+    transform .55s ease-out;
+  transition-delay: var(--card-delay, 0ms);
+}
 
+.how-section[data-motion="lite"].motion-ready .process-card {
+  transition-delay: calc(var(--card-delay, 0ms) / 2);
+}
+
+/* full */
+.how-section[data-motion="full"].motion-ready [data-reveal] {
+  opacity: 0;
+  filter: blur(7px);
   transition:
     opacity 850ms ease,
     transform 1000ms cubic-bezier(.16,1,.3,1),
-    filter 850ms ease,
-    visibility 850ms ease;
-
+    filter 850ms ease;
   will-change: opacity, transform, filter;
 }
 
-/* Encabezado */
+.how-section[data-motion="full"].motion-ready .how-header { transform: translate3d(0,-40px,0); }
 
-.how-section.motion-ready .how-header {
-  transform: translate3d(0,-40px,0);
-}
-
-/* Tarjetas */
-
-.how-section.motion-ready .process-card {
+.how-section[data-motion="full"].motion-ready .process-card {
   transform: translate3d(0,-55px,0) scale(.97);
-  transition-delay: var(--card-delay,0ms);
+  transition-delay: var(--card-delay, 0ms);
 }
 
-/* Panel y mensaje inferior */
-
-.how-section.motion-ready .trust-panel,
-.how-section.motion-ready .bottom-message {
+.how-section[data-motion="full"].motion-ready .trust-panel,
+.how-section[data-motion="full"].motion-ready .bottom-message {
   transform: translate3d(0,-35px,0);
 }
 
-/* Elementos visibles */
-
+/* Visible */
 .how-section.motion-ready [data-reveal].is-visible {
   opacity: 1;
-  visibility: visible;
-  filter: blur(0);
+  filter: none;
   transform: translate3d(0,0,0) scale(1);
 }
 
-/* Animación de los números */
-
-.how-section.motion-ready .process-card.is-visible .step-number {
+/* Entrada de los números: solo PC */
+.how-section[data-motion="full"].motion-ready .process-card.is-visible .step-number {
   animation: numberEntrance .7s cubic-bezier(.16,1,.3,1) both;
   animation-delay: calc(var(--card-delay,0ms) + 200ms);
 }
 
 @keyframes numberEntrance {
-  0% {
-    opacity: .5;
-    transform: scale(.75);
-  }
-
-  70% {
-    transform: scale(1.1);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+  0% { opacity: .5; transform: scale(.75); }
+  70% { transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 /* ==========================================
@@ -1178,25 +1054,13 @@ const steps = howWeWork.steps.map((step, index) => ({
     gap: 40px 25px;
   }
 
-  .timeline-track {
-    display: none;
-  }
+  .timeline-track { display: none; }
 
-  .card-inner {
-    min-height: 540px;
-  }
+  .card-inner { min-height: 540px; }
+  .process-image { height: 230px; }
 
-  .process-image {
-    height: 230px;
-  }
-
-  .trust-content {
-    flex-wrap: wrap;
-  }
-
-  .trust-button {
-    margin-left: 92px;
-  }
+  .trust-content { flex-wrap: wrap; }
+  .trust-button { margin-left: 92px; }
 
 }
 
@@ -1206,21 +1070,13 @@ const steps = howWeWork.steps.map((step, index) => ({
 
 @media (max-width: 640px) {
 
-  .how-section {
-    padding: 75px 0;
-  }
-
-  .how-container {
-    width: calc(100% - 36px);
-  }
-
-  .how-header {
-    margin-bottom: 48px;
-  }
+  .how-section { padding: 75px 0; }
+  .how-container { width: calc(100% - 36px); }
+  .how-header { margin-bottom: 48px; }
 
   .section-eyebrow {
     padding: 10px 13px;
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: .08em;
   }
 
@@ -1229,55 +1085,20 @@ const steps = howWeWork.steps.map((step, index) => ({
     font-size: clamp(32px, 9vw, 39px);
   }
 
-  .how-description {
-    font-size: 14px;
-    line-height: 1.9;
-  }
-
   .process-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 35px;
   }
 
-  .step-number {
-    width: 58px;
-    height: 58px;
-    font-size: 18px;
-  }
+  .step-number { width: 58px; height: 58px; font-size: 18px; }
+  .step-header { min-height: 58px; margin-bottom: 16px; }
 
-  .step-header {
-    min-height: 58px;
-    margin-bottom: 16px;
-  }
+  .card-inner { min-height: auto; }
+  .process-image { height: 230px; }
+  .card-content { padding: 24px; }
+  .icon-container { margin-bottom: 22px; }
 
-  .card-inner {
-    min-height: auto;
-  }
-
-  .process-image {
-    height: 230px;
-  }
-
-  .card-content {
-    padding: 24px;
-  }
-
-  .icon-container {
-    margin-bottom: 22px;
-  }
-
-  .step-title {
-    font-size: 21px;
-  }
-
-  .step-description {
-    font-size: 13px;
-  }
-
-  .trust-panel {
-    margin-top: 55px;
-    padding: 26px 21px;
-  }
+  .trust-panel { margin-top: 55px; padding: 26px 21px; }
 
   .trust-content {
     flex-direction: column;
@@ -1285,14 +1106,9 @@ const steps = howWeWork.steps.map((step, index) => ({
     gap: 20px;
   }
 
-  .trust-text h3 {
-    font-size: 21px;
-  }
+  .trust-text h3 { font-size: 21px; }
 
-  .trust-button {
-    width: 100%;
-    margin-left: 0;
-  }
+  .trust-button { width: 100%; margin-left: 0; }
 
   .bottom-message {
     flex-direction: column;
@@ -1303,33 +1119,33 @@ const steps = howWeWork.steps.map((step, index) => ({
 
 }
 
-/* ==========================================
-   PANTALLAS PEQUEÑAS
-========================================== */
-
 @media (max-width: 380px) {
 
-  .how-container {
-    width: calc(100% - 28px);
-  }
-
-  .process-image {
-    height: 195px;
-  }
-
-  .card-content {
-    padding: 20px;
-  }
-
-  .step-title {
-    font-size: 19px;
-  }
+  .how-container { width: calc(100% - 28px); }
+  .process-image { height: 195px; }
+  .card-content { padding: 20px; }
+  .step-title { font-size: 19px; }
 
 }
 
 /* ==========================================
-   ACCESIBILIDAD
+   SIN MOVIMIENTO
 ========================================== */
+
+.how-section[data-motion="off"] *,
+.how-section[data-motion="off"] *::before,
+.how-section[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.how-section[data-motion="off"] [data-reveal] {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+.how-section[data-motion="off"] .timeline-progress { transform: scaleX(1); }
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1337,82 +1153,111 @@ const steps = howWeWork.steps.map((step, index) => ({
   .how-section *::before,
   .how-section *::after {
     animation: none !important;
-    transition-duration: .01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 
-  .how-section.motion-ready [data-reveal] {
-    opacity: 1;
-    visibility: visible;
-    filter: none;
-    transform: none;
-    will-change: auto;
+  .how-section [data-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
   }
 
-  .timeline-progress {
-    width: 100%;
-  }
+  .timeline-progress { transform: scaleX(1); }
 
 }
 </style>
 
 <script>
+type Level = 'full' | 'lite' | 'off';
+
+/* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+function detectLevel(): Level {
+  const fromRoot = document.documentElement.dataset.motion as Level | undefined;
+  if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+  const nav = navigator as Navigator & {
+    deviceMemory?: number;
+    connection?: { saveData?: boolean };
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = !!nav.connection?.saveData;
+  const small = matchMedia('(max-width: 1024px)').matches;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const cores = navigator.hardwareConcurrency || 4;
+  const mem = nav.deviceMemory || 4;
+
+  if (reduce || saveData) return 'off';
+  if (small || touch || cores <= 4 || mem <= 4) return 'lite';
+  return 'full';
+}
+
+/* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
+function watchPerformance(section: HTMLElement) {
+  if (section.dataset.motion !== 'full') return;
+
+  let frames = 0;
+  let last = 0;
+  let total = 0;
+
+  const tick = (now: number) => {
+    if (last) {
+      total += now - last;
+      frames++;
+    }
+    last = now;
+
+    if (frames < 24) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    if (total / frames > 34) section.dataset.motion = 'lite';
+  };
+
+  requestAnimationFrame(tick);
+}
+
 const initHowSection = () => {
+  const sections = document.querySelectorAll<HTMLElement>('[data-how-section]');
 
-  const sections = document.querySelectorAll('[data-how-section]');
-
-  sections.forEach((section) => {
-    const el = section as HTMLElement;
-
+  sections.forEach((el) => {
     if (el.dataset.initialized === 'true') return;
-
     el.dataset.initialized = 'true';
 
-    const elements = el.querySelectorAll('[data-reveal]');
+    const level = detectLevel();
+    el.dataset.motion = level;
 
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
+    const elements = Array.from(el.querySelectorAll<HTMLElement>('[data-reveal]'));
 
-    /* ======================================
-       SIN ANIMACIONES SI EL USUARIO LO PIDE
-    ====================================== */
+    /* Ancho de la línea, para el destello viajero (solo PC) */
+    const track = el.querySelector<HTMLElement>('.timeline-track');
+    const setTrackWidth = () => {
+      if (track) el.style.setProperty('--track-w', `${track.offsetWidth}px`);
+    };
+    setTrackWidth();
+    window.addEventListener('resize', setTrackWidth, { passive: true });
 
-    if (
-      !('IntersectionObserver' in window) ||
-      reduceMotion.matches
-    ) {
+    /* ---------- Sin animaciones ---------- */
 
-      el.classList.add('is-active');
-
-      elements.forEach((element) => {
-        element.classList.add('is-visible');
-      });
-
+    if (level === 'off' || !('IntersectionObserver' in window)) {
+      el.classList.add('is-active', 'is-live');
+      elements.forEach((e) => e.classList.add('is-visible'));
       return;
     }
 
-    /* ======================================
-       PREPARAR ANIMACIONES
-    ====================================== */
-
     el.classList.add('motion-ready');
 
-    /* ======================================
-       OBSERVADOR BIDIRECCIONAL
-       ENTRA Y SALE AL DESPLAZARSE
-    ====================================== */
+    const repeat = level === 'full';
+    let perfChecked = false;
+
+    /* ---------- Entrada al hacer scroll ---------- */
 
     const observer = new IntersectionObserver(
-
       (entries) => {
-
         entries.forEach((entry) => {
-
           const target = entry.target as HTMLElement;
 
           if (entry.isIntersecting) {
-
             target.classList.add('is-visible');
 
             if (
@@ -1422,62 +1267,54 @@ const initHowSection = () => {
               el.classList.add('is-active');
             }
 
-          } else {
-
-            // Al salir de la pantalla se reinicia la animación.
-            // Así vuelve a ejecutarse cuando el usuario regrese.
-
+            if (!repeat) observer.unobserve(target);
+          } else if (repeat) {
             target.classList.remove('is-visible');
-
           }
-
         });
-
       },
-
-      {
-        threshold: 0.08,
-        rootMargin: '0px 0px -35px 0px'
-      }
-
+      { threshold: 0.08, rootMargin: '0px 0px -35px 0px' }
     );
 
-    elements.forEach((element) => {
-      observer.observe(element);
+    elements.forEach((e) => observer.observe(e));
+
+    /* ---------- Pausa de animaciones infinitas fuera de pantalla ---------- */
+
+    const liveObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        el.classList.toggle('is-live', visible);
+
+        if (visible && !perfChecked) {
+          perfChecked = true;
+          watchPerformance(el);
+        }
+      },
+      { threshold: 0 }
+    );
+    liveObserver.observe(el);
+
+    /* ---------- Cambio de preferencia de movimiento ---------- */
+
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+      if (!event.matches) return;
+
+      observer.disconnect();
+      liveObserver.disconnect();
+
+      el.dataset.motion = 'off';
+      el.classList.remove('motion-ready');
+      el.classList.add('is-active');
+      elements.forEach((e) => e.classList.add('is-visible'));
     });
-
-    /* ======================================
-       CAMBIO DE PREFERENCIA DE MOVIMIENTO
-    ====================================== */
-
-    const handleMotionChange = (event: MediaQueryListEvent) => {
-
-      if (event.matches) {
-
-        observer.disconnect();
-
-        el.classList.remove('motion-ready');
-        el.classList.add('is-active');
-
-        elements.forEach((element) => {
-          element.classList.add('is-visible');
-        });
-
-      }
-
-    };
-
-    reduceMotion.addEventListener('change', handleMotionChange);
-
   });
-
 };
-
-/* ==========================================
-   INICIALIZACIÓN ASTRO
-========================================== */
 
 document.addEventListener('astro:page-load', initHowSection);
 
-initHowSection();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHowSection, { once: true });
+} else {
+  initHowSection();
+}
 </script>
