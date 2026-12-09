@@ -1849,6 +1849,145 @@ const d = hero.diploma;
 }
 
 /* =========================================================
+   CELULAR: DIPLOMA ORDENADO, SIN ELEMENTOS ENCIMADOS
+   El texto del diploma escala según su propio ancho (cqw).
+========================================================= */
+
+@media (max-width:640px) {
+
+  .hero-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  .hero-diploma-scene {
+    grid-column: 1 / -1;
+    padding-top: 50px;
+  }
+
+  .hero-cap {
+    top: 0;
+    scale: .7;
+    transform-origin: center top;
+  }
+
+  .hero-diploma {
+    width: 96%;
+    aspect-ratio: 1.34 / 1;
+    transform: rotate(-3deg);
+    container-type: inline-size;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  .hero-diploma-frame { padding: 8cqw 4cqw 0; }
+
+  /* Letra pequeña que en un celular no se puede leer */
+  .hero-university-emblem,
+  .hero-university-subtitle,
+  .hero-document-divider,
+  .hero-document-title > span:last-child,
+  .hero-document-body p,
+  .hero-document-location,
+  .hero-signature small { display: none; }
+
+  .hero-university-name { margin: 0; font-size: 3.8cqw; }
+  .hero-document-title { margin-top: 3cqw; }
+  .hero-document-title > span:first-child { font-size: 2.6cqw; }
+  .hero-document-title h2 { font-size: 10cqw; }
+  .hero-document-body { margin-top: 2cqw; }
+  .hero-document-body h3 { margin: 0; font-size: 4.6cqw; }
+  .hero-name-underline { margin: 1cqw auto 1.5cqw; }
+  .hero-document-body strong { margin: 0; font-size: 2.8cqw; }
+
+  .hero-signatures { right: 6%; bottom: 7%; left: 6%; gap: 30%; }
+  .hero-signature-drawing { height: 8cqw; }
+  .hero-signature strong { font-size: 2.3cqw; letter-spacing: .06em; }
+
+  .hero-gold-seal { bottom: 11%; width: 17cqw; height: 17cqw; }
+  .hero-seal-center svg { width: 6cqw; height: 6cqw; }
+  .hero-seal-ribbon { width: 4.5cqw; height: 10cqw; }
+  .ribbon-left { left: 3cqw; }
+  .ribbon-right { right: 3cqw; }
+
+  /* QR arriba, para que no tape las firmas */
+  .hero-diploma-qr {
+    top: 5%;
+    right: 5%;
+    bottom: auto;
+    width: 12cqw;
+    height: 12cqw;
+  }
+  .hero-diploma-qr svg { width: 9cqw; height: 9cqw; }
+
+  /* Tarjetas debajo del diploma, una al lado de la otra */
+  .hero-floating-badge {
+    position: static;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .hero-scroll-indicator { display: none; }
+}
+
+@media (max-width:380px) {
+  .hero-visual { aspect-ratio: auto; }
+  .hero-floating-badge { scale: 1; padding: 7px; }
+  .hero-badge-icon { display: none; }
+}
+
+/* =========================================================
+   CELULAR Y TABLET: ANIMACIONES LIGERAS
+   Solo transform, translate y opacity (las más baratas).
+========================================================= */
+
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference) {
+
+  .hero-diploma-scene { animation: m-float 6s ease-in-out infinite; }
+  .hero-cap { animation: m-cap 5s ease-in-out infinite; }
+  .hero-badge-top { animation: m-float 5s ease-in-out infinite; }
+  .hero-badge-bottom { animation: m-float 5s 1.2s ease-in-out infinite; }
+  .hero-cap-tassel { animation: m-tassel 3s ease-in-out infinite; }
+  .hero-paper-shine {
+    display: block !important;
+    animation: m-shine 7s ease-in-out infinite;
+  }
+
+  /* Gama baja: se mantiene un solo movimiento suave */
+  .hero-section.hero-performance-low .hero-diploma-scene {
+    animation: m-float 7s ease-in-out infinite !important;
+  }
+
+  @keyframes m-float {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+  }
+
+  @keyframes m-cap {
+    0%,100% { transform: translate(-50%,0) rotate(-2deg); }
+    50% { transform: translate(-50%,-5px) rotate(2deg); }
+  }
+
+  @keyframes m-tassel {
+    0%,100% { transform: rotate(-7deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  @keyframes m-shine {
+    0%,60% { transform: translateX(-130%); }
+    90%,100% { transform: translateX(130%); }
+  }
+}
+
+/* Pausar todo cuando el Hero ya no se ve en pantalla */
+.hero-section.hero-paused.hero-paused * {
+  animation-play-state: paused !important;
+}
+
+/* =========================================================
    ACCESIBILIDAD
 ========================================================= */
 
@@ -1893,6 +2032,13 @@ const d = hero.diploma;
     }
 
     hero.dataset.heroInitialized = 'true';
+
+    /* Pausar animaciones fuera de pantalla (ahorra batería y CPU) */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        hero.classList.toggle('hero-paused', !entry.isIntersecting);
+      }).observe(hero);
+    }
 
     const elements = hero.querySelectorAll(
       '[data-reveal], .hero-visual'
