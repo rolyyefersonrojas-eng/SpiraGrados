@@ -389,6 +389,44 @@ const emailHref = `mailto:${site.contact.email}`;
   }
 
   /* =========================================
+     CELULARES Y EQUIPOS MODESTOS (lite / off)
+     Colores sólidos, sin capas translúcidas ni brillos
+     superpuestos: evita franjas y manchas al hacer scroll.
+  ========================================= */
+
+  .contact-section:not([data-motion="full"]) .contact-main-panel {
+    background-color: #101a34;
+  }
+
+  .contact-section:not([data-motion="full"]) .contact-glow-blue,
+  .contact-section:not([data-motion="full"]) .contact-glow-violet,
+  .contact-section:not([data-motion="full"]) .contact-card-glow,
+  .contact-section:not([data-motion="full"]) .contact-card::before {
+    display: none;
+  }
+
+  .contact-section:not([data-motion="full"]) .contact-card {
+    background-color: #16233f;
+    border-color: rgba(148, 163, 184, 0.3);
+  }
+
+  .contact-section:not([data-motion="full"]) .contact-card-whatsapp {
+    box-shadow: inset 0 3px 0 #25d366;
+  }
+
+  .contact-section:not([data-motion="full"]) .contact-card-email {
+    box-shadow: inset 0 3px 0 #818cf8;
+  }
+
+  .contact-section:not([data-motion="full"]) .contact-card-phone {
+    box-shadow: inset 0 3px 0 #a78bfa;
+  }
+
+  .contact-section:not([data-motion="full"]) .contact-card-line {
+    display: none;
+  }
+
+  /* =========================================
      MÓVILES
   ========================================= */
 
@@ -542,6 +580,7 @@ const emailHref = `mailto:${site.contact.email}`;
       );
       liveObserver.observe(section);
 
+      /* ---------- Cambio de preferencia de movimiento ---------- */
 
       matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
         if (!event.matches) return;
