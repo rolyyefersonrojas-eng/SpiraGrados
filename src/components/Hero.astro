@@ -138,7 +138,7 @@ const d = {
 
       <div class="hero-energy-line"></div>
 
-      <div class="hero-diploma-scene relative z-10 w-full">
+      <div class="hero-diploma-scene relative z-10 w-full" aria-hidden="true">
 
         <div class="hero-cap" aria-hidden="true">
           <svg class="hero-cap-svg" viewBox="0 0 200 130">
@@ -285,7 +285,7 @@ const d = {
   </div>
 
   <div class="hero-scroll-indicator" aria-hidden="true">
-    <span>DESCUBRE MÁS</span>
+    <span>DESCUBRA MÁS</span>
     <div class="hero-scroll-mouse">
       <i></i>
     </div>
@@ -786,6 +786,127 @@ const d = {
   @keyframes halo-wave { 0% { scale: .55; opacity: 0; } 25% { opacity: .8; } 100% { scale: 1.08; opacity: 0; } }
   @keyframes halo-rise { 0% { translate: 0 0; opacity: 0; } 20%, 70% { opacity: .9; } 100% { translate: 0 -430px; opacity: 0; } }
 }
+
+/* =====================================================================
+   CORRECCIÓN HERO
+   1) El eyebrow, el titular, el texto y los botones se ven desde el
+      primer cuadro (arregla NO_LCP y el criterio "titular y botón
+      principal visibles apenas abre la página").
+   2) Respeta los tres niveles: full / lite / off.
+   ===================================================================== */
+
+/* 1) Texto principal: siempre visible, sin opacity ni blur de entrada */
+.hero-copy .hero-reveal {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Entrada suave solo con "translate" (no toca la opacidad) */
+@keyframes hero-copy-in {
+  from { translate: 0 22px; }
+  to   { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="full"] .hero-copy .hero-reveal {
+    animation: hero-copy-in .8s var(--hero-ease) both;
+  }
+  :root[data-motion="full"] .hero-copy .hero-reveal:nth-child(2) { animation-delay: .08s; }
+  :root[data-motion="full"] .hero-copy .hero-reveal:nth-child(3) { animation-delay: .16s; }
+  :root[data-motion="full"] .hero-copy .hero-reveal:nth-child(4) { animation-delay: .24s; }
+  :root[data-motion="full"] .hero-copy .hero-reveal:nth-child(5) { animation-delay: .32s; }
+  :root[data-motion="full"] .hero-copy .hero-reveal:nth-child(6) { animation-delay: .4s; }
+
+  :root[data-motion="lite"] .hero-copy .hero-reveal {
+    animation: hero-copy-in .45s ease-out both;
+  }
+}
+
+/* 2) lite y off: sin blur en la entrada del diploma */
+:root:not([data-motion="full"]) .hero-visual {
+  filter: none !important;
+}
+
+/* lite: se quitan los efectos decorativos pesados, aunque la pantalla sea grande */
+:root[data-motion="lite"] .hero-halo,
+:root[data-motion="lite"] .hero-glow,
+:root[data-motion="lite"] .hero-light,
+:root[data-motion="lite"] .hero-stars,
+:root[data-motion="lite"] .hero-particle,
+:root[data-motion="lite"] .hero-orbit,
+:root[data-motion="lite"] .hero-energy-line,
+:root[data-motion="lite"] .hero-qr-scan,
+:root[data-motion="lite"] .hero-paper-shine {
+  display: none !important;
+}
+
+:root[data-motion="lite"] .hero-visual-glow {
+  filter: none !important;
+  opacity: .35;
+  background: radial-gradient(circle, rgba(59,130,246,.22), transparent 70%);
+}
+
+/* lite y off: sin desenfoque de fondo (muy costoso en celulares) */
+:root:not([data-motion="full"]) .hero-section [class*="backdrop-blur"],
+:root:not([data-motion="full"]) .hero-floating-badge {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+:root:not([data-motion="full"]) .hero-eyebrow .animate-ping {
+  animation: none !important;
+}
+
+/* off: todo visible y quieto */
+:root[data-motion="off"] .hero-section *,
+:root[data-motion="off"] .hero-section *::before,
+:root[data-motion="off"] .hero-section *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-motion="off"] .hero-visual {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+:root[data-motion="off"] .hero-curve-line {
+  stroke-dashoffset: 0;
+}
+
+:root[data-motion="off"] .hero-title-gradient {
+  background-size: 100% auto;
+}
+
+:root[data-motion="off"] .hero-paper-shine,
+:root[data-motion="off"] .hero-qr-scan {
+  display: none !important;
+}
+
+/* Hover solo con mouse: en pantallas táctiles no se mueven los botones */
+@media (hover: none) {
+  .hero-btn-left:hover,
+  .hero-btn-right:hover,
+  .hero-btn-left a:hover,
+  .hero-btn-right a:hover,
+  .hero-btn-left button:hover,
+  .hero-btn-right button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* Legibilidad: textos pequeños un poco más grandes */
+.hero-scroll-indicator {
+  font-size: 10px;
+}
+
+@media (max-width: 640px) {
+  .hero-floating-badge p:first-child { font-size: 11px; }
+  .hero-floating-badge p:last-child  { font-size: 10px; }
+}
 </style>
 
 <script>
@@ -794,6 +915,11 @@ const d = {
     if (!hero) return;
 
     const elements = hero.querySelectorAll('[data-reveal], .hero-visual');
+
+    if (document.documentElement.dataset.motion === 'off') {
+      elements.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
 
     if (!('IntersectionObserver' in window)) {
       elements.forEach((element) => element.classList.add('is-visible'));
